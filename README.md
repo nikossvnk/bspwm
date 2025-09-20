@@ -1,4 +1,4 @@
-# 🪟 bspwm-setup
+# 🌿 bspwm-setup
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 
