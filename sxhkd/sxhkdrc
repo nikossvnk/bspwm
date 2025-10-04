@@ -6,7 +6,7 @@ super + b
 super + shift + b
 	firefox -private-window
 
-# Launch Terminal (Ghostty)
+# Launch Terminal (Wezterm)
 super + Return
 	wezterm
 
