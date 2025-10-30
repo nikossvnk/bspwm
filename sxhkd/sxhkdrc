@@ -57,6 +57,18 @@ super + shift + space
 # Set Window State: Fullscreen Mode
 super + shift + f
 	bspc node -t fullscreen
+    
+# Toggle monocle/tiled layout
+super + t
+      bspc desktop -l next
+
+# Cycle to next window (like next tab)
+super + Tab
+      bspc node -f next.local.window
+
+# Cycle to previous window (like previous tab)
+  super + shift + Tab
+      bspc node -f prev.local.window    
 
 # Reload sxhkd (Hotkey Daemon)
 super + Escape

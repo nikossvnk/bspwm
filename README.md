@@ -150,6 +150,9 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + Q`            | Close focused window                   |
 | `Super + H`            | Help via keybind viewer                |
 | `Super + V`            | Audio mixer (pulsemixer) in scratchpad |
+| `Super + T`            | Toggle monocle/tiled layout            |
+| `Super + Tab`          | Cycle to next window                   |
+| `Super + Shift + Tab`  | Cycle to previous window               |
 | `Super + Shift + R`    | Restart bspwm                          |
 | `Super + 1-9,0,-,=`    | Switch to workspace 1-12               |
 | `Super + Shift + 1-9,0,-,=` | Move window to workspace 1-12      |
