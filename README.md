@@ -5,7 +5,7 @@
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-> Part of the [JustAGuy Linux](https://github.com/drewgrif) window manager collection.
+> Part of the [JustAGuy Linux](https://codeberg.org/justaguylinux) window manager collection.
 
 ![2025-03-29_10-51](https://github.com/user-attachments/assets/f4a32241-f780-4487-98af-f2b85525c5ee)
 
@@ -15,7 +15,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 ### Quick Install
 ```bash
-git clone https://github.com/drewgrif/bspwm-setup.git
+git clone https://codeberg.org/justaguylinux/bspwm-setup.git
 cd bspwm-setup
 chmod +x install.sh
 ./install.sh
