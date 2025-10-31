@@ -5,9 +5,9 @@
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-> Part of the [JustAGuy Linux](https://github.com/drewgrif) window manager collection.
+> Part of the [JustAGuy Linux](https://codeberg.org/drewgrif) window manager collection.
 
-![2025-03-29_10-51](https://github.com/user-attachments/assets/f4a32241-f780-4487-98af-f2b85525c5ee)
+![BSPWM Desktop](screenshots/bspwm-desktop.png)
 
 ---
 
@@ -15,7 +15,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 ### Quick Install
 ```bash
-git clone https://github.com/drewgrif/bspwm-setup.git
+git clone https://codeberg.org/drewgrif/bspwm-setup.git
 cd bspwm-setup
 chmod +x install.sh
 ./install.sh
@@ -122,7 +122,42 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 **Optional during install:**
 - `geany` + plugins - Lightweight IDE (installer will prompt)
 
-> 📄 _Need help with Geany? See the full guide at [justaguylinux.com/documentation/software/geany](https://justaguylinux.com/documentation/software/geany)_
+> 📄 _Need help with Geany? See the full guide at [Software-Geany](https://codeberg.org/justaguylinux/justaguywiki/wiki/Software-Geany)_
+
+---
+
+## 🤔 Why These Dependencies?
+
+**picom (FT-Labs fork)**
+- Enhanced animations and blur effects
+- Better rounded corners support
+- Active development with modern features
+- Superior performance compared to standard picom
+
+**st (Simple Terminal) for scratchpad**
+- Minimal resource footprint (~2MB RAM)
+- Instant launch time
+- Perfect for quick access scratchpad use
+- Highly customizable via patches
+
+**wezterm for main terminal**
+- GPU-accelerated rendering
+- Built-in multiplexer (tabs, splits)
+- Excellent font rendering and ligature support
+- Cross-platform configuration in Lua
+- Modern features without complexity
+
+**polybar over other status bars**
+- Modular design with extensive module support
+- Clean, customizable appearance
+- Built-in support for bspwm workspaces
+- Active community with many examples
+
+**rofi over dmenu**
+- Modern, themeable interface
+- Multiple modes (drun, window, ssh)
+- Better keyboard navigation
+- Icon support and more visual options
 
 ---
 
@@ -216,6 +251,87 @@ export BSPWM_SCRATCHPAD_TERMINAL=ghostty  # or any terminal you prefer
 # Launch custom applications in scratchpad mode
 Super + Shift + Enter    # Default terminal scratchpad
 # Or via script: scratchpad pulsemixer, scratchpad htop htop, etc.
+```
+
+---
+
+## 🎨 Customization Examples
+
+### Change Polybar Colors
+
+Edit `~/.config/bspwm/polybar/config.ini`:
+
+```ini
+[colors]
+background = #1e1e2e
+foreground = #cdd6f4
+primary = #89b4fa
+alert = #f38ba8
+```
+
+### Add a New Keybinding
+
+Edit `~/.config/bspwm/sxhkd/sxhkdrc`:
+
+```bash
+# Launch your favorite application
+super + shift + f
+    firefox
+```
+
+Then reload: `pkill -USR1 -x sxhkd`
+
+### Change Workspace Count
+
+Edit `~/.config/bspwm/bspwmrc`:
+
+```bash
+# Change from 12 to 6 workspaces
+bspc monitor -d 1 2 3 4 5 6
+```
+
+Update keybindings in `sxhkdrc` accordingly.
+
+### Customize Rofi Theme
+
+Edit `~/.config/bspwm/rofi/theme.rasi`:
+
+```css
+* {
+    bg: #1e1e2e;
+    fg: #cdd6f4;
+    accent: #89b4fa;
+}
+```
+
+### Change Wallpaper
+
+```bash
+# Add your wallpaper to the wallpaper directory
+cp /path/to/your/wallpaper.jpg ~/.config/bspwm/wallpaper/
+
+# Set it in bspwmrc
+feh --bg-fill ~/.config/bspwm/wallpaper/wallpaper.jpg
+```
+
+### Adjust Window Gaps
+
+Edit `~/.config/bspwm/bspwmrc`:
+
+```bash
+bspc config window_gap          12  # Change from default
+bspc config border_width        2
+```
+
+### Customize Dunst Notifications
+
+Edit `~/.config/bspwm/dunst/dunstrc`:
+
+```ini
+[urgency_normal]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+timeout = 5
 ```
 
 ---
