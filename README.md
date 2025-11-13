@@ -15,7 +15,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 ### Quick Install
 ```bash
-git clone https://codeberg.org/drewgrif/bspwm-setup.git
+git clone https://codeberg.org/justaguylinux/bspwm-setup.git
 cd bspwm-setup
 chmod +x install.sh
 ./install.sh
