@@ -62,13 +62,13 @@ super + shift + f
 super + t
       bspc desktop -l next
 
-# Cycle to next window (like next tab)
-super + Tab
-      bspc node -f next.local.window
+# Create tab container or attach window to tabs (bspwm-tabs)
+super + w
+      ~/.config/bspwm/scripts/bspwm-tabs attach
 
-# Cycle to previous window (like previous tab)
-  super + shift + Tab
-      bspc node -f prev.local.window    
+# Detach window from tab container
+super + shift + w
+      ~/.config/bspwm/scripts/bspwm-tabs detach 
 
 # Reload sxhkd (Hotkey Daemon)
 super + Escape

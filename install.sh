@@ -254,7 +254,7 @@ mkdir -p "$CONFIG_DIR"
 cp "$SCRIPT_DIR"/bspwmrc "$CONFIG_DIR"/ || die "Failed to copy bspwmrc"
 
 # Copy configuration directories
-for dir in dunst fonts picom polybar rofi scripts sxhkd; do
+for dir in dunst fonts picom polybar rofi scripts sxhkd tabbed; do
     if [ -d "$SCRIPT_DIR/$dir" ]; then
         cp -r "$SCRIPT_DIR/$dir" "$CONFIG_DIR"/ || die "Failed to copy $dir"
     else
@@ -290,6 +290,11 @@ if [ "$ONLY_CONFIG" = false ]; then
     chmod +x "$TEMP_DIR/install_st.sh"
     # Run in current terminal session to preserve interactivity
     bash "$TEMP_DIR/install_st.sh"
+
+    msg "Building and installing tabbed..."
+    cd "$CONFIG_DIR/tabbed" || die "Cannot find tabbed directory"
+    make clean && make && sudo make install || die "Failed to build tabbed"
+    cd "$TEMP_DIR"
 
     msg "Installing fonts..."
     get_script "theming/install_nerdfonts.sh"

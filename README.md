@@ -109,6 +109,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `dunst`               | Notifications                    |
 | `wezterm`             | Terminal emulator (main)         |
 | `st`                  | Simple terminal (scratchpad)     |
+| `tabbed`              | Embedded tabbing for X apps      |
 | `firefox-esr`         | Default web browser              |
 | `thunar` + plugins    | File manager                     |
 | `nala`                | Better apt frontend              |
@@ -139,6 +140,12 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 - Instant launch time
 - Perfect for quick access scratchpad use
 - Highly customizable via patches
+
+**tabbed (suckless tabbing solution)**
+- Universal tabbing interface for X applications
+- Works with st, surf, and other embed-capable programs
+- Minimal overhead and simple design
+- Built from source for optimal system compatibility
 
 **wezterm for main terminal**
 - GPU-accelerated rendering
@@ -220,6 +227,8 @@ Keybindings are configured via:
 │   ├── power
 │   ├── scratchpad
 │   └── help
+├── tabbed/
+│   └── (tabbed source and config)
 ├── wallpaper/
 │   └── (wallpaper images)
 ```
