@@ -206,6 +206,62 @@ Keybindings are configured via:
 
 ---
 
+## 📑 Tab Management with bspwm-tabs
+
+This setup includes a lightweight tab management system that brings tabbed window containers to bspwm. Inspired by wezterm's clean aesthetic and i3's tab workflow, it uses the suckless `tabbed` tool with custom styling.
+
+### Creating and Managing Tab Containers
+
+| Key Combo              | Action                                      |
+|------------------------|---------------------------------------------|
+| `Super + W`            | Create tab container or attach window to tabs |
+| `Super + Shift + W`    | Detach window from tab container            |
+
+### Navigation Within Tabs
+
+When a tab container is focused:
+
+| Key Combo              | Action                     |
+|------------------------|----------------------------|
+| `Alt + Tab`            | Navigate to next tab       |
+| `Alt + Shift + Tab`    | Navigate to previous tab   |
+| `Alt + 1` through `Alt + 0` | Jump to specific tab (1-10) |
+
+### Moving Tabs Within Container
+
+When a tab container is focused, you can reorder tabs:
+
+| Key Combo              | Action                     |
+|------------------------|----------------------------|
+| `Alt + Shift + J`      | Move current tab left      |
+| `Alt + Shift + K`      | Move current tab right     |
+
+### Other Tab Actions
+
+| Key Combo              | Action                           |
+|------------------------|----------------------------------|
+| `Alt + Q`              | Close focused tab (not container)|
+| `F11`                  | Toggle fullscreen                |
+| `Super + Q`            | Close entire tab container       |
+
+### Quick Workflow Example
+
+```bash
+1. Open terminal → Super + W → Creates tab container with terminal
+2. Open another terminal → Super + W → Automatically adds to existing tab container
+3. Navigate tabs with Alt + Tab / Alt + Shift + Tab
+4. Reorder tabs with Alt + Shift + J/K
+5. Detach a window with Super + Shift + W
+```
+
+**Notes:**
+- Tab containers are regular bspwm nodes (can be resized, moved, tiled)
+- Each desktop can have its own tab container
+- Uses Alt (Mod1) for tab-specific controls to avoid conflicts with bspwm Super key bindings
+- Custom theming configured in `~/.config/bspwm/tabbed/config.h`
+
+---
+
 ## 📂 Configuration Files
 
 ```
