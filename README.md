@@ -190,19 +190,24 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + Shift + Enter`| Toggle scratchpad terminal             |
 | `Super + Space`        | Launch rofi                            |
 | `Super + Q`            | Close focused window                   |
-| `Super + H`            | Help via keybind viewer                |
+| `Super + /`            | Help via keybind viewer                |
 | `Super + V`            | Audio mixer (pulsemixer) in scratchpad |
 | `Super + T`            | Toggle monocle/tiled layout            |
-| `Super + Tab`          | Cycle to next window                   |
-| `Super + Shift + Tab`  | Cycle to previous window               |
+| `Super + B`            | Launch Firefox                         |
+| `Super + Shift + B`    | Launch Firefox (private window)        |
+| `Super + F`            | Launch file manager (Thunar)           |
+| `Super + E`            | Launch text editor (Geany)             |
+| `Super + G`            | Launch GIMP                            |
+| `Super + D`            | Launch Discord                         |
+| `Super + O`            | Launch OBS                             |
 | `Super + Shift + R`    | Restart bspwm                          |
-| `Super + 1-9,0,-,=`    | Switch to workspace 1-12               |
-| `Super + Shift + 1-9,0,-,=` | Move window to workspace 1-12      |
+| `Super + 1-9,0`        | Switch to workspace 1-10               |
+| `Super + Shift + 1-9,0`| Move window to workspace 1-10          |
 
 Keybindings are configured via:
 
 - `~/.config/sxhkd/sxhkdrc`
-- `~/.config/bspwm/scripts/help` (run manually or with `Super + H`)
+- `~/.config/bspwm/scripts/help` (run manually or with `Super + /`)
 
 ---
 
@@ -351,7 +356,7 @@ Then reload: `pkill -USR1 -x sxhkd`
 Edit `~/.config/bspwm/bspwmrc`:
 
 ```bash
-# Change from 12 to 6 workspaces
+# Change from 10 to 6 workspaces
 bspc monitor -d 1 2 3 4 5 6
 ```
 
