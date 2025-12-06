@@ -19,7 +19,7 @@ super + shift + Return
     ~/.config/bspwm/scripts/scratchpad
 	
 # Show Keybinding Help Script
-super + h
+super + slash
   ~/.config/bspwm/scripts/help
 
 # Launch File Manager (Thunar)
@@ -155,15 +155,15 @@ super + ctrl + Up
 	bspc node -z top 0 -40; bspc node -z bottom -40 0
 
 # Increase Volume (Custom Script)
-super + Insert
+super + F12
     ~/.config/bspwm/scripts/changevolume up
 
 # Decrease Volume (Custom Script)
-super + Delete
+super + F11
 	~/.config/bspwm/scripts/changevolume down
 
 # Mute Volume (Custom Script)
-super + m
+super + F10
 	~/.config/bspwm/scripts/changevolume mute
 
 # Increase Volume (Using pamixer)
@@ -183,11 +183,11 @@ XF86MonBrightnessDown
 	xbacklight -10
 
 # Take a Screenshot (Region Select)
-super + Print
+super + shift + p
 	flameshot gui --path ~/Screenshots/
 
 # Take a Fullscreen Screenshot
-Print
+super + p
 	flameshot full --path ~/Screenshots/
 
 # Resize All Windows Equally
