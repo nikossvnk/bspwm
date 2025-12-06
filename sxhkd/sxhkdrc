@@ -126,7 +126,7 @@ super + shift + Up
 super + shift + Right
 	bspc node -s east
 
-# Switch to Workspace 1-12
+# Switch to Workspace 1-10
 super + {1-9,0}
 	bspc desktop --focus ^{1-9,10}
 
