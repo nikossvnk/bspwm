@@ -27,7 +27,6 @@ bspc rule -a Galculator state=floating layer=normal rectangle=900x600+0+0
 bspc rule -a mpv state=floating layer=normal rectangle 1920x1080+0+0
 bspc rule -a Pavucontrol:pavucontrol state=floating 
 bspc rule -a Lxappearance state=floating layer=normal rectangle 1200x900+0+0
-bspc rule -a 'GitHub Desktop' desktop='^2' follow=on
 bspc rule -a Gimp desktop='^9' follow=on
 bspc rule -a obs desktop='^10' follow=on
 bspc rule -a discord desktop='^8' follow=on
