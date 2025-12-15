@@ -187,7 +187,7 @@ PACKAGES_FONTS=(
 )
 
 PACKAGES_BUILD=(
-    cmake meson ninja-build curl pkg-config
+    cmake meson ninja-build curl pkg-config wget
 )
 
 
