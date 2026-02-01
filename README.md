@@ -406,6 +406,10 @@ timeout = 5
 
 ---
 
+## 📝 License
+
+GPL-2.0 - See [LICENSE](LICENSE) for details.
+
 ## ☕ Support
 
 If this setup has been helpful, consider buying me a coffee:
