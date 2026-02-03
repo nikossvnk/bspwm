@@ -7,7 +7,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 > Part of the [JustAGuy Linux](https://codeberg.org/drewgrif) window manager collection.
 
-![BSPWM Desktop](screenshots/bspwm-desktop.png)
+![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
 
 ---
 
