@@ -35,7 +35,7 @@ xsetroot -cursor_name left_ptr &
 lxpolkit &
 dunst -config ~/.config/bspwm/dunst/dunstrc &
 picom --config ~/.config/bspwm/picom/picom.conf --animations -b &
-feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-rq7jw1_3440x1440.png &
+feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-d8633m_3440x1440.png &
 
 ## Polybar or tint
 ~/.config/bspwm/polybar/polybar-bspwm &
