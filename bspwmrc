@@ -34,7 +34,7 @@ bspc rule -a discord desktop='^8' follow=on
 xsetroot -cursor_name left_ptr &
 lxpolkit &
 dunst -config ~/.config/bspwm/dunst/dunstrc &
-picom --config ~/.config/bspwm/picom/picom.conf --animations -b &
+picom --config ~/.config/bspwm/picom/picom.conf -b &
 feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-d8633m_3440x1440.png &
 
 ## Polybar or tint

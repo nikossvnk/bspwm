@@ -103,7 +103,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 |------------------------|----------------------------------|
 | `bspwm`               | Tiling window manager            |
 | `sxhkd`               | Hotkey daemon                    |
-| `picom` `(FT-Labs)`   | Compositor for transparency      |
+| `picom` `(yshui)`     | Compositor for transparency      |
 | `polybar`             | Status bar                       |
 | `rofi`                | Application launcher             |
 | `dunst`               | Notifications                    |
@@ -129,7 +129,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 ## 🤔 Why These Dependencies?
 
-**picom (FT-Labs fork)**
+**picom (yshui fork)**
 - Enhanced animations and blur effects
 - Better rounded corners support
 - Active development with modern features
