@@ -1,6 +1,9 @@
 # 🌿 bspwm-setup
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
+![Stars](https://img.shields.io/gitea/stars/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=yellow&label=Stars)
+![Forks](https://img.shields.io/gitea/forks/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=blue&label=Forks)
+![Last Commit](https://img.shields.io/gitea/last-commit/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=green&label=Last%20Commit)
 
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
