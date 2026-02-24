@@ -310,7 +310,7 @@ if [ "$ONLY_CONFIG" = false ]; then
     get_script "theming/install_theme.sh"
     
     msg "Downloading wallpaper directory..."
-    git clone --depth 1 https://codeberg.org/justaguylinux/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
+    git clone --depth 1 https://github.com/drewgrif/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
     rm -rf "$CONFIG_DIR/wallpaper/.git"
 
     msg "Downloading display manager installer..."
