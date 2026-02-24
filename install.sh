@@ -310,11 +310,8 @@ if [ "$ONLY_CONFIG" = false ]; then
     get_script "theming/install_theme.sh"
     
     msg "Downloading wallpaper directory..."
-    cd "$CONFIG_DIR"
-    git clone --depth 1 --filter=blob:none --sparse https://codeberg.org/justaguylinux/butterscripts.git "$TEMP_DIR/butterscripts-wallpaper" || die "Failed to clone butterscripts"
-    cd "$TEMP_DIR/butterscripts-wallpaper"
-    git sparse-checkout set wallpaper || die "Failed to set sparse-checkout"
-    cp -r wallpaper "$CONFIG_DIR"/ || die "Failed to copy wallpaper directory"
+    git clone --depth 1 https://codeberg.org/justaguylinux/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
+    rm -rf "$CONFIG_DIR/wallpaper/.git"
 
     msg "Downloading display manager installer..."
     wget -O "$TEMP_DIR/install_lightdm.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/system/install_lightdm.sh"
