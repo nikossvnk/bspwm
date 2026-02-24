@@ -149,6 +149,10 @@ echo
 if [ "$ONLY_CONFIG" = false ]; then
     msg "Updating system..."
     sudo apt-get update && sudo apt-get upgrade -y
+
+    # Add butterrepo for picom, rofi and other packages
+    msg "Checking butterrepo..."
+    wget -qO- "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/setup/add_butterrepo.sh" | bash
 else
     msg "Skipping system update (--only-config mode)"
 fi
@@ -161,7 +165,7 @@ PACKAGES_CORE=(
 )
 
 PACKAGES_UI=(
-    polybar rofi dunst feh lxappearance network-manager-gnome lxpolkit
+    polybar dunst feh lxappearance network-manager-gnome lxpolkit
 )
 
 PACKAGES_FILE_MANAGER=(
@@ -280,7 +284,10 @@ if [ "$ONLY_CONFIG" = false ]; then
     mkdir -p "$TEMP_DIR" && cd "$TEMP_DIR"
 
     msg "Installing picom..."
-    get_script "setup/install_picom.sh"
+    sudo apt-get install -y picom || die "Failed to install picom"
+
+    msg "Installing rofi..."
+    sudo apt-get install -y rofi || die "Failed to install rofi"
 
     msg "Installing wezterm..."
     get_script "wezterm/install_wezterm.sh"
