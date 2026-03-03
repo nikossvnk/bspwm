@@ -289,8 +289,8 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing rofi..."
     sudo apt-get install -y rofi || die "Failed to install rofi"
 
-    msg "Installing wezterm..."
-    get_script "wezterm/install_wezterm.sh"
+    msg "Installing ghostty..."
+    get_script "ghostty/install_ghostty.sh"
 
     msg "Installing st terminal..."
     wget -O "$TEMP_DIR/install_st.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/st/install_st.sh"

@@ -110,7 +110,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `polybar`             | Status bar                       |
 | `rofi`                | Application launcher             |
 | `dunst`               | Notifications                    |
-| `wezterm`             | Terminal emulator (main)         |
+| `ghostty`             | Terminal emulator (main)         |
 | `st`                  | Simple terminal (scratchpad)     |
 | `tabbed`              | Embedded tabbing for X apps      |
 | `firefox-esr`         | Default web browser              |
@@ -150,11 +150,11 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 - Minimal overhead and simple design
 - Built from source for optimal system compatibility
 
-**wezterm for main terminal**
+**ghostty for main terminal**
 - GPU-accelerated rendering
-- Built-in multiplexer (tabs, splits)
+- Native GTK4 UI with built-in tabs and splits
 - Excellent font rendering and ligature support
-- Cross-platform configuration in Lua
+- Simple, fast configuration format
 - Modern features without complexity
 
 **polybar over other status bars**
@@ -189,7 +189,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 | Key Combo              | Action                                |
 |------------------------|----------------------------------------|
-| `Super + Enter`        | Launch terminal (wezterm)              |
+| `Super + Enter`        | Launch terminal (ghostty)              |
 | `Super + Shift + Enter`| Toggle scratchpad terminal             |
 | `Super + Space`        | Launch rofi                            |
 | `Super + Q`            | Close focused window                   |
@@ -300,7 +300,7 @@ When a tab container is focused, you can reorder tabs:
 ### Terminal Configuration
 
 The setup uses two terminals for different purposes:
-- **Main terminal** (`Super + Enter`): Uses wezterm by default
+- **Main terminal** (`Super + Enter`): Uses ghostty by default
 - **Scratchpad terminal** (`Super + Shift + Enter`): Enhanced auto-detection with comprehensive fallback support
 
 #### Scratchpad Terminal Support

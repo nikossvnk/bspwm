@@ -6,9 +6,9 @@ super + b
 super + shift + b
 	firefox -private-window
 
-# Launch Terminal (Wezterm)
+# Launch Terminal (Ghostty)
 super + Return
-	wezterm
+	ghostty
 
 # Launch Rofi Application Menu
 super + space
