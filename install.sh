@@ -310,8 +310,12 @@ if [ "$ONLY_CONFIG" = false ]; then
     get_script "theming/install_theme.sh"
     
     msg "Downloading wallpaper directory..."
-    git clone --depth 1 --progress https://github.com/drewgrif/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
-    rm -rf "$CONFIG_DIR/wallpaper/.git"
+    if [ ! -d "$CONFIG_DIR/wallpaper" ]; then
+        git clone --depth 1 --progress https://github.com/drewgrif/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
+        rm -rf "$CONFIG_DIR/wallpaper/.git"
+    else
+        msg "Wallpaper directory already exists, skipping..."
+    fi
 
     msg "Downloading display manager installer..."
     wget -O "$TEMP_DIR/install_lightdm.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/system/install_lightdm.sh"
