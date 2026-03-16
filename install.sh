@@ -160,7 +160,7 @@ fi
 # Package groups for better organization
 PACKAGES_CORE=(
     xorg xorg-dev xbacklight xbindkeys xvkbd xinput
-    build-essential bspwm sxhkd xdotool
+    build-essential bspwm sxhkd xdotool dbus-x11
     libnotify-bin libnotify-dev
 )
 
