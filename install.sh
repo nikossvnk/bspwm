@@ -47,11 +47,13 @@ trap "rm -rf $TEMP_DIR" EXIT
 
 # Colors
 RED='\033[0;31m'
+YELLOW='\033[1;33m'
 GREEN='\033[0;32m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
 die() { echo -e "${RED}ERROR: $*${NC}" >&2; exit 1; }
+warn() { echo -e "${YELLOW}WARNING: $*${NC}" >&2; }
 msg() { echo -e "${CYAN}$*${NC}"; }
 
 # Export package lists for different distros
@@ -290,7 +292,7 @@ if [ "$ONLY_CONFIG" = false ]; then
     sudo apt-get install -y rofi || die "Failed to install rofi"
 
     msg "Installing ghostty..."
-    get_script "ghostty/install_ghostty.sh"
+    get_script "ghostty/install_ghostty.sh" || warn "Ghostty installation failed - you can install it manually later"
 
     msg "Installing st terminal..."
     wget -O "$TEMP_DIR/install_st.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/st/install_st.sh"
@@ -304,11 +306,11 @@ if [ "$ONLY_CONFIG" = false ]; then
     cd "$TEMP_DIR"
 
     msg "Installing fonts..."
-    get_script "theming/install_nerdfonts.sh"
+    get_script "theming/install_nerdfonts.sh" || warn "Font installation failed - you can install fonts manually later"
 
     msg "Installing themes..."
-    get_script "theming/install_theme.sh"
-    
+    get_script "theming/install_theme.sh" || warn "Theme installation failed - you can install themes manually later"
+
     msg "Downloading wallpaper directory..."
     if [ ! -d "$CONFIG_DIR/wallpaper" ]; then
         git clone --depth 1 --progress https://github.com/drewgrif/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
