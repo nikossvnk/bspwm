@@ -425,7 +425,7 @@ GPL-2.0 - See [LICENSE](LICENSE) for details.
 - [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
 - [Wiki](https://justaguy.wiki) — documentation and guides
 - [Mastodon](https://fosstodon.org/@justaguylinux) — @justaguylinux@fosstodon.org
-- [Butterbian](https://butterbian.org) — project home
+- [Butterbian](https://butterbian.org) — a Debian-based distro
 
 ---
 
