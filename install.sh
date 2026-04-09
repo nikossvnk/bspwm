@@ -7,7 +7,6 @@ set -e
 
 # Command line options
 ONLY_CONFIG=false
-EXPORT_PACKAGES=false
 
 # Parse arguments
 while [[ $# -gt 0 ]]; do
@@ -16,14 +15,9 @@ while [[ $# -gt 0 ]]; do
             ONLY_CONFIG=true
             shift
             ;;
-        --export-packages)
-            EXPORT_PACKAGES=true
-            shift
-            ;;
         --help)
             echo "Usage: $0 [OPTIONS]"
             echo "  --only-config      Only copy config files (skip packages and external tools)"
-            echo "  --export-packages  Export package lists for different distros and exit"
             echo "  --help            Show this help message"
             exit 0
             ;;
@@ -56,82 +50,6 @@ die() { echo -e "${RED}ERROR: $*${NC}" >&2; exit 1; }
 warn() { echo -e "${YELLOW}WARNING: $*${NC}" >&2; }
 msg() { echo -e "${CYAN}$*${NC}"; }
 
-# Export package lists for different distros
-export_packages() {
-    echo "=== BSPWM Setup - Package Lists for Different Distributions ==="
-    echo
-    
-    # Combine all packages
-    local all_packages=(
-        "${PACKAGES_CORE[@]}"
-        "${PACKAGES_UI[@]}"
-        "${PACKAGES_FILE_MANAGER[@]}"
-        "${PACKAGES_AUDIO[@]}"
-        "${PACKAGES_UTILITIES[@]}"
-        "${PACKAGES_TERMINAL[@]}"
-        "${PACKAGES_FONTS[@]}"
-        "${PACKAGES_BUILD[@]}"
-    )
-    
-    echo "DEBIAN/UBUNTU:"
-    echo "sudo apt install ${all_packages[*]}"
-    echo
-    
-    # Arch equivalents
-    local arch_packages=(
-        "xorg-server xorg-xinit xorg-xbacklight xbindkeys xvkbd xorg-xinput"
-        "base-devel bspwm sxhkd xdotool"
-        "libnotify"
-        "polybar rofi dunst feh lxappearance network-manager-applet"
-        "thunar thunar-archive-plugin thunar-volman"
-        "gvfs dialog mtools smbclient cifs-utils ripgrep fd unzip"
-        "pavucontrol pulsemixer pamixer pipewire-pulse"
-        "avahi acpi acpid xfce4-power-manager flameshot"
-        "qimgv firefox xdg-user-dirs-gtk micro"
-        "suckless-tools eza"
-        "ttf-font-awesome terminus-font"
-        "cmake meson ninja curl pkgconf"
-    )
-    
-    echo "ARCH LINUX:"
-    echo "sudo pacman -S ${arch_packages[*]}"
-    echo
-    
-    # Fedora equivalents
-    local fedora_packages=(
-        "xorg-x11-server-Xorg xorg-x11-xinit xbacklight xbindkeys xvkbd xinput"
-        "gcc make git bspwm sxhkd xdotool"
-        "libnotify"
-        "polybar rofi dunst feh lxappearance NetworkManager-gnome"
-        "thunar thunar-archive-plugin thunar-volman"
-        "gvfs dialog mtools samba-client cifs-utils ripgrep fd-find unzip"
-        "pavucontrol pulsemixer pamixer pipewire-pulseaudio"
-        "avahi acpi acpid xfce4-power-manager flameshot"
-        "qimgv firefox xdg-user-dirs-gtk micro"
-        "eza"
-        "fontawesome-fonts terminus-fonts"
-        "cmake meson ninja-build curl pkgconfig"
-    )
-    
-    echo "FEDORA:"
-    echo "sudo dnf install ${fedora_packages[*]}"
-    echo
-    
-    echo "NOTE: Some packages may have different names or may not be available"
-    echo "in all distributions. You may need to:"
-    echo "  - Find equivalent packages in your distro's repositories"
-    echo "  - Install some tools from source"
-    echo "  - Use alternative package managers (AUR for Arch, Flatpak, etc.)"
-    echo
-    echo "After installing packages, you can use:"
-    echo "  $0 --only-config    # To copy just the BSPWM configuration files"
-}
-
-# Check if we should export packages and exit
-if [ "$EXPORT_PACKAGES" = true ]; then
-    export_packages
-    exit 0
-fi
 
 # Banner
 clear
@@ -167,7 +85,7 @@ PACKAGES_CORE=(
 )
 
 PACKAGES_UI=(
-    polybar dunst feh lxappearance network-manager-gnome lxpolkit
+    polybar dunst feh lxappearance xsettingsd network-manager-gnome lxpolkit
 )
 
 PACKAGES_FILE_MANAGER=(

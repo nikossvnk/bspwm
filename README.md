@@ -33,12 +33,10 @@ The installer supports the following options:
 
 Options:
   --only-config      Only copy config files (skip packages and external tools)
-  --export-packages  Export package lists for different distros and exit
   --help             Show help message
 ```
 
-**New Features:**
-- **Export packages**: Use `--export-packages` to see equivalent package lists for Arch Linux and Fedora
+**Features:**
 - **Streamlined installation**: Simpler, more reliable installation process
 - **Better error handling**: Installation fails fast on errors to prevent partial setups
 
@@ -89,9 +87,6 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 ### Advanced Usage Examples
 
 ```bash
-# Export package lists for other distributions
-./install.sh --export-packages
-
 # Update only configuration files (useful for non-Debian systems)
 ./install.sh --only-config
 ```
