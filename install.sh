@@ -61,7 +61,8 @@ echo " |b|s|p|w|m| |s|e|t|u|p|    | "
 echo " +-+-+-+-+-+-+-+-+-+-+-+-+-+ "
 echo -e "${NC}\n"
 
-read -p "Install BSPWM? (Y/n) " -r[[ $REPLY =~ ^[Nn]$ ]] && exit 0
+read -p "Install BSPWM? (Y/n) " -r < /dev/tty
+[[ $REPLY =~ ^[Nn]$ ]] && exit 0
 
 # Update system
 if [ "$ONLY_CONFIG" = false ]; then
@@ -154,12 +155,14 @@ fi
 # Handle existing config
 if [ -d "$CONFIG_DIR" ]; then
     clear
-    read -p "Found existing bspwm config. Backup? (y/N) " -r    if [[ $REPLY =~ ^[Yy]$ ]]; then
+    read -p "Found existing bspwm config. Backup? (y/N) " -r < /dev/tty
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
         mv "$CONFIG_DIR" "$CONFIG_DIR.bak.$(date +%s)"
         msg "Backed up existing config"
     else
         clear
-        read -p "Overwrite without backup? (y/N) " -r        [[ $REPLY =~ ^[Yy]$ ]] || die "Installation cancelled"
+        read -p "Overwrite without backup? (y/N) " -r < /dev/tty
+        [[ $REPLY =~ ^[Yy]$ ]] || die "Installation cancelled"
         rm -rf "$CONFIG_DIR"
     fi
 fi
@@ -240,7 +243,8 @@ if [ "$ONLY_CONFIG" = false ]; then
 
     # Optional tools
     clear
-    read -p "Install optional tools (browsers, editors, etc)? (Y/n) " -r    if [[ ! $REPLY =~ ^[Nn]$ ]]; then
+    read -p "Install optional tools (browsers, editors, etc)? (Y/n) " -r < /dev/tty
+    if [[ ! $REPLY =~ ^[Nn]$ ]]; then
         msg "Downloading optional tools installer..."
         wget -O "$TEMP_DIR/optional_tools.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/setup/optional_tools.sh"
         chmod +x "$TEMP_DIR/optional_tools.sh"
