@@ -61,8 +61,9 @@ echo " |b|s|p|w|m| |s|e|t|u|p|    | "
 echo " +-+-+-+-+-+-+-+-+-+-+-+-+-+ "
 echo -e "${NC}\n"
 
-read -p "Install BSPWM? (Y/n) " -r < /dev/tty
-[[ $REPLY =~ ^[Nn]$ ]] && exit 0
+read -p "Install BSPWM? (y/n) " -n 1 -r
+echo
+[[ ! $REPLY =~ ^[Yy]$ ]] && exit 1
 
 # Update system
 if [ "$ONLY_CONFIG" = false ]; then
@@ -137,8 +138,8 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing terminal tools..."
     sudo apt-get install -y "${PACKAGES_TERMINAL[@]}" || die "Failed to install terminal tools"
     
-    # Try eza first (maintained), fall back to exa (legacy)
-    sudo apt-get install -y eza 2>/dev/null || sudo apt-get install -y exa 2>/dev/null || msg "Note: eza/exa not available, skipping..."
+    # Try exa first (Debian 12), then eza (newer Ubuntu)
+    sudo apt-get install -y exa 2>/dev/null || sudo apt-get install -y eza 2>/dev/null || msg "Note: exa/eza not available, skipping..."
 
     msg "Installing fonts..."
     sudo apt-get install -y "${PACKAGES_FONTS[@]}" || die "Failed to install fonts"
@@ -155,13 +156,15 @@ fi
 # Handle existing config
 if [ -d "$CONFIG_DIR" ]; then
     clear
-    read -p "Found existing bspwm config. Backup? (y/N) " -r < /dev/tty
+    read -p "Found existing bspwm config. Backup? (y/n) " -n 1 -r
+    echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         mv "$CONFIG_DIR" "$CONFIG_DIR.bak.$(date +%s)"
         msg "Backed up existing config"
     else
         clear
-        read -p "Overwrite without backup? (y/N) " -r < /dev/tty
+        read -p "Overwrite without backup? (y/n) " -n 1 -r
+        echo
         [[ $REPLY =~ ^[Yy]$ ]] || die "Installation cancelled"
         rm -rf "$CONFIG_DIR"
     fi
@@ -243,8 +246,9 @@ if [ "$ONLY_CONFIG" = false ]; then
 
     # Optional tools
     clear
-    read -p "Install optional tools (browsers, editors, etc)? (Y/n) " -r < /dev/tty
-    if [[ ! $REPLY =~ ^[Nn]$ ]]; then
+    read -p "Install optional tools (browsers, editors, etc)? (y/n) " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
         msg "Downloading optional tools installer..."
         wget -O "$TEMP_DIR/optional_tools.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/setup/optional_tools.sh"
         chmod +x "$TEMP_DIR/optional_tools.sh"
