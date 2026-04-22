@@ -56,5 +56,5 @@ if [ ! -f "$HOME/.cache/bspwm/welcomed" ]; then
 	touch "$HOME/.cache/bspwm/welcomed"
 	(sleep 3; notify-send -u normal -t 15000 \
 		"Welcome to bspwm" \
-		"Press Super + / anytime to see all keybindings.\nSee ~/QUICKSTART.md for a cheat sheet.") &
+		"Press Super + / anytime to see all keybindings.&#10;See ~/QUICKSTART.md for a cheat sheet.") &
 fi
