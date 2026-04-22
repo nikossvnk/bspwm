@@ -194,6 +194,11 @@ find "$CONFIG_DIR"/scripts -type f -exec chmod +x {} \; 2>/dev/null || true
 xdg-user-dirs-update
 mkdir -p ~/Screenshots
 
+# Drop quickstart cheatsheet in $HOME (user can delete once read)
+if [ -f "$SCRIPT_DIR/QUICKSTART.md" ]; then
+    cp "$SCRIPT_DIR/QUICKSTART.md" "$HOME/QUICKSTART.md"
+fi
+
 # Butterscript helper
 get_script() {
     wget -qO- "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/$1" | bash
@@ -267,4 +272,5 @@ fi
 # Done
 echo -e "\n${GREEN}Installation complete!${NC}"
 echo "1. Log out and select 'bspwm' from your display manager"
-echo "2. Press Super+H for keybindings"
+echo "2. Press Super + / for keybindings"
+echo "3. See ~/QUICKSTART.md for a quick reference"

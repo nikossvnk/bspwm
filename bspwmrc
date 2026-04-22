@@ -49,3 +49,12 @@ if hash sxhkd >/dev/null 2>&1; then
 	sleep 0.5
 	sxhkd -c "$HOME/.config/bspwm/sxhkd/sxhkdrc" &
 fi
+
+# First-login welcome (shown once, dismissable)
+if [ ! -f "$HOME/.cache/bspwm/welcomed" ]; then
+	mkdir -p "$HOME/.cache/bspwm"
+	touch "$HOME/.cache/bspwm/welcomed"
+	(sleep 3; notify-send -u normal -t 15000 \
+		"Welcome to bspwm" \
+		"Press Super + / anytime to see all keybindings.\nSee ~/QUICKSTART.md for a cheat sheet.") &
+fi
