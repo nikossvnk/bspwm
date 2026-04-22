@@ -1,22 +1,40 @@
 #!/bin/bash
 
-# Extract keybindings and descriptions and format into fixed-width columns
-keybindings=$(awk '
-    /^[a-z]/ && last { 
-        # Use printf for consistent column widths and padding
-        printf "%-30s | %-40s\n", $0, last 
+SXHKDRC="$HOME/.config/bspwm/sxhkd/sxhkdrc"
+THEME="$HOME/.config/bspwm/rofi/keybinds.rasi"
+
+rows=$(awk '
+    function xmlesc(s) {
+        gsub(/&/, "\\&amp;", s)
+        gsub(/</, "\\&lt;", s)
+        return s
     }
-    { last="" } 
-    /^#/ { last=substr($0, 3) }' ~/.config/bspwm/sxhkd/sxhkdrc)
+    BEGIN { last = "" }
 
-# Pad the content with a fixed-width column approach
-formatted_keybindings=$(echo "$keybindings" | column -t -s '|')
+    # Section marker: # === NAME ===
+    /^#[[:space:]]*===[[:space:]]+.+[[:space:]]+===[[:space:]]*$/ {
+        s = $0
+        sub(/^#[[:space:]]*===[[:space:]]+/, "", s)
+        sub(/[[:space:]]+===[[:space:]]*$/, "", s)
+        printf "<span size=\"large\" weight=\"bold\" foreground=\"#ff8f40\">── %s ──</span>\n", xmlesc(s)
+        last = ""
+        next
+    }
 
-# Show in rofi and capture the selected line
-selected=$(echo "$formatted_keybindings" | rofi -dmenu -i -p "Keybindings" -line-padding 4 -hide-scrollbar -theme ~/.config/bspwm/rofi/keybinds.rasi)
+    # Regular comment → buffer as description
+    /^#/ { last = substr($0, 3); next }
 
-# Execute the selected keybinding's command (if needed)
-if [ -n "$selected" ]; then
-    command=$(echo "$selected" | awk -F'|' '{print $1}' | xargs)
-    nohup $command &>/dev/null &
-fi
+    # Keybind line (starts with letter, including XF86 / Print)
+    /^[A-Za-z]/ && last {
+        key  = xmlesc($0)
+        desc = xmlesc(last)
+        printf "<span foreground=\"#78a9ff\">%-30s</span>  %s\n", key, desc
+        last = ""
+        next
+    }
+
+    { last = "" }
+' "$SXHKDRC")
+
+echo "$rows" | rofi -dmenu -markup-rows -i -p "Keybindings" \
+    -line-padding 4 -hide-scrollbar -theme "$THEME"

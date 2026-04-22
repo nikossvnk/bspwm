@@ -1,12 +1,26 @@
-# Launch Browser (Firefox)
+# === LAUNCH ===
+
+# Launch Browser (Firefox-esr)
 super + b
-	firefox 
+    firefox-esr
 
 # Launch Private Browser (Firefox Incognito Mode)
 super + shift + b
-	firefox -private-window
+	firefox-esr -private-window
 
-# Launch Terminal (Ghostty)
+# Gitea Notes Updates
+super + shift + g
+    ~/.config/suckless/scripts/git-notes-status.sh
+
+# Helium browser
+super + c
+    helium
+
+# Helium browser (incognito)
+super + shift + c
+    helium --incognito
+
+# Launch Terminal (Wezterm)
 super + Return
 	ghostty
 
@@ -17,7 +31,7 @@ super + space
 # Toggle Scratchpad Terminal
 super + shift + Return
     ~/.config/bspwm/scripts/scratchpad
-	
+
 # Show Keybinding Help Script
 super + slash
   ~/.config/bspwm/scripts/help
@@ -38,6 +52,10 @@ super + g
 super + v
    ~/.config/bspwm/scripts/scratchpad pulsemixer pulsemixer
 
+# Paste to note (bashrc note)
+super + shift + v
+    bash -ic 'note clip && notify-send " Clipboard saved to notes"'
+
 # Launch Discord
 super + d
 	Discord
@@ -46,6 +64,8 @@ super + d
 super + o
 	obs
 
+# === WINDOW STATE ===
+
 # Set Window State: Floating Mode
 super + shift + space
 	bspc node -t ~floating
@@ -53,7 +73,7 @@ super + shift + space
 # Set Window State: Fullscreen Mode
 super + shift + f
 	bspc node -t fullscreen
-    
+
 # Toggle monocle/tiled layout
 super + t
       bspc desktop -l next
@@ -64,12 +84,14 @@ super + w
 
 # Detach window from tab container
 super + shift + w
-      ~/.config/bspwm/scripts/bspwm-tabs detach 
+      ~/.config/bspwm/scripts/bspwm-tabs detach
+
+# === WM CONTROL ===
 
 # Reload sxhkd (Hotkey Daemon)
 super + Escape
 	pkill -USR1 -x sxhkd; notify-send 'sxhkd' 'Reloaded config'
-	
+
 # Reload bspwm (Window Manager)
 super + shift + r
 	bspc wm -r; notify-send 'bspwm' 'Restarted'
@@ -81,10 +103,12 @@ super + shift + q
 # Close Focused Window
 super + q
 	bspc node -c
-	
+
 # Shutdown or Reboot
 super + x
 	~/.config/bspwm/scripts/power
+
+# === WINDOW NAVIGATION ===
 
 # Rotate Window 90° Clockwise
 super + i
@@ -126,23 +150,43 @@ super + shift + Up
 super + shift + Right
 	bspc node -s east
 
+# === WORKSPACES ===
+
 # Switch to Workspace 1-10
 super + {1-9,0}
 	bspc desktop --focus ^{1-9,10}
+
+# Switch to Workspace 11
+super + minus
+	bspc desktop --focus ^11
+
+# Switch to Workspace 12
+super + equal
+	bspc desktop --focus ^12
 
 # Move Focused Window to Workspace 1-10
 super + shift + {1-9,0}
 	bspc node --to-desktop ^{1-9,10}
 
-# Shrink window width both sides
-super + ctrl + Left
-	bspc node -z right -40 0; bspc node -z left -40 0
+# Move Focused Window to Workspace 11
+super + shift + minus
+	bspc node --to-desktop ^11
+
+# Move Focused Window to Workspace 12
+super + shift + equal
+	bspc node --to-desktop ^12
+
+# === WINDOW RESIZE ===
 
 # Expand window width both sides
-super + ctrl + Right
+super + ctrl + Left
 	bspc node -z right 40 0; bspc node -z left 40 0
 
-# Resize Window: Expand Down
+# Shrink window width both sides
+super + ctrl + Right
+	bspc node -z right -40 0; bspc node -z left -40 0
+
+# Resize Window: Shrink Down
 super + ctrl + Down
 	bspc node -z top 0 40; bspc node -z bottom 40 0
 
@@ -150,17 +194,31 @@ super + ctrl + Down
 super + ctrl + Up
 	bspc node -z top 0 -40; bspc node -z bottom -40 0
 
+# Resize All Windows Equally
+super + ctrl + equal
+	bspc query -N -d | xargs -I % bspc node % -B
+
+# === MEDIA & BRIGHTNESS ===
+
 # Increase Volume (Custom Script)
-super + F12
+super + Insert
     ~/.config/bspwm/scripts/changevolume up
 
 # Decrease Volume (Custom Script)
+super + Delete
+	~/.config/bspwm/scripts/changevolume down
+
+# Mute Volume
+super + F10
+	~/.config/bspwm/scripts/changevolume mute
+
+# Decrease Volume
 super + F11
 	~/.config/bspwm/scripts/changevolume down
 
-# Mute Volume (Custom Script)
-super + F10
-	~/.config/bspwm/scripts/changevolume mute
+# Increase Volume
+super + F12
+	~/.config/bspwm/scripts/changevolume up
 
 # Increase Volume (Using pamixer)
 XF86AudioRaiseVolume
@@ -178,14 +236,20 @@ XF86MonBrightnessUp
 XF86MonBrightnessDown
 	xbacklight -10
 
+# === SCREENSHOTS ===
+
 # Take a Screenshot (Region Select)
-super + shift + p
+super + Print
 	flameshot gui --path ~/Screenshots/
 
 # Take a Fullscreen Screenshot
-super + p
+Print
 	flameshot full --path ~/Screenshots/
 
-# Resize All Windows Equally
-super + equal
-	bspc query -N -d | xargs -I % bspc node % -B
+# Take a Screenshot (Region Select)
+super + shift + s
+	flameshot gui --path ~/Screenshots/
+
+# Take a Fullscreen Screenshot
+super + s
+	flameshot full --path ~/Screenshots/
