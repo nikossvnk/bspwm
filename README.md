@@ -8,7 +8,7 @@
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-> Part of the [JustAGuy Linux](https://codeberg.org/drewgrif) window manager collection.
+> Part of the [JustAGuy Linux](https://codeberg.org/justaguylinux) window manager collection — installable standalone or via [butterknife](https://codeberg.org/justaguylinux/butterknife), the installer for [Butterbian](https://butterbian.org).
 
 ![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
 
@@ -199,13 +199,15 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + D`            | Launch Discord                         |
 | `Super + O`            | Launch OBS                             |
 | `Super + Shift + R`    | Restart bspwm                          |
-| `Super + 1-9,0`        | Switch to workspace 1-10               |
-| `Super + Shift + 1-9,0`| Move window to workspace 1-10          |
+| `Super + 1-0, -, =`    | Switch to workspace 1-12               |
+| `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
 
 Keybindings are configured via:
 
-- `~/.config/sxhkd/sxhkdrc`
+- `~/.config/bspwm/sxhkd/sxhkdrc`
 - `~/.config/bspwm/scripts/help` (run manually or with `Super + /`)
+
+On first login, a welcome notification points to `~/QUICKSTART.md` — a short cheat sheet you can delete when you're comfortable.
 
 ---
 
@@ -354,7 +356,7 @@ Then reload: `pkill -USR1 -x sxhkd`
 Edit `~/.config/bspwm/bspwmrc`:
 
 ```bash
-# Change from 10 to 6 workspaces
+# Default is 12 workspaces; shrink to 6
 bspc monitor -d 1 2 3 4 5 6
 ```
 
