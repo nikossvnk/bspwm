@@ -207,7 +207,7 @@ Keybindings are configured via:
 - `~/.config/bspwm/sxhkd/sxhkdrc`
 - `~/.config/bspwm/scripts/help` (run manually or with `Super + /`)
 
-On first login, a welcome notification points to `~/QUICKSTART.md` — a short cheat sheet you can delete when you're comfortable.
+On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a short cheat sheet you can delete when you're comfortable.
 
 ---
 

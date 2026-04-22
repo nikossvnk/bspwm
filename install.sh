@@ -196,7 +196,7 @@ mkdir -p ~/Screenshots
 
 # Drop quickstart cheatsheet in $HOME (user can delete once read)
 if [ -f "$SCRIPT_DIR/QUICKSTART.md" ]; then
-    cp "$SCRIPT_DIR/QUICKSTART.md" "$HOME/QUICKSTART.md"
+    cp "$SCRIPT_DIR/QUICKSTART.md" "$HOME/QUICKSTART-bspwm.md"
 fi
 
 # Butterscript helper
@@ -273,4 +273,4 @@ fi
 echo -e "\n${GREEN}Installation complete!${NC}"
 echo "1. Log out and select 'bspwm' from your display manager"
 echo "2. Press Super + / for keybindings"
-echo "3. See ~/QUICKSTART.md for a quick reference"
+echo "3. See ~/QUICKSTART-bspwm.md for a quick reference"

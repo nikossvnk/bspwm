@@ -38,4 +38,4 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 - Press `Super + /` — searchable keybind reference
 - Repo: <https://codeberg.org/justaguylinux/bspwm-setup>
 
-Delete this file (`rm ~/QUICKSTART.md`) whenever you're done with it.
+Delete this file (`rm ~/QUICKSTART-bspwm.md`) whenever you're done with it.
