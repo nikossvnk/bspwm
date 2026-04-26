@@ -20,7 +20,7 @@ super + c
 super + shift + c
     helium --incognito
 
-# Launch Terminal (Wezterm)
+# Launch Terminal (Ghostty)
 super + Return
 	ghostty
 
