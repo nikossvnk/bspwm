@@ -85,7 +85,7 @@ PACKAGES_CORE=(
 )
 
 PACKAGES_UI=(
-    polybar dunst feh lxappearance xsettingsd network-manager-gnome lxpolkit
+    polybar dunst feh nwg-look xsettingsd network-manager-gnome lxpolkit
 )
 
 PACKAGES_FILE_MANAGER=(
