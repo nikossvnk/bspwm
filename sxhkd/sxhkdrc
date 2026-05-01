@@ -1,5 +1,17 @@
 # === LAUNCH ===
 
+# Launch Rofi Application Menu
+super + space
+   	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
+
+# Launch Terminal (Ghostty)
+super + Return
+	ghostty
+
+# Toggle Scratchpad Terminal
+super + shift + Return
+    ~/.config/bspwm/scripts/scratchpad
+
 # Launch Browser (Firefox-esr)
 super + b
     firefox-esr
@@ -19,18 +31,6 @@ super + c
 # Helium browser (incognito)
 super + shift + c
     helium --incognito
-
-# Launch Terminal (Ghostty)
-super + Return
-	ghostty
-
-# Launch Rofi Application Menu
-super + space
-   	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
-
-# Toggle Scratchpad Terminal
-super + shift + Return
-    ~/.config/bspwm/scripts/scratchpad
 
 # Show Keybinding Help Script
 super + slash
