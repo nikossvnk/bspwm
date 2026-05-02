@@ -209,6 +209,8 @@ Keybindings are configured via:
 
 On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a short cheat sheet you can delete when you're comfortable.
 
+> **Note:** sxhkd only reliably binds keys in the `a-z` / standard ASCII range. If you use a non-US keyboard layout (German, French, Russian, Japanese, etc.), bindings that involve characters outside that range may not fire. You'll need to rework the relevant `sxhkdrc` entries to use keysyms that exist on your layout, or remove them.
+
 ---
 
 ## 📑 Tab Management with bspwm-tabs
