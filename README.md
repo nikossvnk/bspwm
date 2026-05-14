@@ -24,6 +24,8 @@ chmod +x install.sh
 ./install.sh
 ```
 
+> ⚠️ **XLibre users:** This script installs `xorg` as part of its core packages, which will replace [XLibre](https://x11libre.net/) if you've installed it. Remove `xorg` from `PACKAGES_CORE` in `install.sh` before running, or use `--only-config` to skip package installation entirely.
+
 ### Installation Options
 
 The installer supports the following options:
