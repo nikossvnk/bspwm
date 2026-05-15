@@ -1,17 +1,18 @@
 #!/bin/bash
 
 # help — rofi-rendered keybind cheatsheet, parsed from sxhkdrc.
-# Section headers use the accent color extracted from the active rofi theme
-# (first #hex inside `window { }`). Keybind names are bold, no fixed color,
-# so the row text follows the theme's foreground.
+# Section headers use the `header:` color from colors.rasi (kept distinct
+# from selection accent so highlighted rows don't disappear). Keybind names
+# are bold, no fixed color — text follows the theme's foreground.
 
 SXHKDRC="$HOME/.config/bspwm/sxhkd/sxhkdrc"
 THEME="$HOME/.config/bspwm/rofi/keybinds.rasi"
+COLORS="$HOME/.config/bspwm/rofi/colors.rasi"
 
 [ -r "$SXHKDRC" ] || { notify-send "help" "sxhkdrc not found: $SXHKDRC"; exit 1; }
 
-# Pull accent color from the active theme (first #hex inside `window { }`)
-ACCENT=$(awk '/^window[[:space:]]*\{/,/^\}/' "$THEME" | grep -oE '#[0-9a-fA-F]{6}' | head -1)
+# Pull section-header color from colors.rasi (theme switcher rewrites it).
+ACCENT=$(grep -E '^[[:space:]]*header:' "$COLORS" 2>/dev/null | grep -oE '#[0-9a-fA-F]{6}' | head -1)
 ACCENT=${ACCENT:-#ff8f40}
 
 awk -v accent="$ACCENT" '

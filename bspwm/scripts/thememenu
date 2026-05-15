@@ -1,0 +1,173 @@
+#!/bin/bash
+
+# thememenu — bspwm theme switcher.
+# Reads themes from ~/.config/bspwm/themes/<name>/ and swaps the active
+# colors, ghostty/GTK names, dunst colors, wallpaper. Then reloads daemons.
+
+set -u
+
+BSPWM_DIR="$HOME/.config/bspwm"
+THEMES_DIR="$BSPWM_DIR/themes"
+ACTIVE_THEME_FILE="$HOME/.cache/bspwm/current_theme"
+
+ACTIVE_COLORS_SH="$BSPWM_DIR/colors.sh"
+ACTIVE_POLYBAR_COLORS="$BSPWM_DIR/polybar/colors.ini"
+ACTIVE_ROFI_COLORS="$BSPWM_DIR/rofi/colors.rasi"
+DUNSTRC="$BSPWM_DIR/dunst/dunstrc"
+BSPWMRC="$BSPWM_DIR/bspwmrc"
+
+GHOSTTY_CONF="$HOME/.config/ghostty/config"
+WEZTERM_CONF="$HOME/.config/wezterm/wezterm.lua"
+GTK3_CONF="$HOME/.config/gtk-3.0/settings.ini"
+XSETTINGSD_CONF="$HOME/.xsettingsd"
+WALLPAPER_DIR="$BSPWM_DIR/wallpaper"
+
+ROFI_THEME="$BSPWM_DIR/rofi/config.rasi"
+
+mkdir -p "$(dirname "$ACTIVE_THEME_FILE")"
+
+# --- helpers ---
+
+# cfg_get FILE KEY — print the value of `key = value` lines (trims whitespace).
+cfg_get() {
+    awk -v k="$2" '
+        $0 !~ /^[[:space:]]*#/ {
+            n = index($0, "=")
+            if (n > 0) {
+                key = substr($0, 1, n-1); val = substr($0, n+1)
+                gsub(/^[[:space:]]+|[[:space:]]+$/, "", key)
+                gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+                if (key == k) { print val; exit }
+            }
+        }' "$1"
+}
+
+notify() { notify-send -a "Theme" -u "${2:-normal}" -t "${3:-2000}" "Theme" "$1"; }
+
+# --- main ---
+
+current=$(cat "$ACTIVE_THEME_FILE" 2>/dev/null || echo "default")
+
+if [ "${1:-}" ]; then
+    target="$1"
+else
+    target=$(ls -1 "$THEMES_DIR" 2>/dev/null | sort | \
+        rofi -dmenu -i -p "Theme ($current)" -theme "$ROFI_THEME")
+fi
+
+[ -z "$target" ] && exit 0
+
+THEME_DIR="$THEMES_DIR/$target"
+[ -d "$THEME_DIR" ] || { notify "Missing theme: $target" critical; exit 1; }
+
+CONF="$THEME_DIR/theme.conf"
+[ -r "$CONF" ] || { notify "Missing $CONF" critical; exit 1; }
+
+display_name=$(cfg_get "$CONF" name)
+display_name=${display_name:-$target}
+
+if [ "$current" = "$target" ]; then
+    notify "Already using $display_name" low 1500
+    exit 0
+fi
+
+# 1. Copy color includes.
+cp "$THEME_DIR/colors.sh"   "$ACTIVE_COLORS_SH"
+cp "$THEME_DIR/colors.ini"  "$ACTIVE_POLYBAR_COLORS"
+cp "$THEME_DIR/colors.rasi" "$ACTIVE_ROFI_COLORS"
+
+# 2. Ghostty.
+ghostty=$(cfg_get "$CONF" ghostty)
+if [ -n "$ghostty" ] && [ -f "$GHOSTTY_CONF" ]; then
+    if grep -q '^theme = ' "$GHOSTTY_CONF"; then
+        sed -i "s|^theme = .*|theme = ${ghostty}|" "$GHOSTTY_CONF"
+    else
+        sed -i "1i theme = ${ghostty}" "$GHOSTTY_CONF"
+    fi
+    pkill -USR2 ghostty 2>/dev/null || true
+fi
+
+# 2b. Wezterm (auto-reloads on file change).
+wezterm=$(cfg_get "$CONF" wezterm)
+if [ -n "$wezterm" ] && [ -f "$WEZTERM_CONF" ]; then
+    sed -i "s|config\.color_scheme[[:space:]]*=.*|config.color_scheme = \"${wezterm}\"|" "$WEZTERM_CONF"
+fi
+
+# 3. GTK + icons.
+gtk=$(cfg_get "$CONF" gtk)
+icons=$(cfg_get "$CONF" icons)
+if [ -f "$GTK3_CONF" ]; then
+    [ -n "$gtk" ]   && sed -i "s|^gtk-theme-name=.*|gtk-theme-name=${gtk}|"           "$GTK3_CONF"
+    [ -n "$icons" ] && sed -i "s|^gtk-icon-theme-name=.*|gtk-icon-theme-name=${icons}|" "$GTK3_CONF"
+fi
+if [ -f "$XSETTINGSD_CONF" ]; then
+    [ -n "$gtk" ]   && sed -i "s|^Net/ThemeName .*|Net/ThemeName \"${gtk}\"|"             "$XSETTINGSD_CONF"
+    [ -n "$icons" ] && sed -i "s|^Net/IconThemeName .*|Net/IconThemeName \"${icons}\"|"   "$XSETTINGSD_CONF"
+    killall xsettingsd 2>/dev/null || true
+    xsettingsd >/dev/null 2>&1 &
+fi
+
+# 4. Wallpaper.
+wp=$(cfg_get "$CONF" wallpaper)
+if [ -n "$wp" ] && [ -f "$WALLPAPER_DIR/$wp" ]; then
+    feh --bg-fill "$WALLPAPER_DIR/$wp"
+    sed -i "s|feh --bg-fill.*|feh --bg-fill ~/.config/bspwm/wallpaper/${wp} \&|" "$BSPWMRC"
+fi
+
+# 5. Dunst (section-aware sed via awk).
+TMP_DUNST=$(mktemp)
+awk \
+    -v g_fr="$(cfg_get "$CONF" dunst_frame_global)" \
+    -v l_bg="$(cfg_get "$CONF" dunst_bg_low)" \
+    -v l_fg="$(cfg_get "$CONF" dunst_fg_low)" \
+    -v l_fr="$(cfg_get "$CONF" dunst_frame_low)" \
+    -v l_hl="$(cfg_get "$CONF" dunst_highlight_low)" \
+    -v n_bg="$(cfg_get "$CONF" dunst_bg_normal)" \
+    -v n_fg="$(cfg_get "$CONF" dunst_fg_normal)" \
+    -v n_fr="$(cfg_get "$CONF" dunst_frame_normal)" \
+    -v n_hl="$(cfg_get "$CONF" dunst_highlight_normal)" \
+    -v c_bg="$(cfg_get "$CONF" dunst_bg_critical)" \
+    -v c_fg="$(cfg_get "$CONF" dunst_fg_critical)" \
+    -v c_fr="$(cfg_get "$CONF" dunst_frame_critical)" \
+    -v c_hl="$(cfg_get "$CONF" dunst_highlight_critical)" '
+BEGIN {
+    section = "global"
+    m["global","frame_color"]       = g_fr
+    m["urgency_low","background"]   = l_bg
+    m["urgency_low","foreground"]   = l_fg
+    m["urgency_low","frame_color"]  = l_fr
+    m["urgency_low","highlight"]    = l_hl
+    m["urgency_normal","background"]  = n_bg
+    m["urgency_normal","foreground"]  = n_fg
+    m["urgency_normal","frame_color"] = n_fr
+    m["urgency_normal","highlight"]   = n_hl
+    m["urgency_critical","background"]  = c_bg
+    m["urgency_critical","foreground"]  = c_fg
+    m["urgency_critical","frame_color"] = c_fr
+    m["urgency_critical","highlight"]   = c_hl
+}
+/^\[/ { section = $0; gsub(/^\[|\]$/, "", section); print; next }
+{
+    if (match($0, /^[[:space:]]*[a-z_]+[[:space:]]*=/)) {
+        key = $0
+        sub(/[[:space:]]*=.*$/, "", key)
+        sub(/^[[:space:]]+/, "", key)
+        if ((section,key) in m && m[section,key] != "") {
+            sub(/"[^"]*"/, "\"" m[section,key] "\"")
+        }
+    }
+    print
+}
+' "$DUNSTRC" > "$TMP_DUNST" && mv "$TMP_DUNST" "$DUNSTRC"
+
+# 6. Reload bspwm — this re-execs bspwmrc, which (via its restart guards)
+#    relaunches dunst with the new colors AND restarts polybar via its
+#    launcher. Border colors take effect from the freshly-sourced colors.sh.
+bspc wm -r
+
+# 7. Persist.
+echo "$target" > "$ACTIVE_THEME_FILE"
+
+# 8. Wait for dunst to come up on D-Bus, then notify.
+sleep 0.5
+notify "Switched to $display_name"

@@ -32,6 +32,10 @@ super + shift + c
 super + slash
 	~/.config/bspwm/scripts/help
 
+# Theme Switcher (rofi)
+super + shift + t
+	~/.config/bspwm/scripts/thememenu
+
 # Launch File Manager (Thunar)
 super + f
 	thunar
