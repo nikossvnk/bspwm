@@ -10,6 +10,8 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 > Part of the [JustAGuy Linux](https://codeberg.org/justaguylinux) window manager collection — installable standalone or via [butterknife](https://codeberg.org/justaguylinux/butterknife), the installer for [Butterbian](https://butterbian.org).
 
+> **📖 Deep dive: [the wiki](https://codeberg.org/justaguylinux/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the theme switcher? Pages exist for each.
+
 ![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
 
 ---
@@ -126,44 +128,9 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 ---
 
-## 🤔 Why These Dependencies?
+## 🤔 Why These Pieces?
 
-**picom (yshui fork)**
-- Enhanced animations and blur effects
-- Better rounded corners support
-- Active development with modern features
-- Superior performance compared to standard picom
-
-**st (Simple Terminal) for scratchpad**
-- Minimal resource footprint (~2MB RAM)
-- Instant launch time
-- Perfect for quick access scratchpad use
-- Highly customizable via patches
-
-**tabbed (suckless tabbing solution)**
-- Universal tabbing interface for X applications
-- Works with st, surf, and other embed-capable programs
-- Minimal overhead and simple design
-- Built from source for optimal system compatibility
-
-**ghostty for main terminal**
-- GPU-accelerated rendering
-- Native GTK4 UI with built-in tabs and splits
-- Excellent font rendering and ligature support
-- Simple, fast configuration format
-- Modern features without complexity
-
-**polybar over other status bars**
-- Modular design with extensive module support
-- Clean, customizable appearance
-- Built-in support for bspwm workspaces
-- Active community with many examples
-
-**rofi over dmenu**
-- Modern, themeable interface
-- Multiple modes (drun, window, ssh)
-- Better keyboard navigation
-- Icon support and more visual options
+The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Architecture)**.
 
 ---
 
@@ -199,6 +166,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + D`            | Launch Discord                         |
 | `Super + O`            | Launch OBS                             |
 | `Super + Shift + R`    | Restart bspwm                          |
+| `Super + Shift + T`    | Theme switcher (rofi)                  |
 | `Super + 1-0, -, =`    | Switch to workspace 1-12               |
 | `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
 | `Super + Alt + 1-3`    | Toggle scratchpad slot 1-3 (see below) |
@@ -216,59 +184,11 @@ On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a s
 
 ---
 
-## 📑 Tab Management with bspwm-tabs
+## 📑 Tab Management
 
-This setup includes a lightweight tab management system that brings tabbed window containers to bspwm. Inspired by wezterm's clean aesthetic and i3's tab workflow, it uses the suckless `tabbed` tool with custom styling.
+`Super + W` puts the focused window into a tab container; `Super + Shift + W` detaches. Inside a container, `Alt + Tab` cycles tabs, `Alt + 1..0` jumps to a specific tab.
 
-### Creating and Managing Tab Containers
-
-| Key Combo              | Action                                      |
-|------------------------|---------------------------------------------|
-| `Super + W`            | Create tab container or attach window to tabs |
-| `Super + Shift + W`    | Detach window from tab container            |
-
-### Navigation Within Tabs
-
-When a tab container is focused:
-
-| Key Combo              | Action                     |
-|------------------------|----------------------------|
-| `Alt + Tab`            | Navigate to next tab       |
-| `Alt + Shift + Tab`    | Navigate to previous tab   |
-| `Alt + 1` through `Alt + 0` | Jump to specific tab (1-10) |
-
-### Moving Tabs Within Container
-
-When a tab container is focused, you can reorder tabs:
-
-| Key Combo              | Action                     |
-|------------------------|----------------------------|
-| `Alt + Shift + J`      | Move current tab left      |
-| `Alt + Shift + K`      | Move current tab right     |
-
-### Other Tab Actions
-
-| Key Combo              | Action                           |
-|------------------------|----------------------------------|
-| `Alt + Q`              | Close focused tab (not container)|
-| `F11`                  | Toggle fullscreen                |
-| `Super + Q`            | Close entire tab container       |
-
-### Quick Workflow Example
-
-```bash
-1. Open terminal → Super + W → Creates tab container with terminal
-2. Open another terminal → Super + W → Automatically adds to existing tab container
-3. Navigate tabs with Alt + Tab / Alt + Shift + Tab
-4. Reorder tabs with Alt + Shift + J/K
-5. Detach a window with Super + Shift + W
-```
-
-**Notes:**
-- Tab containers are regular bspwm nodes (can be resized, moved, tiled)
-- Each desktop can have its own tab container
-- Uses Alt (Mod1) for tab-specific controls to avoid conflicts with bspwm Super key bindings
-- Custom theming configured in `~/.config/bspwm/tabbed/config.h`
+Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Tabs)**.
 
 ---
 
@@ -285,6 +205,16 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 ---
 
+## 🎨 Theme Switcher
+
+`Super + Shift + T` opens a rofi menu of available themes. Each theme swaps the bspwm border colors, polybar palette, rofi palette, dunst notification colors, ghostty/wezterm color schemes, GTK theme + icons, and wallpaper.
+
+Shipped themes: Catppuccin, Doom One, Dracula, Everforest, GitHub Dark (default), Gruvbox, Kanagawa, Monokai, Moonfly, Nord, Retro, Rose Pine Moon.
+
+See [the Themes wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Themes) for how it works, how to add a theme, or how to extend what the switcher touches.
+
+---
+
 ## 📂 Configuration Files
 
 ```
@@ -292,20 +222,26 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 ├── bspwmrc                # Main bspwm config
 ├── sxhkd/
 │   └── sxhkdrc            # Keybinding configuration
+├── colors.sh              # Active bspwm border colors (sourced by bspwmrc; theme-managed)
 ├── polybar/
 │   ├── config.ini
-│   └── launch.sh
+│   └── colors.ini         # Active polybar palette (theme-managed)
 ├── dunst/
-│   └── dunstrc
+│   └── dunstrc            # Color values theme-managed via sed
 ├── rofi/
 │   ├── config.rasi
-│   └── theme.rasi
+│   ├── power.rasi
+│   ├── keybinds.rasi
+│   └── colors.rasi        # Active rofi palette (@imported by the above; theme-managed)
 ├── scripts/
 │   ├── changevolume
 │   ├── help
 │   ├── power
 │   ├── scratchpad
-│   └── scratchpad-promote
+│   ├── scratchpad-promote
+│   └── thememenu          # Theme switcher (rofi)
+├── themes/
+│   └── <name>/            # Per-theme colors.{sh,ini,rasi} + theme.conf manifest
 ├── bspwm-tabs/
 │   └── (tab manager source, built during install)
 ├── tabbed/
@@ -322,84 +258,17 @@ The setup uses two terminals for different purposes:
 
 ---
 
-## 🎨 Customization Examples
+## 🎨 Customization
 
-### Change Polybar Colors
+Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
 
-Edit `~/.config/bspwm/polybar/config.ini`:
+---
 
-```ini
-[colors]
-background = #1e1e2e
-foreground = #cdd6f4
-primary = #89b4fa
-alert = #f38ba8
-```
+## Credits
 
-### Add a New Keybinding
+This project is a *config* on top of other people's software. The window manager and keybinding daemon are the work of **[baskerville](https://github.com/baskerville)** — [bspwm](https://github.com/baskerville/bspwm) and [sxhkd](https://github.com/baskerville/sxhkd). Both have been stable and minimal for years; this setup adds nothing to them, only composes them with other pieces.
 
-Edit `~/.config/bspwm/sxhkd/sxhkdrc`:
-
-```bash
-# Launch your favorite application
-super + shift + f
-    firefox
-```
-
-Then reload: `pkill -USR1 -x sxhkd`
-
-### Change Workspace Count
-
-Edit `~/.config/bspwm/bspwmrc`:
-
-```bash
-# Default is 12 workspaces; shrink to 6
-bspc monitor -d 1 2 3 4 5 6
-```
-
-Update keybindings in `sxhkdrc` accordingly.
-
-### Customize Rofi Theme
-
-Edit `~/.config/bspwm/rofi/theme.rasi`:
-
-```css
-* {
-    bg: #1e1e2e;
-    fg: #cdd6f4;
-    accent: #89b4fa;
-}
-```
-
-### Change Wallpaper
-
-```bash
-# Add your wallpaper to the wallpaper directory
-cp /path/to/your/wallpaper.jpg ~/.config/bspwm/wallpaper/
-
-# Set it in bspwmrc
-feh --bg-fill ~/.config/bspwm/wallpaper/wallpaper.jpg
-```
-
-### Adjust Window Gaps
-
-Edit `~/.config/bspwm/bspwmrc`:
-
-```bash
-bspc config window_gap          12  # Change from default
-bspc config border_width        2
-```
-
-### Customize Dunst Notifications
-
-Edit `~/.config/bspwm/dunst/dunstrc`:
-
-```ini
-[urgency_normal]
-background = "#1e1e2e"
-foreground = "#cdd6f4"
-timeout = 5
-```
+Other upstream projects this setup relies on: `tabbed` and `st` from [suckless](https://suckless.org); `picom` (yshui fork); `polybar`; `rofi`; `dunst`; `feh`; `ghostty`; `wezterm`. GTK + icon themes by [vinceliuice](https://github.com/vinceliuice) — [Orchis](https://github.com/vinceliuice/Orchis-theme) and [Colloid](https://github.com/vinceliuice/Colloid-icon-theme).
 
 ---
 
