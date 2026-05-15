@@ -3,7 +3,7 @@
 bspc monitor -d 1 2 3 4 5 6 7 8 9 10 11 12
 
 bspc config border_width			4
-bspc config window_gap				10
+bspc config window_gap				8
 
 bspc config split_ratio				0.5
 bspc config single_monocle			false
@@ -17,24 +17,26 @@ bspc config focused_border_color "#b3e5fc"
 bspc config normal_border_color "#2f363d"
 
 # bspc rule -a "*" split_dir=east
-bspc rule -a \* rectangle 1600×900+0+0 center=true
-bspc rule -a qimgv state=floating
+bspc rule -a \* rectangle 1600x900+0+0 center=true
+bspc rule -a qimgv state=floating layer=normal
 bspc rule -a Xarchiver state=floating layer=normal
-bspc rule -a st state=floating layer=normal
 bspc rule -a scratchpad state=floating layer=normal
 bspc rule -a pulsemixer state=floating layer=normal
-bspc rule -a Galculator state=floating layer=normal rectangle=900x600+0+0
-bspc rule -a mpv state=floating layer=normal rectangle 1920x1080+0+0
-bspc rule -a Pavucontrol:pavucontrol state=floating 
-bspc rule -a Lxappearance state=floating layer=normal rectangle 1200x900+0+0
+bspc rule -a Galculator state=floating layer=normal rectangle=900x600+0+0 center=true
+bspc rule -a mpv state=floating layer=normal rectangle 1920x1080+0+0 center=true
+bspc rule -a Pavucontrol state=floating
+bspc rule -a nwg-look state=floating layer=normal rectangle 1200x900+0+0 center=true
 bspc rule -a Gimp desktop='^9' follow=on
 bspc rule -a obs desktop='^10' follow=on
-bspc rule -a discord desktop='^8' follow=on
+bspc rule -a discord desktop='^8'
 
 xsetroot -cursor_name left_ptr &
-lxpolkit &
-dunst -config ~/.config/bspwm/dunst/dunstrc &
-picom --config ~/.config/bspwm/picom/picom.conf -b &
+
+# Restart-safe launches: kill prior instance before relaunch so `bspc wm -r` doesn't pile up duplicates
+pkill -x lxpolkit; lxpolkit &
+pkill -x dunst;    dunst -config ~/.config/bspwm/dunst/dunstrc &
+pkill -x picom;    picom --config ~/.config/bspwm/picom/picom.conf -b &
+
 feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-d8633m_3440x1440.png &
 
 ## Polybar or tint

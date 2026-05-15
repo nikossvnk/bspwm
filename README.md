@@ -116,7 +116,6 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `pipewire`            | Audio handling                   |
 | `flameshot`,          | Screenshot tools                 |
 | `micro`               | Terminal text editor             |
-| `redshift`            | Night light                      |
 | `qimgv`               | Lightweight image viewer         |
 | `fzf`, etc.           | Utilities & enhancements         |
 
@@ -191,8 +190,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + Space`        | Launch rofi                            |
 | `Super + Q`            | Close focused window                   |
 | `Super + /`            | Help via keybind viewer                |
-| `Super + V`            | Audio mixer (pulsemixer) in scratchpad |
-| `Super + T`            | Toggle monocle/tiled layout            |
+| `Super + T`            | Cycle desktop layout                   |
 | `Super + B`            | Launch Firefox                         |
 | `Super + Shift + B`    | Launch Firefox (private window)        |
 | `Super + F`            | Launch file manager (Thunar)           |
@@ -203,6 +201,9 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `Super + Shift + R`    | Restart bspwm                          |
 | `Super + 1-0, -, =`    | Switch to workspace 1-12               |
 | `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
+| `Super + Alt + 1-3`    | Toggle scratchpad slot 1-3 (see below) |
+| `Super + Alt + A`      | Toggle "audio" named scratchpad        |
+| `Super + Alt + N`      | Toggle "notes" named scratchpad        |
 
 Keybindings are configured via:
 
@@ -271,6 +272,19 @@ When a tab container is focused, you can reorder tabs:
 
 ---
 
+## 📥 Scratchpad Promotion
+
+Promote any focused window into a numbered or named "scratchpad slot" you can summon and dismiss with a keybinding — inspired by dwm's `scratchtagwins` patch and i3's `move scratchpad`.
+
+| Key Combo                       | Action                                            |
+|---------------------------------|---------------------------------------------------|
+| `Super + Alt + {1,2,3}`         | Slot 1/2/3: add focused window if empty, else toggle |
+| `Super + Alt + Shift + {1,2,3}` | Release slot 1/2/3                                |
+| `Super + Alt + A`               | Named slot "audio"                                |
+| `Super + Alt + N`               | Named slot "notes"                                |
+
+---
+
 ## 📂 Configuration Files
 
 ```
@@ -288,10 +302,12 @@ When a tab container is focused, you can reorder tabs:
 │   └── theme.rasi
 ├── scripts/
 │   ├── changevolume
-│   ├── autoresize.sh
+│   ├── help
 │   ├── power
 │   ├── scratchpad
-│   └── help
+│   └── scratchpad-promote
+├── bspwm-tabs/
+│   └── (tab manager source, built during install)
 ├── tabbed/
 │   └── (tabbed source and config)
 ├── wallpaper/
@@ -301,31 +317,8 @@ When a tab container is focused, you can reorder tabs:
 ### Terminal Configuration
 
 The setup uses two terminals for different purposes:
-- **Main terminal** (`Super + Enter`): Uses ghostty by default
-- **Scratchpad terminal** (`Super + Shift + Enter`): Enhanced auto-detection with comprehensive fallback support
-
-#### Scratchpad Terminal Support
-
-The scratchpad system now supports multiple terminal emulators with intelligent fallback:
-
-**Supported terminals:** st, ghostty, alacritty, kitty, wezterm, xfce4-terminal, gnome-terminal, konsole, urxvt
-
-**Priority order:**
-1. User-defined via `BSPWM_SCRATCHPAD_TERMINAL` environment variable
-2. st (preferred for speed and minimal resource usage)
-3. Automatic fallback through available terminals
-
-To customize the scratchpad terminal, set the environment variable in your shell config:
-```bash
-export BSPWM_SCRATCHPAD_TERMINAL=ghostty  # or any terminal you prefer
-```
-
-**Advanced scratchpad usage:**
-```bash
-# Launch custom applications in scratchpad mode
-Super + Shift + Enter    # Default terminal scratchpad
-# Or via script: scratchpad pulsemixer, scratchpad htop htop, etc.
-```
+- **Main terminal** (`Super + Enter`): ghostty
+- **Scratchpad terminal** (`Super + Shift + Enter`): `st`
 
 ---
 

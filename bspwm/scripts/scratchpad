@@ -1,0 +1,18 @@
+#!/bin/sh
+# scratchpad — toggle a class-tagged st window.
+# Usage: scratchpad [class] [command]
+
+CLASS="${1:-scratchpad}"
+CMD="${2:-}"
+
+id=$(xdotool search --class "$CLASS")
+
+if [ -z "$id" ]; then
+    if [ -n "$CMD" ]; then
+        st -c "$CLASS" -e "$CMD" &
+    else
+        st -c "$CLASS" &
+    fi
+else
+    bspc node "$id" -g hidden -f
+fi

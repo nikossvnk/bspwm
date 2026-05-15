@@ -2,7 +2,7 @@
 
 # Launch Rofi Application Menu
 super + space
-   	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
+	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
 
 # Launch Terminal (Ghostty)
 super + Return
@@ -10,31 +10,27 @@ super + Return
 
 # Toggle Scratchpad Terminal
 super + shift + Return
-    ~/.config/bspwm/scripts/scratchpad
+	~/.config/bspwm/scripts/scratchpad
 
 # Launch Browser (Firefox-esr)
 super + b
-    firefox-esr
+	firefox-esr
 
 # Launch Private Browser (Firefox Incognito Mode)
 super + shift + b
 	firefox-esr -private-window
 
-# Gitea Notes Updates
-super + shift + g
-    ~/.config/suckless/scripts/git-notes-status.sh
-
 # Helium browser
 super + c
-    helium
+	helium
 
 # Helium browser (incognito)
 super + shift + c
-    helium --incognito
+	helium --incognito
 
 # Show Keybinding Help Script
 super + slash
-  ~/.config/bspwm/scripts/help
+	~/.config/bspwm/scripts/help
 
 # Launch File Manager (Thunar)
 super + f
@@ -47,14 +43,6 @@ super + e
 # Launch GIMP (Image Editor)
 super + g
 	gimp
-
-# Launch Pulsemixer (Audio Mixer in st)
-super + v
-   ~/.config/bspwm/scripts/scratchpad pulsemixer pulsemixer
-
-# Paste to note (bashrc note)
-super + shift + v
-    bash -ic 'note clip && notify-send " Clipboard saved to notes"'
 
 # Launch Discord
 super + d
@@ -74,17 +62,33 @@ super + shift + space
 super + shift + f
 	bspc node -t fullscreen
 
-# Toggle monocle/tiled layout
+# Cycle desktop layout
 super + t
-      bspc desktop -l next
+	bspc desktop -l next
 
 # Create tab container or attach window to tabs (bspwm-tabs)
 super + w
-      ~/.config/bspwm/scripts/bspwm-tabs attach
+	~/.config/bspwm/bspwm-tabs/bspwm-tabs attach
 
 # Detach window from tab container
 super + shift + w
-      ~/.config/bspwm/scripts/bspwm-tabs detach
+	~/.config/bspwm/bspwm-tabs/bspwm-tabs detach
+
+# Scratchpad slots 1-3: add focused window if slot empty, else toggle visibility
+super + alt + {1,2,3}
+	~/.config/bspwm/scripts/scratchpad-promote auto {1,2,3}
+
+# Scratchpad slots 1-3: release (window stays visible, slot freed)
+super + alt + shift + {1,2,3}
+	~/.config/bspwm/scripts/scratchpad-promote release {1,2,3}
+
+# Named scratchpad: audio (pulsemixer or any mixer/music app)
+super + alt + a
+	~/.config/bspwm/scripts/scratchpad-promote auto audio
+
+# Named scratchpad: notes (any text editor or notes window)
+super + alt + n
+	~/.config/bspwm/scripts/scratchpad-promote auto notes
 
 # === WM CONTROL ===
 
@@ -112,11 +116,11 @@ super + x
 
 # Rotate Window 90° Clockwise
 super + i
-    bspc node -R 90
+	bspc node -R 90
 
 # Rotate Window 90° Counterclockwise
 super + shift + i
-    bspc node -R -90
+	bspc node -R -90
 
 # Change Focus to Left Window
 super + Left
@@ -156,25 +160,17 @@ super + shift + Right
 super + {1-9,0}
 	bspc desktop --focus ^{1-9,10}
 
-# Switch to Workspace 11
-super + minus
-	bspc desktop --focus ^11
-
-# Switch to Workspace 12
-super + equal
-	bspc desktop --focus ^12
+# Switch to Workspace 11-12
+super + {minus,equal}
+	bspc desktop --focus ^{11,12}
 
 # Move Focused Window to Workspace 1-10
 super + shift + {1-9,0}
 	bspc node --to-desktop ^{1-9,10}
 
-# Move Focused Window to Workspace 11
-super + shift + minus
-	bspc node --to-desktop ^11
-
-# Move Focused Window to Workspace 12
-super + shift + equal
-	bspc node --to-desktop ^12
+# Move Focused Window to Workspace 11-12
+super + shift + {minus,equal}
+	bspc node --to-desktop ^{11,12}
 
 # === WINDOW RESIZE ===
 
@@ -196,37 +192,33 @@ super + ctrl + Up
 
 # Resize All Windows Equally
 super + ctrl + equal
-	bspc query -N -d | xargs -I % bspc node % -B
+	bspc node @/ -B
 
 # === MEDIA & BRIGHTNESS ===
 
 # Increase Volume (Custom Script)
-super + Insert
-    ~/.config/bspwm/scripts/changevolume up
-
-# Decrease Volume (Custom Script)
-super + Delete
-	~/.config/bspwm/scripts/changevolume down
-
-# Mute Volume
-super + F10
-	~/.config/bspwm/scripts/changevolume mute
-
-# Decrease Volume
-super + F11
-	~/.config/bspwm/scripts/changevolume down
-
-# Increase Volume
 super + F12
 	~/.config/bspwm/scripts/changevolume up
 
-# Increase Volume (Using pamixer)
-XF86AudioRaiseVolume
-	pamixer -i 2
+# Decrease Volume (Custom Script)
+super + F11
+	~/.config/bspwm/scripts/changevolume down
 
-# Decrease Volume (Using pamixer)
+# Toggle Mute (Custom Script)
+super + F10
+	~/.config/bspwm/scripts/changevolume mute
+
+# Dedicated Key for Volume Up
+XF86AudioRaiseVolume
+	~/.config/bspwm/scripts/changevolume up
+
+# Dedicated Key for Volume Down
 XF86AudioLowerVolume
-	pamixer -d 2
+	~/.config/bspwm/scripts/changevolume down
+
+# Dedicated Key for Mute
+XF86AudioMute
+	~/.config/bspwm/scripts/changevolume mute
 
 # Increase Screen Brightness
 XF86MonBrightnessUp
@@ -237,14 +229,6 @@ XF86MonBrightnessDown
 	xbacklight -10
 
 # === SCREENSHOTS ===
-
-# Take a Screenshot (Region Select)
-super + Print
-	flameshot gui --path ~/Screenshots/
-
-# Take a Fullscreen Screenshot
-Print
-	flameshot full --path ~/Screenshots/
 
 # Take a Screenshot (Region Select)
 super + shift + s

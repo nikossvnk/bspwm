@@ -173,18 +173,7 @@ fi
 # Copy configs
 msg "Setting up configuration..."
 mkdir -p "$CONFIG_DIR"
-
-# Copy bspwm config files
-cp "$SCRIPT_DIR"/bspwmrc "$CONFIG_DIR"/ || die "Failed to copy bspwmrc"
-
-# Copy configuration directories
-for dir in dunst fonts picom polybar rofi scripts sxhkd tabbed; do
-    if [ -d "$SCRIPT_DIR/$dir" ]; then
-        cp -r "$SCRIPT_DIR/$dir" "$CONFIG_DIR"/ || die "Failed to copy $dir"
-    else
-        msg "Warning: $dir directory not found, skipping..."
-    fi
-done
+cp -r "$SCRIPT_DIR"/bspwm/* "$CONFIG_DIR"/ || die "Failed to copy configs"
 
 # Make scripts executable
 chmod +x "$CONFIG_DIR"/bspwmrc
@@ -225,7 +214,12 @@ if [ "$ONLY_CONFIG" = false ]; then
 
     msg "Building and installing tabbed..."
     cd "$CONFIG_DIR/tabbed" || die "Cannot find tabbed directory"
-    make clean && make && sudo make install || die "Failed to build tabbed"
+    make && sudo make install || die "Failed to build tabbed"
+    cd "$TEMP_DIR"
+
+    msg "Building bspwm-tabs (C tab manager)..."
+    cd "$CONFIG_DIR/bspwm-tabs" || die "Cannot find bspwm-tabs directory"
+    make || die "Failed to build bspwm-tabs"
     cd "$TEMP_DIR"
 
     msg "Installing fonts..."

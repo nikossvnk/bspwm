@@ -11,20 +11,28 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 | Key | Action |
 |---|---|
 | `Super + Return` | Terminal (ghostty) |
+| `Super + Shift + Return` | Scratchpad terminal (toggleable st) |
 | `Super + space` | App launcher (rofi) |
 | `Super + b` | Browser |
 | `Super + f` | File manager |
 | `Super + q` | Close focused window |
-| `Super + 1-0` | Switch to workspace 1-10 |
-| `Super + shift + 1-0` | Move window to workspace 1-10 |
-| `Super + minus` / `Super + equal` | Workspaces 11 / 12 |
+| `Super + 1-0`, `minus`, `equal` | Switch to workspace 1-12 |
+| `Super + shift + 1-0`, `minus`, `equal` | Move window to workspace 1-12 |
 | `Super + Arrow` | Focus window in that direction |
 | `Super + shift + Arrow` | Swap window in that direction |
 | `Super + shift + space` | Toggle floating |
 | `Super + shift + f` | Fullscreen |
-| `Super + t` | Toggle monocle/tiled layout |
+| `Super + t` | Cycle desktop layout |
+| `Super + w` / `Super + shift + w` | Tab attach / detach |
+| `Super + s` / `Super + shift + s` | Fullscreen / region screenshot |
 | `Super + shift + r` | Restart bspwm |
 | `Super + x` | Power menu |
+
+## Scratchpads
+
+Two systems:
+- `Super + Shift + Return` — toggleable st terminal
+- `Super + Alt + {1,2,3,a,n}` — promote *any* focused window into a slot (toggle to summon/dismiss). Try it on a long-running terminal or a docs window.
 
 ## Layout
 
@@ -36,6 +44,7 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 ## Getting help
 
 - Press `Super + /` — searchable keybind reference
+- Wiki: <https://codeberg.org/justaguylinux/bspwm-setup/wiki>
 - Repo: <https://codeberg.org/justaguylinux/bspwm-setup>
 
 Delete this file (`rm ~/QUICKSTART-bspwm.md`) whenever you're done with it.
