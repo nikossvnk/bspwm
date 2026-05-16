@@ -127,35 +127,35 @@ super + shift + i
 	bspc node -R -90
 
 # Change Focus to Left Window
-super + Left
+super + {Left,h}
 	bspc node -f west
 
 # Change Focus to Window Below
-super + Down
+super + {Down,j}
 	bspc node -f south
 
 # Change Focus to Window Above
-super + Up
+super + {Up,k}
 	bspc node -f north
 
 # Change Focus to Right Window
-super + Right
+super + {Right,l}
 	bspc node -f east
 
 # Swap Focused Window with Left Window
-super + shift + Left
+super + shift + {Left,h}
 	bspc node -s west
 
 # Swap Focused Window with Window Below
-super + shift + Down
+super + shift + {Down,j}
 	bspc node -s south
 
 # Swap Focused Window with Window Above
-super + shift + Up
+super + shift + {Up,k}
 	bspc node -s north
 
 # Swap Focused Window with Right Window
-super + shift + Right
+super + shift + {Right,l}
 	bspc node -s east
 
 # === WORKSPACES ===
