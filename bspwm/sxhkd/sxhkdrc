@@ -179,19 +179,19 @@ super + shift + {minus,equal}
 # === WINDOW RESIZE ===
 
 # Expand window width both sides
-super + ctrl + Left
+super + ctrl + {Left,h}
 	bspc node -z right 40 0; bspc node -z left 40 0
 
 # Shrink window width both sides
-super + ctrl + Right
+super + ctrl + {Right,l}
 	bspc node -z right -40 0; bspc node -z left -40 0
 
 # Resize Window: Shrink Down
-super + ctrl + Down
+super + ctrl + {Down,j}
 	bspc node -z top 0 40; bspc node -z bottom 40 0
 
 # Resize Window: Shrink Up
-super + ctrl + Up
+super + ctrl + {Up,k}
 	bspc node -z top 0 -40; bspc node -z bottom -40 0
 
 # Resize All Windows Equally
