@@ -18,8 +18,8 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 | `Super + q` | Close focused window |
 | `Super + 1-0`, `minus`, `equal` | Switch to workspace 1-12 |
 | `Super + shift + 1-0`, `minus`, `equal` | Move window to workspace 1-12 |
-| `Super + Arrow` | Focus window in that direction |
-| `Super + shift + Arrow` | Swap window in that direction |
+| `Super + Arrow` / `Super + h/j/k/l` | Focus window in that direction |
+| `Super + shift + Arrow` / `Super + shift + h/j/k/l` | Swap window in that direction |
 | `Super + shift + space` | Toggle floating |
 | `Super + shift + f` | Fullscreen |
 | `Super + t` | Cycle desktop layout |
