@@ -64,7 +64,7 @@ super + shift + space
 
 # Set Window State: Fullscreen Mode
 super + shift + f
-	bspc node -t fullscreen
+	bspc node -t ~fullscreen
 
 # Cycle desktop layout
 super + t
