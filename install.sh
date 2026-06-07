@@ -263,6 +263,21 @@ else
     msg "Skipping external tool installation (--only-config mode)"
 fi
 
+# Ensure ~/.local/bin is on PATH for display-manager logins.
+# DM sessions source ~/.xsessionrc but never ~/.profile, so user-built tools
+# in ~/.local/bin would otherwise be unfindable when launched from the WM.
+if ! grep -qs '.local/bin' "$HOME/.xsessionrc" 2>/dev/null; then
+    msg "Ensuring ~/.local/bin is on PATH via ~/.xsessionrc..."
+    cat >> "$HOME/.xsessionrc" <<'XSESSIONRC_EOF'
+
+# Added by justaguylinux setup: ensure ~/.local/bin is on PATH
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) PATH="$HOME/.local/bin:$PATH"; export PATH ;;
+esac
+XSESSIONRC_EOF
+fi
+
 # Done
 echo -e "\n${GREEN}Installation complete!${NC}"
 echo "1. Log out and select 'bspwm' from your display manager"
