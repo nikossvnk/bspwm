@@ -1,5 +1,22 @@
 #! /bin/sh
 
+# ─── HiDPI / 4K displays ──────────────────────────────────────────────
+# There's no single scaling knob — bspwm doesn't scale, so each toolkit
+# has to be told separately. If type is tiny on a 4K screen, uncomment
+# this whole block and restart bspwm (Super + Shift + R).
+#
+# The values below give ~200% (good for a 4K laptop or 27"). For ~150%,
+# use Xft.dpi 144, drop GDK_SCALE, and set Xcursor.size/XCURSOR_SIZE to 36.
+# Exports live up here so every app launched from this file — and from
+# sxhkd — inherits them.
+#
+# printf 'Xft.dpi: 192\nXcursor.size: 48\n' | xrdb -merge   # X apps, fonts + cursor
+# export GDK_SCALE=2          # GTK app widgets (thunar, geany)
+# export GDK_DPI_SCALE=0.5    # cancel GTK's double font scaling on top of GDK_SCALE
+# export QT_AUTO_SCREEN_SCALE_FACTOR=1   # Qt apps (pavucontrol, qimgv) follow Xft.dpi
+# export XCURSOR_SIZE=48
+# ──────────────────────────────────────────────────────────────────────
+
 bspc monitor -d 1 2 3 4 5 6 7 8 9 10 11 12
 
 bspc config border_width			4

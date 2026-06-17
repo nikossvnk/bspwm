@@ -258,6 +258,20 @@ The setup uses two terminals for different purposes:
 
 ---
 
+## 🔍 HiDPI / 4K Displays
+
+On a 4K screen, type can come up tiny. There's no single fix — bspwm itself
+doesn't scale, so each toolkit (X fonts, GTK, Qt, the cursor) has to be told
+separately, which is why one-line suggestions tend to fix some apps but not all.
+
+`bspwmrc` ships a commented **HiDPI block** at the top. Uncomment it and restart
+bspwm (`Super + Shift + R`). It sets `Xft.dpi` (X apps, fonts, cursor),
+`GDK_SCALE`/`GDK_DPI_SCALE` (GTK apps), and `QT_AUTO_SCREEN_SCALE_FACTOR` (Qt
+apps) together. The defaults are ~200%; comments in the block show how to dial
+it to ~150%. Polybar auto-scales, but can be pinned via `dpi =` in its config.
+
+---
+
 ## 🎨 Customization
 
 Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
