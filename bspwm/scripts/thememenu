@@ -46,7 +46,7 @@ notify() { notify-send -a "Theme" -u "${2:-normal}" -t "${3:-2000}" "Theme" "$1"
 
 # --- main ---
 
-current=$(cat "$ACTIVE_THEME_FILE" 2>/dev/null || echo "default")
+current=$(cat "$ACTIVE_THEME_FILE" 2>/dev/null || echo "github_dark")
 
 if [ "${1:-}" ]; then
     target="$1"
