@@ -1,5 +1,5 @@
 #!/bin/sh
-# scratchpad — toggle a class-tagged st window.
+# scratchpad — toggle a class-tagged kitty window.
 # Usage: scratchpad [class] [command]
 
 CLASS="${1:-scratchpad}"
@@ -9,9 +9,9 @@ id=$(xdotool search --class "$CLASS")
 
 if [ -z "$id" ]; then
     if [ -n "$CMD" ]; then
-        st -c "$CLASS" -e "$CMD" &
+        kitty --class "$CLASS" -e $CMD &
     else
-        st -c "$CLASS" &
+        kitty --class "$CLASS" &
     fi
 else
     bspc node "$id" -g hidden -f

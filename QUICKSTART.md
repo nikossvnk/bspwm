@@ -10,8 +10,8 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 
 | Key | Action |
 |---|---|
-| `Super + Return` | Terminal (ghostty) |
-| `Super + Shift + Return` | Scratchpad terminal (toggleable st) |
+| `Super + Return` | Terminal (kitty) |
+| `Super + Shift + Return` | Scratchpad terminal (toggleable kitty) |
 | `Super + space` | App launcher (rofi) |
 | `Super + b` | Browser |
 | `Super + f` | File manager |
@@ -31,7 +31,7 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 ## Scratchpads
 
 Two systems:
-- `Super + Shift + Return` — toggleable st terminal
+- `Super + Shift + Return` — toggleable kitty terminal
 - `Super + Alt + {1,2,3,a,n}` — promote *any* focused window into a slot (toggle to summon/dismiss). Try it on a long-running terminal or a docs window.
 
 ## Layout

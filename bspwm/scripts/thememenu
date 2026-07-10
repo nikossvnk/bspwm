@@ -2,7 +2,7 @@
 
 # thememenu — bspwm theme switcher.
 # Reads themes from ~/.config/bspwm/themes/<name>/ and swaps the active
-# colors, ghostty/GTK names, dunst colors, wallpaper. Then reloads daemons.
+# colors, kitty/GTK names, dunst colors, wallpaper. Then reloads daemons.
 
 set -u
 
@@ -16,8 +16,6 @@ ACTIVE_ROFI_COLORS="$BSPWM_DIR/rofi/colors.rasi"
 DUNSTRC="$BSPWM_DIR/dunst/dunstrc"
 BSPWMRC="$BSPWM_DIR/bspwmrc"
 
-GHOSTTY_CONF="$HOME/.config/ghostty/config"
-WEZTERM_CONF="$HOME/.config/wezterm/wezterm.lua"
 GTK3_CONF="$HOME/.config/gtk-3.0/settings.ini"
 XSETTINGSD_CONF="$HOME/.xsettingsd"
 WALLPAPER_DIR="$BSPWM_DIR/wallpaper"
@@ -76,21 +74,15 @@ cp "$THEME_DIR/colors.sh"   "$ACTIVE_COLORS_SH"
 cp "$THEME_DIR/colors.ini"  "$ACTIVE_POLYBAR_COLORS"
 cp "$THEME_DIR/colors.rasi" "$ACTIVE_ROFI_COLORS"
 
-# 2. Ghostty.
-ghostty=$(cfg_get "$CONF" ghostty)
-if [ -n "$ghostty" ] && [ -f "$GHOSTTY_CONF" ]; then
-    if grep -q '^theme = ' "$GHOSTTY_CONF"; then
-        sed -i "s|^theme = .*|theme = ${ghostty}|" "$GHOSTTY_CONF"
-    else
-        sed -i "1i theme = ${ghostty}" "$GHOSTTY_CONF"
-    fi
-    pkill -USR2 ghostty 2>/dev/null || true
-fi
-
-# 2b. Wezterm (auto-reloads on file change).
-wezterm=$(cfg_get "$CONF" wezterm)
-if [ -n "$wezterm" ] && [ -f "$WEZTERM_CONF" ]; then
-    sed -i "s|config\.color_scheme[[:space:]]*=.*|config.color_scheme = \"${wezterm}\"|" "$WEZTERM_CONF"
+# 2. Kitty — apply the named scheme from kitty's bundled iTerm2/Gogh collection
+#    (or a custom theme in ~/.config/kitty/themes/). The kitten writes
+#    current-theme.conf, updates kitty.conf's theme block, and SIGUSR1-reloads
+#    any running windows. Falls back to the manifest's `ghostty` name, since
+#    kitty's collection uses the same iTerm2 naming.
+kitty_theme=$(cfg_get "$CONF" kitty)
+[ -z "$kitty_theme" ] && kitty_theme=$(cfg_get "$CONF" ghostty)
+if [ -n "$kitty_theme" ] && command -v kitty >/dev/null 2>&1; then
+    kitty +kitten themes --cache-age=-1 --reload-in=all "$kitty_theme" </dev/null >/dev/null 2>&1 || true
 fi
 
 # 3. GTK + icons.

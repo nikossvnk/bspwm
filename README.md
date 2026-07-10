@@ -109,8 +109,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `polybar`             | Status bar                       |
 | `rofi`                | Application launcher             |
 | `dunst`               | Notifications                    |
-| `ghostty`             | Terminal emulator (main)         |
-| `st`                  | Simple terminal (scratchpad)     |
+| `kitty`               | Terminal emulator (main)         |
 | `tabbed`              | Embedded tabbing for X apps      |
 | `firefox-esr`         | Default web browser              |
 | `thunar` + plugins    | File manager                     |
@@ -152,7 +151,7 @@ The full rationale for each component (and why this stack over alternatives like
 
 | Key Combo              | Action                                |
 |------------------------|----------------------------------------|
-| `Super + Enter`        | Launch terminal (ghostty)              |
+| `Super + Enter`        | Launch terminal (kitty)                |
 | `Super + Shift + Enter`| Toggle scratchpad terminal             |
 | `Super + Space`        | Launch rofi                            |
 | `Super + Q`            | Close focused window                   |
@@ -207,7 +206,7 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 ## 🎨 Theme Switcher
 
-`Super + Shift + T` opens a rofi menu of available themes. Each theme swaps the bspwm border colors, polybar palette, rofi palette, dunst notification colors, ghostty/wezterm color schemes, GTK theme + icons, and wallpaper.
+`Super + Shift + T` opens a rofi menu of available themes. Each theme swaps the bspwm border colors, polybar palette, rofi palette, dunst notification colors, kitty color scheme, GTK theme + icons, and wallpaper.
 
 Shipped themes: Catppuccin, Doom One, Dracula, Everforest, GitHub Dark (default), Gruvbox, Kanagawa, Monokai, Moonfly, Nord, Retro, Rose Pine Moon.
 
@@ -252,9 +251,9 @@ See [the Themes wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/T
 
 ### Terminal Configuration
 
-The setup uses two terminals for different purposes:
-- **Main terminal** (`Super + Enter`): ghostty
-- **Scratchpad terminal** (`Super + Shift + Enter`): `st`
+Both roles use kitty:
+- **Main terminal** (`Super + Enter`): kitty
+- **Scratchpad terminal** (`Super + Shift + Enter`): a class-tagged kitty window
 
 ---
 
@@ -274,7 +273,7 @@ Colors are handled by the theme switcher (`Super + Shift + T`). For layout, font
 
 This project is a *config* on top of other people's software. The window manager and keybinding daemon are the work of **[baskerville](https://github.com/baskerville)** — [bspwm](https://github.com/baskerville/bspwm) and [sxhkd](https://github.com/baskerville/sxhkd). Both have been stable and minimal for years; this setup adds nothing to them, only composes them with other pieces.
 
-Other upstream projects this setup relies on: `tabbed` and `st` from [suckless](https://suckless.org); `picom` (yshui fork); `polybar`; `rofi`; `dunst`; `feh`; `ghostty`; `wezterm`. GTK + icon themes by [vinceliuice](https://github.com/vinceliuice) — [Orchis](https://github.com/vinceliuice/Orchis-theme) and [Colloid](https://github.com/vinceliuice/Colloid-icon-theme).
+Other upstream projects this setup relies on: `tabbed` from [suckless](https://suckless.org); `picom` (yshui fork); `polybar`; `rofi`; `dunst`; `feh`; `kitty`. GTK + icon themes by [vinceliuice](https://github.com/vinceliuice) — [Orchis](https://github.com/vinceliuice/Orchis-theme) and [Colloid](https://github.com/vinceliuice/Colloid-icon-theme).
 
 ---
 

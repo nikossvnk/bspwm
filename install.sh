@@ -203,14 +203,8 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing rofi..."
     sudo apt-get install -y rofi || die "Failed to install rofi"
 
-    msg "Installing ghostty..."
-    get_script "ghostty/install_ghostty.sh" || warn "Ghostty installation failed - you can install it manually later"
-
-    msg "Installing st terminal..."
-    wget -O "$TEMP_DIR/install_st.sh" "https://codeberg.org/justaguylinux/butterscripts/raw/branch/main/st/install_st.sh"
-    chmod +x "$TEMP_DIR/install_st.sh"
-    # Run in current terminal session to preserve interactivity
-    bash "$TEMP_DIR/install_st.sh"
+    msg "Installing kitty..."
+    get_script "kitty/install_kitty.sh" || warn "Kitty installation failed - you can install it manually later"
 
     msg "Building and installing tabbed..."
     cd "$CONFIG_DIR/tabbed" || die "Cannot find tabbed directory"

@@ -4,9 +4,9 @@
 super + space
 	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
 
-# Launch Terminal (Ghostty)
+# Launch Terminal (kitty)
 super + Return
-	ghostty
+	kitty
 
 # Toggle Scratchpad Terminal
 super + shift + Return
