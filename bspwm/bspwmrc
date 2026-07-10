@@ -32,15 +32,15 @@ bspc config gapless_monocle			true
 . "$HOME/.config/bspwm/colors.sh"
 
 # bspc rule -a "*" split_dir=east
-bspc rule -a \* rectangle 1600x900+0+0 center=true
+bspc rule -a \* rectangle=1600x900+0+0 center=true
 bspc rule -a qimgv state=floating layer=normal
 bspc rule -a Xarchiver state=floating layer=normal
 bspc rule -a scratchpad state=floating layer=normal
 bspc rule -a pulsemixer state=floating layer=normal
 bspc rule -a Galculator state=floating layer=normal rectangle=900x600+0+0 center=true
-bspc rule -a mpv state=floating layer=normal rectangle 1920x1080+0+0 center=true
+bspc rule -a mpv state=floating layer=normal rectangle=1920x1080+0+0 center=true
 bspc rule -a Pavucontrol state=floating
-bspc rule -a nwg-look state=floating layer=normal rectangle 1200x900+0+0 center=true
+bspc rule -a Nwg-look state=floating layer=normal rectangle=1200x900+0+0 center=true
 bspc rule -a Gimp desktop='^9' follow=on
 bspc rule -a obs desktop='^10' follow=on
 bspc rule -a discord desktop='^8'
