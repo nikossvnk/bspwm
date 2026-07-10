@@ -113,17 +113,10 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `tabbed`              | Embedded tabbing for X apps      |
 | `firefox-esr`         | Default web browser              |
 | `thunar` + plugins    | File manager                     |
-| `nala`                | Better apt frontend              |
 | `pipewire`            | Audio handling                   |
-| `flameshot`,          | Screenshot tools                 |
-| `micro`               | Terminal text editor             |
+| `flameshot`           | Screenshot tool                  |
 | `qimgv`               | Lightweight image viewer         |
-| `fzf`, etc.           | Utilities & enhancements         |
-
-**Optional during install:**
-- `geany` + plugins - Lightweight IDE (installer will prompt)
-
-> 📄 _Need help with Geany? See the full guide at [Software-Geany](https://codeberg.org/justaguylinux/justaguywiki/wiki/Software-Geany)_
+| `eza`, `fd-find`, etc.| Utilities & enhancements         |
 
 ---
 

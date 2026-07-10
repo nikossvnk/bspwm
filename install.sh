@@ -138,8 +138,8 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing terminal tools..."
     sudo apt-get install -y "${PACKAGES_TERMINAL[@]}" || die "Failed to install terminal tools"
     
-    # Try exa first (Debian 12), then eza (newer Ubuntu)
-    sudo apt-get install -y exa 2>/dev/null || sudo apt-get install -y eza 2>/dev/null || msg "Note: exa/eza not available, skipping..."
+    # eza is the Debian 13 name; exa fallback for older bases
+    sudo apt-get install -y eza 2>/dev/null || sudo apt-get install -y exa 2>/dev/null || msg "Note: eza/exa not available, skipping..."
 
     msg "Installing fonts..."
     sudo apt-get install -y "${PACKAGES_FONTS[@]}" || die "Failed to install fonts"
