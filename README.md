@@ -1,16 +1,16 @@
 # 🌿 bspwm-setup
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
-![Stars](https://img.shields.io/gitea/stars/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=yellow&label=Stars)
-![Forks](https://img.shields.io/gitea/forks/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=blue&label=Forks)
-![Last Commit](https://img.shields.io/gitea/last-commit/justaguylinux/bspwm-setup?gitea_url=https://codeberg.org&style=for-the-badge&logo=codeberg&logoColor=white&color=green&label=Last%20Commit)
+![Stars](https://img.shields.io/gitea/stars/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
+![Forks](https://img.shields.io/gitea/forks/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
+![Last Commit](https://img.shields.io/gitea/last-commit/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
 
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-> Part of the [JustAGuy Linux](https://codeberg.org/justaguylinux) window manager collection — installable standalone or via [butterknife](https://codeberg.org/justaguylinux/butterknife), the installer for [Butterbian](https://butterbian.org).
+> Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
 
-> **📖 Deep dive: [the wiki](https://codeberg.org/justaguylinux/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the theme switcher? Pages exist for each.
+> **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the theme switcher? Pages exist for each.
 
 ![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
 
@@ -20,7 +20,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 ### Quick Install
 ```bash
-git clone https://codeberg.org/justaguylinux/bspwm-setup.git
+git clone https://justaguy.dev/drew/bspwm-setup.git
 cd bspwm-setup
 chmod +x install.sh
 ./install.sh
@@ -122,7 +122,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 ## 🤔 Why These Pieces?
 
-The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Architecture)**.
+The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://justaguy.dev/drew/bspwm-setup/wiki/Architecture)**.
 
 ---
 
@@ -180,7 +180,7 @@ On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a s
 
 `Super + W` puts the focused window into a tab container; `Super + Shift + W` detaches. Inside a container, `Alt + Tab` cycles tabs, `Alt + 1..0` jumps to a specific tab.
 
-Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Tabs)**.
+Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Tabs)**.
 
 ---
 
@@ -203,7 +203,7 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 Shipped themes: Catppuccin, Doom One, Dracula, Everforest, GitHub Dark (default), Gruvbox, Kanagawa, Monokai, Moonfly, Nord, Retro, Rose Pine Moon.
 
-See [the Themes wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Themes) for how it works, how to add a theme, or how to extend what the switcher touches.
+See [the Themes wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Themes) for how it works, how to add a theme, or how to extend what the switcher touches.
 
 ---
 
@@ -252,13 +252,13 @@ Both roles use kitty:
 
 ## 🔍 HiDPI / 4K Displays
 
-Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
+Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
 
 ---
 
 ## 🎨 Customization
 
-Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://codeberg.org/justaguylinux/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
+Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
 
 ---
 
@@ -281,7 +281,7 @@ GPL-2.0 - See [LICENSE](LICENSE) for details.
 ## Connect
 
 - [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
-- [Codeberg](https://codeberg.org/justaguylinux) — source code and projects
+- [Codeberg](https://justaguy.dev/drew) — source code and projects
 - [The Butter Lab](https://lab.justaguylinux.com) — Discourse forum
 - [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
 - [Wiki](https://justaguy.wiki) — documentation and guides

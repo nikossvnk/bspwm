@@ -44,7 +44,7 @@ Two systems:
 ## Getting help
 
 - Press `Super + /` — searchable keybind reference
-- Wiki: <https://codeberg.org/justaguylinux/bspwm-setup/wiki>
-- Repo: <https://codeberg.org/justaguylinux/bspwm-setup>
+- Wiki: <https://justaguy.dev/drew/bspwm-setup/wiki>
+- Repo: <https://justaguy.dev/drew/bspwm-setup>
 
 Delete this file (`rm ~/QUICKSTART-bspwm.md`) whenever you're done with it.
