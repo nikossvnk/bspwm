@@ -98,7 +98,7 @@ PACKAGES_AUDIO=(
 )
 
 PACKAGES_UTILITIES=(
-    avahi-daemon acpi acpid xfce4-power-manager
+    avahi-daemon acpi acpid xfce4-power-manager power-profiles-daemon
     flameshot qimgv xdg-user-dirs-gtk gsimplecal
 )
 
