@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # JustAGuy Linux - BSPWM Setup
 # https://justaguy.dev/drew/bspwm-setup

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # help — rofi-rendered keybind cheatsheet, parsed from sxhkdrc.
 # Section headers use the `header:` color from colors.rasi (kept distinct

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # scratchpad-promote — promote any focused window into a scratchpad slot.
 # Slots are persisted under ~/.cache/bspwm/scratchpads/<N>.

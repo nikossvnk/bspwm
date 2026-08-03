@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # thememenu — bspwm theme switcher.
 # Reads themes from ~/.config/bspwm/themes/<name>/ and swaps the active
