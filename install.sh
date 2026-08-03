@@ -90,7 +90,7 @@ PACKAGES_UI=(
 
 PACKAGES_FILE_MANAGER=(
     thunar thunar-archive-plugin thunar-volman
-    gvfs-backends dialog mtools smbclient cifs-utils fd-find unzip
+    gvfs-backends gvfs-fuse dialog mtools smbclient cifs-utils fd-find unzip
 )
 
 PACKAGES_AUDIO=(
