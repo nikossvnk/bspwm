@@ -61,10 +61,14 @@ respawn lxpolkit
 respawn dunst -config ~/.config/bspwm/dunst/dunstrc
 respawn picom --config ~/.config/bspwm/picom/picom.conf -b
 
-feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png &
+feh --bg-fill ~/.config/bspwm/wallpaper/tuxanaut.png &
+
+## Bar: quickshell (polybar retired but kept below as fallback).
+## -n exits if an instance is already running, so `bspc wm -r` is safe.
+qs -p "$HOME/.config/bspwm/quickshell" -d -n >/dev/null 2>&1
 
 ## Polybar or tint
-~/.config/bspwm/polybar/polybar-bspwm &
+# ~/.config/bspwm/polybar/polybar-bspwm &
 
 ## apps for systray if enabled
 # volumeicon &

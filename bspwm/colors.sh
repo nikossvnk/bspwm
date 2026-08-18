@@ -1,7 +1,7 @@
 #!/bin/sh
-# GitHub Dark — bspwm border colors.
+# Generated from wallpaper: tuxanaut.png
 
-bspc config presel_feedback_color "#2f363d"
-bspc config active_border_color   "#b3e5fc"
-bspc config focused_border_color  "#b3e5fc"
-bspc config normal_border_color   "#0d1117"
+bspc config presel_feedback_color "#1e2533"
+bspc config active_border_color   "#728fca"
+bspc config focused_border_color  "#728fca"
+bspc config normal_border_color   "#131720"

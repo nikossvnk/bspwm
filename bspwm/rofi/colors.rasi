@@ -1,16 +1,16 @@
-/* GitHub Dark — rofi color variables. */
+/* Generated from wallpaper: tuxanaut.png */
 
 * {
-    bg:          #0d1117;
-    fg:          #d0d7de;
-    accent:      #D29922;
-    accent-2:    #39c5cf;
-    border:      #D29922;
-    urgent:      #D29922;
-    selected-fg: #d0d7de;
-    entry-fg:    #39c5cf;
-    prompt-fg:   #D29922;
-    header:      #b3e5fc;
+    bg:          #131720;
+    fg:          #d2cbbc;
+    accent:      #728fca;
+    accent-2:    #d5c59c;
+    border:      #728fca;
+    urgent:      #cb8a86;
+    selected-fg: #d2cbbc;
+    entry-fg:    #d5c59c;
+    prompt-fg:   #728fca;
+    header:      #d5c59c;
 
     background-color: @bg;
 }

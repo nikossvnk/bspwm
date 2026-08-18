@@ -10,7 +10,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 > Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
 
-> **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the theme switcher? Pages exist for each.
+> **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the wallpaper theming? Pages exist for each.
 
 ![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
 
@@ -106,7 +106,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `bspwm`               | Tiling window manager            |
 | `sxhkd`               | Hotkey daemon                    |
 | `picom` `(yshui)`     | Compositor for transparency      |
-| `polybar`             | Status bar                       |
+| `quickshell`          | Bar + popups (wallpaper-themed)  |
 | `rofi`                | Application launcher             |
 | `dunst`               | Notifications                    |
 | `kitty`               | Terminal emulator (main)         |
@@ -128,13 +128,20 @@ The full rationale for each component (and why this stack over alternatives like
 
 ## 🎨 Appearance & Theming
 
-- Minimal theme with custom wallpapers
-- Polybar with optimized layout: system info (left), workspaces (center), controls (right)
-- Enhanced polybar with multiple font support (Roboto Mono, FontAwesome, Hack Nerd Font)
-- Dunst, rofi, and GTK themes preconfigured
-- Wallpapers stored in `~/.config/bspwm/wallpaper`
-- GTK Theme: [Orchis](https://github.com/vinceliuice/Orchis-theme)
-- Icon Theme: [Colloid](https://github.com/vinceliuice/Colloid-icon-theme)
+**The wallpaper is the theme.** Right-click the launcher icon (or press
+`Super + Shift + T`), pick a wallpaper, and everything re-themes to match —
+live, no logout:
+
+- the quickshell bar and its popups
+- bspwm border colors
+- kitty, rofi, and dunst
+- GTK applications — a recolored [Orchis](https://github.com/vinceliuice/Orchis-theme) theme
+- icons — the closest-matching [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) variant
+
+Flat, designed wallpapers (logo art) reproduce their exact colors; photos get
+a muted, hand-tuned treatment. Middle-click the launcher for a random pick.
+Drop your own images into `~/.config/bspwm/wallpaper/` and they appear in the
+picker — no theme files to edit, ever.
 
 > 💡 _Special thanks to [vinceliuice](https://github.com/vinceliuice) for the excellent GTK and icon themes._
 
@@ -158,7 +165,8 @@ The full rationale for each component (and why this stack over alternatives like
 | `Super + D`            | Launch Discord                         |
 | `Super + O`            | Launch OBS                             |
 | `Super + Shift + R`    | Restart bspwm                          |
-| `Super + Shift + T`    | Theme switcher (rofi)                  |
+| `Super + Shift + T`    | Wallpaper picker (re-themes everything) |
+| `Super + N`            | Network app (wifi / VPN)               |
 | `Super + 1-0, -, =`    | Switch to workspace 1-12               |
 | `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
 | `Super + Alt + 1-3`    | Toggle scratchpad slot 1-3 (see below) |
@@ -197,13 +205,16 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 ---
 
-## 🎨 Theme Switcher
+## 🎨 Wallpaper Theming & Layouts
 
-`Super + Shift + T` opens a rofi menu of available themes. Each theme swaps the bspwm border colors, polybar palette, rofi palette, dunst notification colors, kitty color scheme, GTK theme + icons, and wallpaper.
+`Super + Shift + T` opens the wallpaper picker — picking one generates the
+whole desktop palette (see Appearance & Theming above). The old curated
+theme switcher is retired; every wallpaper is now a theme.
 
-Shipped themes: Catppuccin, Doom One, Dracula, Everforest, GitHub Dark (default), Gruvbox, Kanagawa, Monokai, Moonfly, Nord, Retro, Rose Pine Moon.
-
-See [the Themes wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Themes) for how it works, how to add a theme, or how to extend what the switcher touches.
+The bar's layout button opens a panel of nine bsp-layout tilings shown as
+mini-diagrams (tall, wide, grid, monocle, …) plus live sliders for window
+gap, border width, and split ratio — drag and watch windows re-tile.
+`Super + T` cycles layouts; `Super + N` opens the network app.
 
 ---
 
@@ -231,7 +242,7 @@ See [the Themes wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Themes) fo
 │   ├── power
 │   ├── scratchpad
 │   ├── scratchpad-promote
-│   └── thememenu          # Theme switcher (rofi)
+│   └── wallpaper-theme    # The theme engine (palette → everything)
 ├── themes/
 │   └── <name>/            # Per-theme colors.{sh,ini,rasi} + theme.conf manifest
 ├── bspwm-tabs/
@@ -258,7 +269,7 @@ Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fon
 
 ## 🎨 Customization
 
-Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
+Colors are handled by the wallpaper picker (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
 
 ---
 

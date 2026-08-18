@@ -1,0 +1,41 @@
+#!/bin/sh
+
+# layout — bsp-layout wrapper for the bar widget + sxhkd.
+# One canonical layout order lives here; after every change the quickshell
+# bar is poked over IPC so the widget updates instantly (bspwm's report
+# stream doesn't fire for custom-layout changes).
+
+export PATH="$HOME/.local/bin:$PATH"
+
+LAYOUTS="tiled,tall,rtall,wide,rwide,grid,rgrid,even,monocle"
+
+# Selecting "tiled" needs more than bsp-layout gives it: custom layouts
+# physically restructure the split tree (rotations, subtree moves), and
+# native tiled just renders whatever tree is left — so "tiled" after tall
+# still looks tall. Rebuild the default tree instead: hide every tiled
+# window, then unhide in order; bspwm re-inserts each one via its
+# automatic scheme, yielding the canonical arrangement.
+reset_tiled() {
+    bsp-layout remove >/dev/null 2>&1 || true
+    bspc desktop -l tiled
+    wins=$(bspc query -N -d -n .window.!hidden.!floating.!fullscreen)
+    [ -n "$wins" ] || return 0
+    for w in $wins; do bspc node "$w" --flag hidden=on; done
+    for w in $wins; do bspc node "$w" --flag hidden=off; done
+    bspc node @/ -E
+}
+
+case "${1:-}" in
+    get)  exec bsp-layout get ;;
+    list) echo "$LAYOUTS" | tr ',' '\n'; exit 0 ;;
+    next) bsp-layout next --layouts "$LAYOUTS" >/dev/null
+          [ "$(bsp-layout get)" = "tiled" ] && reset_tiled ;;
+    prev) bsp-layout previous --layouts "$LAYOUTS" >/dev/null
+          [ "$(bsp-layout get)" = "tiled" ] && reset_tiled ;;
+    set)  [ -n "${2:-}" ] || exit 1
+          if [ "$2" = "tiled" ]; then reset_tiled
+          else bsp-layout set "$2" >/dev/null; fi ;;
+    *)    echo "usage: layout get|list|next|prev|set <name>" >&2; exit 1 ;;
+esac
+
+qs -p "$(dirname "$(dirname "$(readlink -f "$0")")")/quickshell" ipc call wm refreshLayout >/dev/null 2>&1 || true

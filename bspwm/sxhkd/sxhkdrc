@@ -32,9 +32,13 @@ super + shift + c
 super + slash
 	~/.config/bspwm/scripts/help
 
-# Theme Switcher (rofi)
+# Wallpaper picker (re-themes desktop from the image)
 super + shift + t
-	~/.config/bspwm/scripts/thememenu
+	qs -p ~/.config/bspwm/quickshell ipc call wallpapers toggle
+
+# Network app
+super + n
+	~/.config/bspwm/scripts/network
 
 # Launch File Manager (Thunar)
 super + f
@@ -66,9 +70,9 @@ super + shift + space
 super + shift + f
 	bspc node -t ~fullscreen
 
-# Cycle desktop layout
+# Cycle layouts (bsp-layout)
 super + t
-	bspc desktop -l next
+	~/.config/bspwm/scripts/layout next
 
 # Create tab container or attach window to tabs (bspwm-tabs)
 super + w

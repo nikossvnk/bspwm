@@ -85,7 +85,7 @@ PACKAGES_CORE=(
 )
 
 PACKAGES_UI=(
-    polybar dunst feh nwg-look xsettingsd network-manager-gnome lxpolkit
+    quickshell polybar dunst feh nwg-look xsettingsd network-manager-gnome lxpolkit
 )
 
 PACKAGES_FILE_MANAGER=(
@@ -179,6 +179,11 @@ cp -r "$SCRIPT_DIR"/bspwm/* "$CONFIG_DIR"/ || die "Failed to copy configs"
 chmod +x "$CONFIG_DIR"/bspwmrc
 find "$CONFIG_DIR"/scripts -type f -exec chmod +x {} \; 2>/dev/null || true
 
+# Notification daemon: D-Bus can auto-spawn dunst with no -config; the
+# default path must resolve to this setup's themed dunstrc.
+mkdir -p ~/.config/dunst
+ln -sfn "$CONFIG_DIR/dunst/dunstrc" ~/.config/dunst/dunstrc
+
 # Setup directories
 xdg-user-dirs-update
 mkdir -p ~/Screenshots
@@ -220,7 +225,16 @@ if [ "$ONLY_CONFIG" = false ]; then
     get_script "theming/install_nerdfonts.sh" || warn "Font installation failed - you can install fonts manually later"
 
     msg "Installing themes..."
-    get_script "theming/install_theme.sh" || warn "Theme installation failed - you can install themes manually later"
+    get_script "theming/install_wallpaper_theme.sh" || warn "Theme installation failed - you can install themes manually later"
+
+    # GTK recolor template — scripts/wallpaper-theme recolors this exact
+    # variant (hex substitution), so it must exist unmodified in ~/.themes.
+    # All other theming (bar, kitty, rofi, dunst, borders) is generated.
+    msg "Installing GTK recolor template (Orchis-Dark-Nord)..."
+    mkdir -p ~/.themes
+    if [ -d "$SCRIPT_DIR/themes/Orchis-Dark-Nord" ]; then
+        cp -r "$SCRIPT_DIR/themes/Orchis-Dark-Nord" ~/.themes/
+    fi
 
     msg "Downloading wallpaper directory..."
     if [ ! -d "$CONFIG_DIR/wallpaper" ]; then

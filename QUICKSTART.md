@@ -39,7 +39,7 @@ Two systems:
 - **Config:** `~/.config/bspwm/`
 - **Keybinds:** `~/.config/bspwm/sxhkd/sxhkdrc`
 - **Scripts:** `~/.config/bspwm/scripts/`
-- **Theming:** `~/.config/bspwm/rofi/`, `polybar/`, `dunst/`, `picom/`
+- **Theming:** wallpaper-driven — `Super+Shift+T` picks a wallpaper; bar, borders, kitty, rofi, dunst, GTK, and icons follow
 
 ## Getting help
 
