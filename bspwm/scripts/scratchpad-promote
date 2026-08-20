@@ -43,7 +43,17 @@ case "$action" in
             rm -f "$state_file"
             notify "slot $slot: window gone, cleared"; exit 1
         fi
-        bspc node "$node" -g hidden -f
+        # summon to the focused desktop; only hide when it's already here
+        if [ -n "$(bspc query -N -n "$node.hidden" 2>/dev/null)" ]; then
+            bspc node "$node" -d focused
+            bspc node "$node" -g hidden=off
+            bspc node "$node" -f
+        elif [ "$(bspc query -D -n "$node")" != "$(bspc query -D -d focused)" ]; then
+            bspc node "$node" -d focused
+            bspc node "$node" -f
+        else
+            bspc node "$node" -g hidden=on
+        fi
         ;;
     release)
         if [ -f "$state_file" ]; then
