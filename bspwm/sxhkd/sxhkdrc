@@ -70,7 +70,7 @@ super + shift + space
 super + shift + f
 	bspc node -t ~fullscreen
 
-# Cycle layouts (bsp-layout)
+# Cycle layouts (scripts/layout)
 super + t
 	~/.config/bspwm/scripts/layout next
 
@@ -122,13 +122,13 @@ super + x
 
 # === WINDOW NAVIGATION ===
 
-# Rotate Window 90° Clockwise
+# Rotate focused window's pair 90° clockwise
 super + i
-	bspc node -R 90
+	bspc node @parent -R 90
 
-# Rotate Window 90° Counterclockwise
+# Rotate focused window's pair 90° counterclockwise
 super + shift + i
-	bspc node -R -90
+	bspc node @parent -R -90
 
 # Change Focus to Left Window
 super + {Left,h}
@@ -182,21 +182,21 @@ super + shift + {minus,equal}
 
 # === WINDOW RESIZE ===
 
-# Expand window width both sides
+# Resize: shrink width (falls back to the opposite edge at screen borders)
 super + ctrl + {Left,h}
-	bspc node -z right 40 0; bspc node -z left 40 0
+	bspc node -z right -40 0 || bspc node -z left 40 0
 
-# Shrink window width both sides
+# Resize: expand width
 super + ctrl + {Right,l}
-	bspc node -z right -40 0; bspc node -z left -40 0
+	bspc node -z right 40 0 || bspc node -z left -40 0
 
-# Resize Window: Shrink Down
+# Resize: expand height
 super + ctrl + {Down,j}
-	bspc node -z top 0 40; bspc node -z bottom 40 0
+	bspc node -z bottom 0 40 || bspc node -z top 0 40
 
-# Resize Window: Shrink Up
+# Resize: shrink height
 super + ctrl + {Up,k}
-	bspc node -z top 0 -40; bspc node -z bottom -40 0
+	bspc node -z bottom 0 -40 || bspc node -z top 0 -40
 
 # Resize All Windows Equally
 super + ctrl + equal
