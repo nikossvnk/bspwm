@@ -17,7 +17,7 @@ Singleton {
     property string title: ""
     property string activeWinId: ""
 
-    // --- layout (bsp-layout on top of bspwm's native tiled/monocle) ---
+    // --- layout (scripts/layout engine on top of bspwm's native tiled/monocle) ---
 
     readonly property var layouts: ["tiled", "tall", "rtall", "wide", "rwide",
                                     "grid", "rgrid", "even", "monocle"]
@@ -85,7 +85,7 @@ Singleton {
         urgtags = urg
         tagCount = count
         nativeMonocle = layout === "M"
-        // desktop focus changed or native layout flipped — re-read bsp-layout
+        // desktop focus changed or native layout flipped — re-read the engine
         refreshLayout()
     }
 

@@ -20,13 +20,22 @@ repos' quickshell trees shows only the intended WM-specific files.
 
 - **`Wm.qml`** — state from `bspc subscribe report` (event-driven, no
   polling); actions through `bspc`. No EWMH/xdotool needed here.
-- **The layout system** — bsp-layout (installed user-local by the setup)
-  gives nine tilings; the bar's layout button shows them as mini-diagrams
-  and the panel adds live gap / border / split sliders that apply through
-  `bspc config` while dragging and persist into `bspwmrc` on release.
-  `Super+T` cycles. Choosing "tiled" rebuilds the default tree (custom
-  layouts physically restructure bspwm's split tree; a plain `-l tiled`
-  would leave the old shape).
+- **The layout system** — `scripts/layout` is a self-contained engine
+  (no external bsp-layout dependency): nine tilings built with
+  desktop-scoped preselections and `bspc node -B` balancing, so there is
+  no float math in the shell and nothing monitor-specific. A single
+  flock-guarded daemon rebuilds a desktop only when its visible window
+  set changes — manual swaps survive, and desktop focus never reshuffles
+  windows. It exists only while a custom layout is active (~1 MB PSS,
+  event-driven, no polling): it is spawned on demand by `set`, retires
+  itself when the last custom layout is cleared, and the bspwmrc launch
+  exits instantly unless a `bspc wm -r` happens mid-use. The bar's layout button shows
+  the tilings as mini-diagrams and the panel adds live gap / border /
+  split sliders that apply through `bspc config` while dragging and
+  persist into `bspwmrc` on release. `Super+T` cycles. Choosing "tiled"
+  rebuilds the canonical spiral deterministically (custom layouts
+  physically restructure bspwm's split tree; a plain `-l tiled` would
+  leave the old shape).
 - **`wallpaper-theme` tail** — writes `colors.sh` (border colors sourced
   by bspwmrc) and reloads via `bspc wm -r`; openbox's tail generates a
   window theme instead. bspwm has no titlebars, so the openbox repo is
@@ -58,9 +67,12 @@ repos' quickshell trees shows only the intended WM-specific files.
 Same caveats as openbox-setup (hot-reload rule, Orchis hex coupling,
 dunst symlink, single-monitor popups, untested wifi-password path) plus:
 
-- `scripts/layout` assumes bsp-layout at `~/.local` (installed by this
-  setup); its state lives in `/tmp` and resets per boot — desktops fall
-  back to native tiled until a layout is set.
+- `scripts/layout` keeps its state (per-desktop layout + window-set
+  signature) in `$XDG_RUNTIME_DIR`, which resets per login — desktops
+  fall back to native tiled until a layout is set. The `wide`/`rwide`
+  shapes are built as their `tall` twins and rotated 90°, because
+  bspwm's `removal_adjustment` re-picks a collapsing root's split
+  direction by monitor aspect mid-build.
 
 ## Acceptance test
 

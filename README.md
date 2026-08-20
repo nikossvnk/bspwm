@@ -211,7 +211,7 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 whole desktop palette (see Appearance & Theming above). The old curated
 theme switcher is retired; every wallpaper is now a theme.
 
-The bar's layout button opens a panel of nine bsp-layout tilings shown as
+The bar’s layout button opens a panel of nine tilings shown as
 mini-diagrams (tall, wide, grid, monocle, …) plus live sliders for window
 gap, border width, and split ratio — drag and watch windows re-tile.
 `Super + T` cycles layouts; `Super + N` opens the network app.

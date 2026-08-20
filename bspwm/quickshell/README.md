@@ -31,7 +31,7 @@ dirs should show only the files listed as WM-specific.
 - `Tags.qml` — driven by Wm's seltags/occtags/urgtags bitmasks; keep the
   visuals, feed from the new backend.
 - `LayoutButton.qml` `LayoutPicker.qml` `LayoutIcon.qml` + `scripts/layout`
-  — bspwm-only (bsp-layout); drop for floating WMs.
+  — bspwm-only (scripts/layout engine); drop for floating WMs.
 - Tail of `scripts/wallpaper-theme` — bspwm: colors.sh borders + bspwmrc
   persistence + `bspc wm -r`. Other WMs: generate their theme file
   (openbox: themerc) + their reload command.

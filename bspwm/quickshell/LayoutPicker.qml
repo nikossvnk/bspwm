@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Io
 
 // Layout + desktop-tweaks popup anchored under the layout button.
-// Top: the nine bsp-layouts as mini-diagram tiles (click applies, panel
+// Top: the nine layouts as mini-diagram tiles (click applies, panel
 // stays open for experimenting). Bottom: live bspwm tweaks — sliders apply
 // instantly through bspc while dragging; releasing persists the value into
 // bspwmrc so it survives restarts.

@@ -67,6 +67,12 @@ feh --bg-fill ~/.config/bspwm/wallpaper/tuxanaut.png &
 ## -n exits if an instance is already running, so `bspc wm -r` is safe.
 qs -p "$HOME/.config/bspwm/quickshell" -d -n >/dev/null 2>&1
 
+# Layout engine daemon — reflows desktops with a custom layout when their
+# window set changes. Exits immediately when no custom layout is active
+# (zero standing processes), and flock-guarded, so `bspc wm -r` is safe;
+# this launch only matters when restarting with custom layouts in use.
+"$HOME/.config/bspwm/scripts/layout" daemon &
+
 ## Polybar or tint
 # ~/.config/bspwm/polybar/polybar-bspwm &
 
