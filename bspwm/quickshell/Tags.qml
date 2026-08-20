@@ -4,7 +4,7 @@ import QtQuick
 // empty = small dot. Widths and colors animate on every report line.
 Item {
     implicitWidth: tagRow.implicitWidth
-    implicitHeight: 22
+    implicitHeight: Math.round(22 * Theme.barScale)
 
     WheelHandler {
         onWheel: ev => Wm.cycleTag(ev.angleDelta.y > 0 ? -1 : 1)
@@ -25,9 +25,9 @@ Item {
                 readonly property bool occupied: (Wm.occtags & (1 << index)) !== 0
                 readonly property bool urgent: (Wm.urgtags & (1 << index)) !== 0
 
-                width: selected ? 30 : occupied ? 22 : 12
-                height: 22
-                radius: 7
+                width: Math.round((selected ? 30 : occupied ? 22 : 12) * Theme.barScale)
+                height: Math.round(22 * Theme.barScale)
+                radius: Math.round(7 * Theme.barScale)
                 anchors.verticalCenter: parent.verticalCenter
                 color: urgent ? Theme.red
                      : selected ? Theme.selbg
@@ -53,7 +53,7 @@ Item {
                          : tag.selected ? Theme.selfg
                          : Qt.alpha(Theme.fg, 0.85)
                     font.family: Theme.fontFamily
-                    font.pixelSize: 12
+                    font.pixelSize: Math.round(12 * Theme.barScale)
                     font.bold: tag.selected
                     Behavior on color { ColorAnimation { duration: 180 } }
                 }
@@ -61,9 +61,9 @@ Item {
                 Rectangle {
                     visible: !tag.occupied && !tag.selected
                     anchors.centerIn: parent
-                    width: 5
-                    height: 5
-                    radius: 2.5
+                    width: Math.round(5 * Theme.barScale)
+                    height: width
+                    radius: width / 2
                     color: Qt.alpha(Theme.fg, 0.25)
                 }
 

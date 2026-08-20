@@ -2,7 +2,8 @@ import QtQuick
 import Quickshell
 
 // The bar window. bspwm honors the dock strut natively (no WM patch): the
-// panel claims 42px at the top and windows tile below it, gaps included.
+// panel claims Theme.barHeight px at the top and windows tile below it,
+// gaps included. The strut follows the window size, so resizing re-tiles.
 PanelWindow {
     id: root
 
@@ -14,7 +15,7 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: 42
+    implicitHeight: Theme.barHeight
     color: "transparent"
 
     Rectangle {

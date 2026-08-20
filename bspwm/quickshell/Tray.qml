@@ -10,7 +10,7 @@ Rectangle {
 
     visible: SystemTray.items.values.length > 0
     implicitWidth: trayRow.implicitWidth + 14
-    implicitHeight: 26
+    implicitHeight: Theme.moduleHeight
     radius: 8
     color: Qt.alpha(Theme.fg, 0.07)
 
@@ -26,13 +26,13 @@ Rectangle {
                 id: trayItem
                 required property SystemTrayItem modelData
 
-                width: 20
-                height: 26
+                width: Math.round(20 * Theme.barScale)
+                height: Theme.moduleHeight
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
                 IconImage {
                     anchors.centerIn: parent
-                    implicitSize: 16
+                    implicitSize: Math.round(16 * Theme.barScale)
                     source: trayItem.modelData.icon
                 }
 

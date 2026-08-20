@@ -19,7 +19,7 @@ Rectangle {
 
     default property alias extraContent: row.data
 
-    implicitHeight: 26
+    implicitHeight: Theme.moduleHeight
     implicitWidth: row.implicitWidth + 18
     radius: 8
     color: mouse.containsMouse && interactive ? Qt.alpha(Theme.fg, 0.14) : Qt.alpha(Theme.fg, 0.07)

@@ -73,6 +73,10 @@ Popout {
         property bool isInt: true
         property string suffix: ""
 
+        // default to bspc config; overridable for non-bspwm tweaks (bar height)
+        property var applyFn: v => root.applyCfg(cfgKey, v)
+        property var persistFn: v => root.persistCfg(cfgKey, v)
+
         signal committed(real v)
 
         property real drag: 0
@@ -137,7 +141,7 @@ Popout {
         Timer {
             id: applyThrottle
             interval: 60
-            onTriggered: root.applyCfg(ts.cfgKey, ts.fmt(ts.drag))
+            onTriggered: ts.applyFn(ts.fmt(ts.drag))
         }
 
         MouseArea {
@@ -154,8 +158,8 @@ Popout {
             }
             onReleased: {
                 const v = ts.fmt(ts.drag)
-                root.applyCfg(ts.cfgKey, v)
-                root.persistCfg(ts.cfgKey, v)
+                ts.applyFn(v)
+                ts.persistFn(v)
                 ts.committed(v)
             }
         }
@@ -246,6 +250,25 @@ Popout {
                 value: root.borderW
                 suffix: " px"
                 onCommitted: v => root.borderW = v
+            }
+            TweakSlider {
+                label: "bar height"
+                from: 36; to: 64
+                value: Theme.barHeight
+                suffix: " px"
+                applyFn: v => Theme.barHeight = v
+                persistFn: v => Quickshell.execDetached(["sh", "-c",
+                    "printf '%s\\n' " + v + " > '" + Theme.configDir + "/bar-height'"])
+            }
+            TweakSlider {
+                label: "element scale"
+                from: 0.7; to: 1.5
+                value: Theme.barUserScale
+                isInt: false
+                suffix: "×"
+                applyFn: v => Theme.barUserScale = v
+                persistFn: v => Quickshell.execDetached(["sh", "-c",
+                    "printf '%s\\n' " + v + " > '" + Theme.configDir + "/bar-scale'"])
             }
             TweakSlider {
                 label: "split ratio (new splits)"

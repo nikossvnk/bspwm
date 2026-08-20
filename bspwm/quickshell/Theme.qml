@@ -23,6 +23,12 @@ Singleton {
         return sd.substring(0, sd.lastIndexOf("/"))
     }
 
+    // bar height (px) and element scale, each persisted to a plain file
+    // (like weather-location) so the tweaks sliders survive restarts;
+    // clamped so modules never clip badly
+    property int barHeight: 42
+    property real barUserScale: 1.0
+
     property color bg: "#0d1117"
     property color altbg: "#161b22"
     property color fg: "#c9d1d9"
@@ -43,8 +49,37 @@ Singleton {
     readonly property color magenta: secondary
 
     readonly property string fontFamily: "JetBrainsMono Nerd Font"
-    readonly property int fontSize: 13
-    readonly property int iconSize: 15
+
+    // In-bar elements follow the element-scale slider (1.0 = original
+    // size); popups keep their own fixed sizes. The min() shrinks-to-fit
+    // when the bar is too short for the requested scale (26px modules +
+    // 10px panel margins + border), so nothing ever clips.
+    readonly property real barScale: Math.min(barUserScale, (barHeight - 12) / 26)
+    readonly property int fontSize: Math.round(13 * barScale)
+    readonly property int iconSize: Math.round(15 * barScale)
+    readonly property int moduleHeight: Math.round(26 * barScale)
+
+    FileView {
+        path: root.configDir + "/bar-height"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const v = parseInt(text())
+            if (!isNaN(v))
+                root.barHeight = Math.min(Math.max(v, 32), 80)
+        }
+    }
+
+    FileView {
+        path: root.configDir + "/bar-scale"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const v = parseFloat(text())
+            if (!isNaN(v))
+                root.barUserScale = Math.min(Math.max(v, 0.7), 1.5)
+        }
+    }
 
     FileView {
         path: root.configDir + "/polybar/colors.ini"

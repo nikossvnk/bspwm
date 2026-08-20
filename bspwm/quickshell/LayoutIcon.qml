@@ -10,8 +10,9 @@ Item {
     property color masterColor: Theme.cyan
     property color paneColor: Qt.alpha(Theme.fg, 0.38)
 
-    implicitWidth: 20
-    implicitHeight: 14
+    // in-bar default; explicit sizes (picker tiles) override and stay fixed
+    implicitWidth: Math.round(20 * Theme.barScale)
+    implicitHeight: Math.round(14 * Theme.barScale)
 
     // normalized [x, y, w, h] per pane, master first
     readonly property var shapes: ({
