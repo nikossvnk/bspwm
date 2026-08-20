@@ -19,6 +19,17 @@ ShellRoot {
         // bar's toggle script sees a headless instance and gets out of sync
         onVisibleChanged: if (!visible) Qt.quit()
 
+        // Escape: cancel an open password prompt first, quit otherwise
+        Shortcut {
+            sequence: "Escape"
+            onActivated: {
+                if (win.pwFor !== "")
+                    win.pwFor = ""
+                else
+                    Qt.quit()
+            }
+        }
+
         property var devices: []    // {dev, type, state, conn}
         property bool wifiOn: false
         property var nets: []       // {inUse, signal, security, ssid}
