@@ -17,7 +17,26 @@
 # export XCURSOR_SIZE=48
 # ──────────────────────────────────────────────────────────────────────
 
-bspc monitor -d 1 2 3 4 5 6 7 8 9 10 11 12
+# Distribute the 12 desktops evenly across connected monitors (bspwm's
+# monitor order; extras go to the first monitors — 2 monitors: 1-6 / 7-12).
+# One monitor gets all 12, matching the classic single-screen setup.
+# Names stay globally unique: the bar's pills, super+N binds, and the
+# layout engine all address desktops by name/index. After plugging or
+# unplugging a monitor, restart bspwm (Super + Shift + R) to rebalance.
+#
+# Prefer a fixed arrangement? Replace this block with explicit lines:
+#   bspc monitor HDMI-1 -d 1 2 3 4 5 6
+#   bspc monitor DP-1   -d 7 8 9 10 11 12
+# (monitor names from `bspc query -M --names`)
+monitors=$(bspc query -M --names)
+mcount=$(printf '%s\n' "$monitors" | wc -l)
+base=$((12 / mcount)); extra=$((12 % mcount)); first=1
+for m in $monitors; do
+    n=$base
+    [ "$extra" -gt 0 ] && { n=$((n + 1)); extra=$((extra - 1)); }
+    bspc monitor "$m" -d $(seq "$first" $((first + n - 1)))
+    first=$((first + n))
+done
 
 bspc config border_width			4
 bspc config window_gap				8

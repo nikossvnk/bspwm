@@ -69,10 +69,20 @@ dunst symlink, single-monitor popups, untested wifi-password path) plus:
 
 - `scripts/layout` keeps its state (per-desktop layout + window-set
   signature) in `$XDG_RUNTIME_DIR`, which resets per login — desktops
-  fall back to native tiled until a layout is set. The `wide`/`rwide`
-  shapes are built as their `tall` twins and rotated 90°, because
-  bspwm's `removal_adjustment` re-picks a collapsing root's split
-  direction by monitor aspect mid-build.
+  fall back to native tiled until a layout is set. Builds freeze
+  `removal_adjustment` (restored via trap; rebuilds are already
+  serialized by the build lock) because bspwm otherwise re-picks
+  collapsing splits by monitor aspect mid-build — this is what makes
+  the shapes orientation-independent (portrait monitors included).
+  The tiled reset starts its spiral along the monitor's long side.
+- bspwmrc distributes the 12 desktops evenly across monitors (2 → 1-6 /
+  7-12); the split logic is verified against mocked monitor lists but
+  untested on real multi-head hardware. Monitor hotplug needs a bspwm
+  restart (Super+Shift+R) to rebalance. The bar spawns per screen; its
+  12 pills stay global (each monitor's current desktop shows selected).
+- Scratchpads summon to the focused desktop (hidden → show here,
+  visible elsewhere → bring here, visible here → hide) instead of
+  jumping the view to wherever the window was hidden.
 
 ## Acceptance test
 

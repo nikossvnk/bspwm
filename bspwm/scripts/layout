@@ -65,14 +65,19 @@ build_even() {
 }
 
 # Custom layouts physically restructure the split tree, so returning to
-# tiled rebuilds the canonical spiral (east/south alternating, 0.5 splits)
-# deterministically — hide/unhide re-insertion is unreliable on unfocused
-# desktops, so the shape is built explicitly like every other layout.
+# tiled rebuilds the canonical spiral (alternating 0.5 splits, starting
+# along the monitor's long side) deterministically — hide/unhide
+# re-insertion is unreliable on unfocused desktops, so the shape is built
+# explicitly like every other layout.
 build_tiled() {
-    local d=$1 i dir=east
+    local d=$1 i dir=east alt=south mon w h
+    mon=$(bspc query -T -m "$(bspc query -M -d "$d")" 2>/dev/null)
+    w=$(printf '%s' "$mon" | grep -o '"width":[0-9]*'  | head -1 | cut -d: -f2)
+    h=$(printf '%s' "$mon" | grep -o '"height":[0-9]*' | head -1 | cut -d: -f2)
+    [ -n "$w" ] && [ -n "$h" ] && [ "$h" -gt "$w" ] && { dir=south; alt=east; }
     for ((i = 1; i < ${#W[@]}; i++)); do
         place "${W[i-1]}" "$dir" 0.5 "${W[i]}"
-        [ "$dir" = east ] && dir=south || dir=east
+        local t=$dir; dir=$alt; alt=$t
     done
 }
 
@@ -97,31 +102,37 @@ rebuild() {
     local W
     mapfile -t W < <(wins_of "$d")
 
-    case "$layout" in
-        monocle) bspc desktop "$d" -l monocle ;;
-        tiled)   bspc desktop "$d" -l tiled
-                 ((${#W[@]} >= 2)) && build_tiled "$d" ;;
-        *)       bspc desktop "$d" -l tiled
-                 if ((${#W[@]} >= 2)); then
-                     case "$layout" in
-                         tall)  build_masterstack "$d" east  "$MASTER"  south /2 ;;
-                         rtall) build_masterstack "$d" west  "$RMASTER" south /1 ;;
-                         # vertical-root layouts are built as their tall twin
-                         # then rotated: bspwm's removal_adjustment re-picks
-                         # the root split by monitor aspect during the build,
-                         # so a vertical root can't be preselected directly
-                         wide)  build_masterstack "$d" east  "$MASTER"  south /2
-                                bspc node "@$d:/" -R 90 2>/dev/null ;;
-                         rwide) build_masterstack "$d" west  "$RMASTER" south /1
-                                bspc node "@$d:/" -R 90 2>/dev/null ;;
-                         grid)  build_grid "$d" ;;
-                         rgrid) local i n=${#W[@]} R=("${W[@]}")
-                                for ((i = 0; i < n; i++)); do W[i]=${R[n-1-i]}; done
-                                build_grid "$d" ;;
-                         even)  build_even "$d" ;;
-                     esac
-                 fi ;;
-    esac
+    if [ "$layout" = monocle ]; then
+        bspc desktop "$d" -l monocle
+    else
+        bspc desktop "$d" -l tiled
+        if ((${#W[@]} >= 2)); then
+            # Freeze removal_adjustment during the build: transplants
+            # collapse tree nodes, and bspwm would otherwise re-pick the
+            # surviving split's direction by monitor aspect — corrupting
+            # vertical-root builds on landscape monitors and
+            # horizontal-root builds on portrait ones. The build lock
+            # already serializes every rebuild, and the trap restores the
+            # setting even if the build dies mid-way.
+            RA=$(bspc config removal_adjustment)
+            trap 'bspc config removal_adjustment "$RA"' EXIT
+            bspc config removal_adjustment false
+            case "$layout" in
+                tiled) build_tiled "$d" ;;
+                tall)  build_masterstack "$d" east  "$MASTER"  south /2 ;;
+                rtall) build_masterstack "$d" west  "$RMASTER" south /1 ;;
+                wide)  build_masterstack "$d" south "$MASTER"  east  /2 ;;
+                rwide) build_masterstack "$d" north "$RMASTER" east  /1 ;;
+                grid)  build_grid "$d" ;;
+                rgrid) local i n=${#W[@]} R=("${W[@]}")
+                       for ((i = 0; i < n; i++)); do W[i]=${R[n-1-i]}; done
+                       build_grid "$d" ;;
+                even)  build_even "$d" ;;
+            esac
+            bspc config removal_adjustment "$RA"
+            trap - EXIT
+        fi
+    fi
     mkdir -p "$STATE"
     wins_of "$d" > "$STATE/$d.sig"
 }
