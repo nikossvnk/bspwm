@@ -19,17 +19,6 @@ ShellRoot {
         // bar's toggle script sees a headless instance and gets out of sync
         onVisibleChanged: if (!visible) Qt.quit()
 
-        // Escape: cancel an open password prompt first, quit otherwise
-        Shortcut {
-            sequence: "Escape"
-            onActivated: {
-                if (win.pwFor !== "")
-                    win.pwFor = ""
-                else
-                    Qt.quit()
-            }
-        }
-
         property var devices: []    // {dev, type, state, conn}
         property bool wifiOn: false
         property var nets: []       // {inUse, signal, security, ssid}
@@ -202,6 +191,18 @@ ShellRoot {
             anchors.fill: parent
             anchors.margins: 16
             spacing: 8
+
+            // Escape: cancel an open password prompt first, quit otherwise.
+            // Keys on the content root, not a Shortcut (those never fire in
+            // this window) — unhandled keys bubble up here from the focused
+            // password field, and this holds focus the rest of the time.
+            focus: true
+            Keys.onEscapePressed: {
+                if (win.pwFor !== "")
+                    win.pwFor = ""
+                else
+                    Qt.quit()
+            }
 
             // header
             Item {
