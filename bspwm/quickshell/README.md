@@ -1,9 +1,12 @@
 # quickshell shell for bspwm
 
 The full desktop shell: bar, popups, wallpaper-driven theming, and the
-network app. bspwm needs **no patch** — it honors dock struts natively,
-`bspc subscribe report` streams every desktop/layout change, and actions go
-straight through `bspc`.
+network app. bspwm needs **no patch** — `bspc subscribe report` streams
+every desktop/layout change, and actions go straight through `bspc`.
+Note bspwm ignores dock struts: the bar's space is reserved via monitor
+`top_padding`, which `Bar.qml` syncs per monitor on startup and whenever
+the bar height changes (that sync is also what re-tiles windows live
+while dragging the height/scale sliders).
 
 Launch: `qs -p ~/.config/bspwm/quickshell` (bspwmrc does this), or
 `scripts/bar restart|log` which handles the `-p` flag.
@@ -43,6 +46,8 @@ dirs should show only the files listed as WM-specific.
 - IPC targets: `wallpapers` (toggle/random/set), `tweaks` (toggle),
   `wm` (refreshLayout, bspwm only).
 - Script names in `scripts/`: wallpaper-theme, network, bar, layout.
+- Bar-tweaks state file names: `bar-height` and `bar-scale` in the WM
+  config dir (Theme.qml's watch targets, plain integers/floats).
 
 ## Live theming
 
@@ -73,6 +78,15 @@ out to bar/rofi/dunst/kitty/GTK/borders. Dunst's config is symlinked from
 
 Keybindings: `super+shift+t` wallpaper picker · `super+n` network app ·
 `super+t` cycle layouts.
+
+Bar tweaks: the layout button's Desktop section has **bar height**
+(36–72 px) and **element scale** (0.7–2.0×) sliders alongside the bspc
+ones. Element scale resizes fonts, icons, module pills, tags, and tray
+(popups stay fixed); height is a floor, not a cap — the bar grows to fit
+when scaled elements outgrow it. Both persist to plain live-watched
+files — `bar-height` and `bar-scale` in the bspwm dir — so `echo 48 >
+~/.config/bspwm/bar-height` works identically. Defaults (42 / 1.0) apply
+when the files are absent.
 
 Weather config: right-click the module → rofi flow (`scripts/weather`) for
 location (city/zip/airport; empty = auto by IP) and units (°F/°C/auto by
