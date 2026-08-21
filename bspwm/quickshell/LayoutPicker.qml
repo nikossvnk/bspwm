@@ -62,110 +62,7 @@ Popout {
         topPadding: 6
     }
 
-    component TweakSlider: Item {
-        id: ts
-
-        property string label
-        property string cfgKey
-        property real from: 0
-        property real to: 40
-        property real value: 0
-        property bool isInt: true
-        property string suffix: ""
-
-        // default to bspc config; overridable for non-bspwm tweaks (bar height)
-        property var applyFn: v => root.applyCfg(cfgKey, v)
-        property var persistFn: v => root.persistCfg(cfgKey, v)
-
-        signal committed(real v)
-
-        property real drag: 0
-        readonly property real shown: ma.pressed ? drag : value
-
-        function fmt(v) { return isInt ? Math.round(v) : Math.round(v * 100) / 100 }
-
-        width: parent.width
-        height: 36
-
-        Text {
-            anchors.left: parent.left
-            anchors.top: parent.top
-            text: ts.label
-            color: Theme.fg
-            font.family: Theme.fontFamily
-            font.pixelSize: 11
-        }
-        Text {
-            anchors.right: parent.right
-            anchors.top: parent.top
-            text: ts.fmt(ts.shown) + ts.suffix
-            color: Theme.accent
-            font.family: Theme.fontFamily
-            font.pixelSize: 11
-            font.bold: true
-        }
-
-        Rectangle {
-            id: track
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 7
-            height: 4
-            radius: 2
-            color: Qt.alpha(Theme.fg, 0.12)
-
-            Rectangle {
-                readonly property real frac: Math.min(Math.max(
-                    (ts.shown - ts.from) / (ts.to - ts.from), 0), 1)
-                width: frac * parent.width
-                height: parent.height
-                radius: parent.radius
-                color: Theme.accent
-            }
-            Rectangle {
-                readonly property real frac: Math.min(Math.max(
-                    (ts.shown - ts.from) / (ts.to - ts.from), 0), 1)
-                x: frac * parent.width - width / 2
-                anchors.verticalCenter: parent.verticalCenter
-                width: 12
-                height: 12
-                radius: 6
-                color: Theme.fg
-                border.width: 2
-                border.color: Theme.bg
-            }
-        }
-
-        // throttle live bspc calls while dragging
-        Timer {
-            id: applyThrottle
-            interval: 60
-            onTriggered: ts.applyFn(ts.fmt(ts.drag))
-        }
-
-        MouseArea {
-            id: ma
-            anchors.fill: parent
-            anchors.topMargin: 12
-            function at(mx) {
-                const f = Math.min(Math.max(mx / width, 0), 1)
-                return ts.from + f * (ts.to - ts.from)
-            }
-            onPressed: m => { ts.drag = at(m.x); applyThrottle.restart() }
-            onPositionChanged: m => {
-                if (pressed) { ts.drag = at(m.x); applyThrottle.restart() }
-            }
-            onReleased: {
-                const v = ts.fmt(ts.drag)
-                ts.applyFn(v)
-                ts.persistFn(v)
-                ts.committed(v)
-            }
-        }
-    }
-
-    // --- panel --- (chrome comes from Popout)
+    // --- panel --- (chrome comes from Popout; sliders are the shared TweakSlider)
 
     Item {
         anchors.fill: parent
@@ -237,23 +134,25 @@ Popout {
 
             TweakSlider {
                 label: "window gap"
-                cfgKey: "window_gap"
                 from: 0; to: 40
                 value: root.gap
                 suffix: " px"
+                applyFn: v => root.applyCfg("window_gap", v)
+                persistFn: v => root.persistCfg("window_gap", v)
                 onCommitted: v => root.gap = v
             }
             TweakSlider {
                 label: "border width"
-                cfgKey: "border_width"
                 from: 0; to: 12
                 value: root.borderW
                 suffix: " px"
+                applyFn: v => root.applyCfg("border_width", v)
+                persistFn: v => root.persistCfg("border_width", v)
                 onCommitted: v => root.borderW = v
             }
             TweakSlider {
                 label: "bar height"
-                from: 36; to: 64
+                from: 36; to: 72
                 value: Theme.barHeight
                 suffix: " px"
                 applyFn: v => Theme.barHeight = v
@@ -262,7 +161,7 @@ Popout {
             }
             TweakSlider {
                 label: "element scale"
-                from: 0.7; to: 1.5
+                from: 0.7; to: 2.0
                 value: Theme.barUserScale
                 isInt: false
                 suffix: "×"
@@ -272,10 +171,11 @@ Popout {
             }
             TweakSlider {
                 label: "split ratio (new splits)"
-                cfgKey: "split_ratio"
                 from: 0.3; to: 0.7
                 value: root.split
                 isInt: false
+                applyFn: v => root.applyCfg("split_ratio", v)
+                persistFn: v => root.persistCfg("split_ratio", v)
                 onCommitted: v => root.split = v
             }
         }

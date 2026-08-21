@@ -77,7 +77,7 @@ Singleton {
         onLoaded: {
             const v = parseFloat(text())
             if (!isNaN(v))
-                root.barUserScale = Math.min(Math.max(v, 0.7), 1.5)
+                root.barUserScale = Math.min(Math.max(v, 0.7), 2.0)
         }
     }
 

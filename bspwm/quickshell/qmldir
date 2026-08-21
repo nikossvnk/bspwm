@@ -22,6 +22,7 @@ Screenshot Screenshot.qml
 CapsLock CapsLock.qml
 Bell Bell.qml
 Popout Popout.qml
+TweakSlider TweakSlider.qml
 Weather Weather.qml
 NotifyPopup NotifyPopup.qml
 WeatherPopup WeatherPopup.qml

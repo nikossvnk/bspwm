@@ -20,7 +20,7 @@ dirs should show only the files listed as WM-specific.
 `Weather.qml` `NotifyPopup.qml` `Network.qml` `CalendarPopup.qml`
 `Clock.qml` `Media.qml` `Metrics.qml` `Volume.qml` `Tray.qml` `Bell.qml`
 `CapsLock.qml` `Screenshot.qml` `PowerButton.qml` `Launcher.qml` `Title.qml`
-`Sys.qml` — plus `scripts/wallpaper-theme` (all but its WM tail),
+`Sys.qml` `TweakSlider.qml` — plus `scripts/wallpaper-theme` (all but its WM tail),
 `scripts/network`, `scripts/bar`, and the `quickshell-network/` app.
 
 **WM-specific (rewrite per WM):**
