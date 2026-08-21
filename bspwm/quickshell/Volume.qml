@@ -15,10 +15,20 @@ BarModule {
     readonly property bool muted: audio?.muted ?? false
     readonly property int volume: audio ? Math.round(audio.volume * 100) : 0
 
+    // the % also flashes briefly on any change (volume keys, scripts —
+    // not just scrolling the module), then the pill collapses back
+    property bool flash: false
+    onVolumeChanged: { flash = true; flashTimer.restart() }
+    onMutedChanged: { flash = true; flashTimer.restart() }
+    Timer {
+        id: flashTimer
+        interval: 1500
+        onTriggered: root.flash = false
+    }
+
     icon: muted ? "󰝟" : volume < 25 ? "󰕿" : volume < 65 ? "󰖀" : "󰕾"
     iconColor: muted ? Qt.alpha(Theme.fg, 0.45) : Theme.green
-    // icon-only; the % appears while hovering (and while scrolling it)
-    label: hovered ? (muted ? "--" : volume + "%") : ""
+    label: hovered || flash ? (muted ? "--" : volume + "%") : ""
 
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton)

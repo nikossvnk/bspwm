@@ -1,27 +1,41 @@
 import QtQuick
 
 // All system numbers, flat on the bar: cpu / ram / disk, plus battery on
-// laptops (auto-hidden when no battery exists). Icons keep the slstatus
-// color story — red / blue / yellow — pulled from the live theme.
-// No pill background on purpose: boxes are for things you can click.
+// laptops (auto-hidden when no battery exists). Text tags instead of
+// glyphs — three abstract icons made you guess which was which; "cpu 4%"
+// doesn't. The tags keep the slstatus color story — red / blue / yellow —
+// pulled from the live theme. Battery keeps its glyph: it's the one icon
+// that genuinely encodes state (charge level, charging). No pill
+// background on purpose: boxes are for things you can click.
 BarModule {
     interactive: false
     color: "transparent"
 
     component Seg: Row {
-        property string icon
-        property color iconColor
+        property string tag: ""
+        property string icon: ""
+        property color tagColor
         property string value
         property color valueColor: Theme.fg
         spacing: 5
         anchors.verticalCenter: parent.verticalCenter
 
         Text {
+            visible: parent.icon !== ""
             anchors.verticalCenter: parent.verticalCenter
             text: parent.icon
-            color: parent.iconColor
+            color: parent.tagColor
             font.family: Theme.fontFamily
             font.pixelSize: Theme.iconSize
+            Behavior on color { ColorAnimation { duration: 250 } }
+        }
+        Text {
+            visible: parent.tag !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            text: parent.tag
+            color: parent.tagColor
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSize
             Behavior on color { ColorAnimation { duration: 250 } }
         }
         Text {
@@ -42,20 +56,20 @@ BarModule {
         rightPadding: 4
 
         Seg {
-            icon: "󰻠"
-            iconColor: Theme.red
+            tag: "cpu"
+            tagColor: Theme.red
             value: Math.round(Sys.cpu) + "%"
             valueColor: Sys.cpu > 90 ? Theme.red : Theme.fg
         }
         Seg {
-            icon: "󰍛"
-            iconColor: Theme.blue
+            tag: "mem"
+            tagColor: Theme.blue
             value: Math.round(Sys.mem) + "%"
             valueColor: Sys.mem > 90 ? Theme.red : Theme.fg
         }
         Seg {
-            icon: "󰋊"
-            iconColor: Theme.yellow
+            tag: "disk"
+            tagColor: Theme.yellow
             value: Math.round(Sys.disk) + "%"
             valueColor: Sys.disk > 90 ? Theme.red : Theme.fg
         }
@@ -66,7 +80,7 @@ BarModule {
                 : Sys.battery < 40 ? "󰁼"
                 : Sys.battery < 80 ? "󰁾"
                 : "󰁹"
-            iconColor: Sys.batteryCharging ? Theme.green
+            tagColor: Sys.batteryCharging ? Theme.green
                 : Sys.battery < 15 ? Theme.red
                 : Sys.battery < 40 ? Theme.yellow
                 : Theme.green

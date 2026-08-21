@@ -14,6 +14,10 @@ Rectangle {
     property bool interactive: true
     readonly property bool hovered: mouse.containsMouse
 
+    // optional progress underline along the pill bottom: 0..1 shows it,
+    // negative (the default) hides it. Media drives this.
+    property real progress: -1
+
     signal clicked(var mouse)
     signal scrolled(int dir)
 
@@ -54,6 +58,20 @@ Rectangle {
             font.pixelSize: Theme.fontSize
             Behavior on color { ColorAnimation { duration: 250 } }
         }
+    }
+
+    Rectangle {
+        visible: root.progress >= 0
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: root.radius
+        anchors.bottomMargin: 2
+        height: 2
+        radius: 1
+        width: Math.min(Math.max(root.progress, 0), 1) * (parent.width - 2 * root.radius)
+        color: Theme.accent
+        opacity: 0.9
+        Behavior on width { NumberAnimation { duration: 300 } }
     }
 
     MouseArea {
