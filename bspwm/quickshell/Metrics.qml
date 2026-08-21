@@ -13,13 +13,23 @@ BarModule {
     interactive: false
     color: "transparent"
 
+    // dim middle dot between segments — with "/" as the disk tag,
+    // "RAM 15% / 19%" would otherwise scan as a fraction
+    component Sep: Text {
+        anchors.verticalCenter: parent.verticalCenter
+        text: "·"
+        color: Qt.alpha(Theme.fg, 0.3)
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSize
+    }
+
     component Seg: Row {
         property string tag: ""
         property string icon: ""
         property color tagColor
         property string value
         property color valueColor: Theme.fg
-        spacing: 5
+        spacing: Math.round(5 * Theme.barScale)
         anchors.verticalCenter: parent.verticalCenter
 
         Text {
@@ -52,7 +62,7 @@ BarModule {
 
     // one Row child so segment spacing is ours, not BarModule's tighter default
     Row {
-        spacing: 15
+        spacing: Math.round(10 * Theme.barScale)
         anchors.verticalCenter: parent.verticalCenter
         leftPadding: 4
         rightPadding: 4
@@ -63,18 +73,21 @@ BarModule {
             value: Math.round(Sys.cpu) + "%"
             valueColor: Sys.cpu > 90 ? Theme.red : Theme.fg
         }
+        Sep {}
         Seg {
             tag: "RAM"
             tagColor: Theme.blue
             value: Math.round(Sys.mem) + "%"
             valueColor: Sys.mem > 90 ? Theme.red : Theme.fg
         }
+        Sep {}
         Seg {
             tag: "/"
             tagColor: Theme.yellow
             value: Math.round(Sys.disk) + "%"
             valueColor: Sys.disk > 90 ? Theme.red : Theme.fg
         }
+        Sep { visible: Sys.hasBattery }
         Seg {
             visible: Sys.hasBattery
             icon: Sys.batteryCharging ? "󰂄"
