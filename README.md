@@ -12,7 +12,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 > **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the wallpaper theming? Pages exist for each.
 
-![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
+![BSPWM Desktop](screenshots/bspwm-desktop.png)
 
 ---
 
