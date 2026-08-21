@@ -19,7 +19,11 @@ P="$(dirname "$(dirname "$(readlink -f "$0")")")/quickshell"
 # and each window's own strut — nothing hardcoded, any monitor layout
 # works. Under WMs that place docks correctly (bspwm) every window is
 # already at its target and this is a no-op.
+# `place fast` skips the fresh-window patience below — used when
+# re-placing an already-mapped bar after a resize, where every sleep is
+# visible twitch.
 place() {
+    fast=${1:-}
     tries=0
     wins=""
     while [ -z "$wins" ]; do
@@ -29,11 +33,12 @@ place() {
                       | grep -q '"quickshell"' && echo "$w"
               done)
         [ -n "$wins" ] && break
+        [ -n "$fast" ] && return 1
         tries=$((tries + 1))
         [ "$tries" -ge 50 ] && return 1
         sleep 0.2
     done
-    sleep 0.3   # let the WM finish managing the fresh window(s)
+    [ -n "$fast" ] || sleep 0.3   # let the WM finish managing the fresh window(s)
 
     # one "width height x y" line per monitor
     mons=$(xrandr --listmonitors | awk 'NR > 1 {
@@ -81,7 +86,7 @@ EOF
 
 case "${1:-restart}" in
     restart) qs -p "$P" kill 2>/dev/null; sleep 0.5; (place >/dev/null 2>&1 &); exec qs -p "$P" -d -n ;;
-    place)   place ;;
+    place)   place "$2" ;;
     log)     exec qs -p "$P" log ;;
     *)       exec qs -p "$P" "$@" ;;
 esac

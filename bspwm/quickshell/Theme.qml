@@ -29,6 +29,19 @@ Singleton {
     property int barHeight: 42
     property real barUserScale: 1.0
 
+    // true once both state files have been attempted (present or not).
+    // Bars gate their first map on this so they appear once at final
+    // size instead of resizing just after mapping — a visible twitch,
+    // and openbox re-clamps dock position on resize. Timer is a
+    // failsafe so the bar can never be held invisible.
+    property int _barStateLoads: 0
+    readonly property bool barStateReady: _barStateLoads >= 2
+    Timer {
+        running: !root.barStateReady
+        interval: 1000
+        onTriggered: root._barStateLoads = 2
+    }
+
     property color bg: "#0d1117"
     property color altbg: "#161b22"
     property color fg: "#c9d1d9"
@@ -65,7 +78,9 @@ Singleton {
         path: root.configDir + "/bar-height"
         watchChanges: true
         onFileChanged: reload()
+        onLoadFailed: root._barStateLoads++
         onLoaded: {
+            root._barStateLoads++
             const v = parseInt(text())
             if (!isNaN(v))
                 root.barHeight = Math.min(Math.max(v, 32), 80)
@@ -76,7 +91,9 @@ Singleton {
         path: root.configDir + "/bar-scale"
         watchChanges: true
         onFileChanged: reload()
+        onLoadFailed: root._barStateLoads++
         onLoaded: {
+            root._barStateLoads++
             const v = parseFloat(text())
             if (!isNaN(v))
                 root.barUserScale = Math.min(Math.max(v, 0.7), 2.0)

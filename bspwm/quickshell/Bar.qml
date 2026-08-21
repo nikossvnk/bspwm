@@ -19,6 +19,8 @@ PanelWindow {
     }
     implicitHeight: Theme.effectiveBarHeight
     color: "transparent"
+    // map once, at final size — see Theme.barStateReady
+    visible: Theme.barStateReady
 
     readonly property int reserved: Theme.effectiveBarHeight
     onReservedChanged: syncPadding()
