@@ -1,12 +1,14 @@
 import QtQuick
 
-// All system numbers, flat on the bar: cpu / ram / disk, plus battery on
-// laptops (auto-hidden when no battery exists). Text tags instead of
-// glyphs — three abstract icons made you guess which was which; "cpu 4%"
-// doesn't. The tags keep the slstatus color story — red / blue / yellow —
-// pulled from the live theme. Battery keeps its glyph: it's the one icon
-// that genuinely encodes state (charge level, charging). No pill
-// background on purpose: boxes are for things you can click.
+// All system numbers, flat on the bar: CPU / RAM / root fs, plus battery
+// on laptops (auto-hidden when no battery exists). Text tags instead of
+// glyphs — three abstract icons made you guess which was which; "CPU 4%"
+// doesn't. The disk tag is the mountpoint ("/", polybar's trick): it
+// names the filesystem precisely where "disk" would be ambiguous again.
+// Tags keep the slstatus color story — red / blue / yellow — pulled from
+// the live theme. Battery keeps its glyph: it's the one icon that
+// genuinely encodes state (charge level, charging). No pill background
+// on purpose: boxes are for things you can click.
 BarModule {
     interactive: false
     color: "transparent"
@@ -56,19 +58,19 @@ BarModule {
         rightPadding: 4
 
         Seg {
-            tag: "cpu"
+            tag: "CPU"
             tagColor: Theme.red
             value: Math.round(Sys.cpu) + "%"
             valueColor: Sys.cpu > 90 ? Theme.red : Theme.fg
         }
         Seg {
-            tag: "mem"
+            tag: "RAM"
             tagColor: Theme.blue
             value: Math.round(Sys.mem) + "%"
             valueColor: Sys.mem > 90 ? Theme.red : Theme.fg
         }
         Seg {
-            tag: "disk"
+            tag: "/"
             tagColor: Theme.yellow
             value: Math.round(Sys.disk) + "%"
             valueColor: Sys.disk > 90 ? Theme.red : Theme.fg
