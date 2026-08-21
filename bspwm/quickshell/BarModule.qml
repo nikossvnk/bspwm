@@ -20,7 +20,7 @@ Rectangle {
     default property alias extraContent: row.data
 
     implicitHeight: Theme.moduleHeight
-    implicitWidth: row.implicitWidth + 18
+    implicitWidth: row.implicitWidth + Math.round(18 * Theme.barScale)
     radius: 8
     color: mouse.containsMouse && interactive ? Qt.alpha(Theme.fg, 0.14) : Qt.alpha(Theme.fg, 0.07)
     // tactile press feedback — slow-starting apps otherwise make a click
@@ -33,7 +33,7 @@ Rectangle {
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: 7
+        spacing: Math.round(7 * Theme.barScale)
 
         Text {
             visible: root.icon !== ""

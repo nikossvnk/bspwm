@@ -1,9 +1,11 @@
 import QtQuick
 import Quickshell
 
-// The bar window. bspwm honors the dock strut natively (no WM patch): the
-// panel claims Theme.barHeight px at the top and windows tile below it,
-// gaps included. The strut follows the window size, so resizing re-tiles.
+// The bar window, effectiveBarHeight px tall (the height slider's value,
+// grown as needed to fit scaled elements). bspwm ignores dock struts —
+// the space is reserved via monitor top_padding, which each Bar keeps in
+// sync for its own monitor below: that's what re-tiles windows live when
+// the sliders resize the bar, and it heals stale padding on startup.
 PanelWindow {
     id: root
 
@@ -15,8 +17,16 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: Theme.barHeight
+    implicitHeight: Theme.effectiveBarHeight
     color: "transparent"
+
+    readonly property int reserved: Theme.effectiveBarHeight
+    onReservedChanged: syncPadding()
+    Component.onCompleted: syncPadding()
+    function syncPadding() {
+        Quickshell.execDetached(["bspc", "config", "-m", screen.name,
+                                 "top_padding", String(reserved)])
+    }
 
     Rectangle {
         id: panel

@@ -51,13 +51,15 @@ Singleton {
     readonly property string fontFamily: "JetBrainsMono Nerd Font"
 
     // In-bar elements follow the element-scale slider (1.0 = original
-    // size); popups keep their own fixed sizes. The min() shrinks-to-fit
-    // when the bar is too short for the requested scale (26px modules +
-    // 10px panel margins + border), so nothing ever clips.
-    readonly property real barScale: Math.min(barUserScale, (barHeight - 12) / 26)
+    // size); popups keep their own fixed sizes. barHeight is a floor,
+    // not a cap: when the scaled modules (26px at 1.0) plus panel
+    // margins and border outgrow it, the bar window grows to fit — the
+    // scale slider is never silently capped.
+    readonly property real barScale: barUserScale
     readonly property int fontSize: Math.round(13 * barScale)
     readonly property int iconSize: Math.round(15 * barScale)
     readonly property int moduleHeight: Math.round(26 * barScale)
+    readonly property int effectiveBarHeight: Math.max(barHeight, moduleHeight + 12)
 
     FileView {
         path: root.configDir + "/bar-height"

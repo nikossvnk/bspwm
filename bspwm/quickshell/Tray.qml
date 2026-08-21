@@ -9,7 +9,7 @@ Rectangle {
     id: root
 
     visible: SystemTray.items.values.length > 0
-    implicitWidth: trayRow.implicitWidth + 14
+    implicitWidth: trayRow.implicitWidth + Math.round(14 * Theme.barScale)
     implicitHeight: Theme.moduleHeight
     radius: 8
     color: Qt.alpha(Theme.fg, 0.07)
