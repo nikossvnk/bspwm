@@ -195,7 +195,8 @@ fi
 
 # Butterscript helper
 get_script() {
-    wget -qO- "https://justaguy.dev/drew/butterscripts/raw/branch/main/$1" | bash
+    local script="$1"; shift
+    wget -qO- "https://justaguy.dev/drew/butterscripts/raw/branch/main/$script" | bash -s -- "$@"
 }
 
 # Install essential components
@@ -209,7 +210,7 @@ if [ "$ONLY_CONFIG" = false ]; then
     sudo apt-get install -y rofi || die "Failed to install rofi"
 
     msg "Installing kitty..."
-    get_script "kitty/install_kitty.sh" || warn "Kitty installation failed - you can install it manually later"
+    get_script "kitty/install_kitty.sh" --no-config || warn "Kitty installation failed - you can install it manually later"
 
     msg "Building and installing tabbed..."
     cd "$CONFIG_DIR/tabbed" || die "Cannot find tabbed directory"
