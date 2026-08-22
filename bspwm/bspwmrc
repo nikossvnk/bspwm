@@ -17,6 +17,12 @@
 # export XCURSOR_SIZE=48
 # ──────────────────────────────────────────────────────────────────────
 
+# Session-local kitty config: every kitty launched in this session (sxhkd,
+# scratchpads, rofi) uses the bspwm-dir copy, and wallpaper-theme writes
+# its palette there — ~/.config/kitty stays untouched, so other WMs or
+# desktops on the same machine keep their own kitty look.
+export KITTY_CONFIG_DIRECTORY="$HOME/.config/bspwm/kitty"
+
 # Distribute the 12 desktops evenly across connected monitors (bspwm's
 # monitor order; extras go to the first monitors — 2 monitors: 1-6 / 7-12).
 # One monitor gets all 12, matching the classic single-screen setup.
@@ -80,7 +86,7 @@ respawn lxpolkit
 respawn dunst -config ~/.config/bspwm/dunst/dunstrc
 respawn picom --config ~/.config/bspwm/picom/picom.conf -b
 
-feh --bg-fill ~/.config/bspwm/wallpaper/tuxanaut.png &
+feh --bg-fill /home/drew/.config/bspwm/wallpaper/tuxanaut.png &
 
 ## Bar: quickshell (polybar retired but kept below as fallback).
 ## -n exits if an instance is already running, so `bspc wm -r` is safe.

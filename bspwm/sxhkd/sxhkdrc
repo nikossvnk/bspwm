@@ -63,12 +63,14 @@ super + o
 # === WINDOW STATE ===
 
 # Set Window State: Floating Mode
+# (~ quoted: zsh expands unquoted ~word as a named directory and errors,
+# and sxhkd runs commands through $SHELL)
 super + shift + space
-	bspc node -t ~floating
+	bspc node -t '~floating'
 
 # Set Window State: Fullscreen Mode
 super + shift + f
-	bspc node -t ~fullscreen
+	bspc node -t '~fullscreen'
 
 # Cycle layouts (scripts/layout)
 super + t
