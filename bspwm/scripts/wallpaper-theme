@@ -80,10 +80,8 @@ set_dunst fg_critical        "$FG"
 set_dunst frame_critical     "$ALERT"
 set_dunst highlight_critical "$ALERT"
 
-# 5. Kitty — current-theme.conf is included by the session-local kitty.conf
-#    (KITTY_CONFIG_DIRECTORY, exported at session start); SIGUSR1 makes
-#    running instances reload it live. The global ~/.config/kitty is left
-#    alone so other WMs on the same machine keep their own kitty theming.
+# 5. Kitty — session-local config dir (KITTY_CONFIG_DIRECTORY); SIGUSR1
+#    reloads running instances. ~/.config/kitty is left alone.
 if mkdir -p "$CONFIG_DIR/kitty"; then
     cat > "$CONFIG_DIR/kitty/current-theme.conf" <<EOF
 # vim:ft=kitty

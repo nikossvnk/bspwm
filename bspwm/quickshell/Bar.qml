@@ -1,11 +1,9 @@
 import QtQuick
 import Quickshell
 
-// The bar window, effectiveBarHeight px tall (the height slider's value,
-// grown as needed to fit scaled elements). bspwm ignores dock struts —
-// the space is reserved via monitor top_padding, which each Bar keeps in
-// sync for its own monitor below: that's what re-tiles windows live when
-// the sliders resize the bar, and it heals stale padding on startup.
+// The bar window, effectiveBarHeight px tall. bspwm ignores dock struts:
+// each Bar syncs monitor top_padding to reserve its space — that sync is
+// what re-tiles windows live when the sliders resize the bar.
 PanelWindow {
     id: root
 

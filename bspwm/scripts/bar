@@ -19,9 +19,8 @@ P="$(dirname "$(dirname "$(readlink -f "$0")")")/quickshell"
 # and each window's own strut — nothing hardcoded, any monitor layout
 # works. Under WMs that place docks correctly (bspwm) every window is
 # already at its target and this is a no-op.
-# `place fast` skips the fresh-window patience below — used when
-# re-placing an already-mapped bar after a resize, where every sleep is
-# visible twitch.
+# `place fast` skips the fresh-window waits — for re-placing an
+# already-mapped bar after a resize, where every sleep is visible twitch.
 place() {
     fast=${1:-}
     tries=0

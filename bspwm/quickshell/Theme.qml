@@ -23,17 +23,14 @@ Singleton {
         return sd.substring(0, sd.lastIndexOf("/"))
     }
 
-    // bar height (px) and element scale, each persisted to a plain file
-    // (like weather-location) so the tweaks sliders survive restarts;
-    // clamped so modules never clip badly
+    // bar height (px) and element scale, persisted to plain files (like
+    // weather-location) so the tweaks sliders survive restarts
     property int barHeight: 42
     property real barUserScale: 1.0
 
-    // true once both state files have been attempted (present or not).
-    // Bars gate their first map on this so they appear once at final
-    // size instead of resizing just after mapping — a visible twitch,
-    // and openbox re-clamps dock position on resize. Timer is a
-    // failsafe so the bar can never be held invisible.
+    // both state files attempted (present or not); bars gate their first
+    // map on this to appear once at final size (openbox re-clamps docks
+    // on resize). The timer failsafe guarantees the bar always maps.
     property int _barStateLoads: 0
     readonly property bool barStateReady: _barStateLoads >= 2
     Timer {
@@ -63,11 +60,9 @@ Singleton {
 
     readonly property string fontFamily: "JetBrainsMono Nerd Font"
 
-    // In-bar elements follow the element-scale slider (1.0 = original
-    // size); popups keep their own fixed sizes. barHeight is a floor,
-    // not a cap: when the scaled modules (26px at 1.0) plus panel
-    // margins and border outgrow it, the bar window grows to fit — the
-    // scale slider is never silently capped.
+    // In-bar elements follow the scale slider; popups stay fixed.
+    // barHeight is a floor: the window grows when scaled modules
+    // (26px at 1.0, +12px margins/border) outgrow it.
     readonly property real barScale: barUserScale
     readonly property int fontSize: Math.round(13 * barScale)
     readonly property int iconSize: Math.round(15 * barScale)

@@ -1,20 +1,14 @@
 import QtQuick
 
-// All system numbers, flat on the bar: CPU / RAM / root fs, plus battery
-// on laptops (auto-hidden when no battery exists). Text tags instead of
-// glyphs — three abstract icons made you guess which was which; "CPU 4%"
-// doesn't. The disk tag is the mountpoint ("/", polybar's trick): it
-// names the filesystem precisely where "disk" would be ambiguous again.
-// Tags keep the slstatus color story — red / blue / yellow — pulled from
-// the live theme. Battery keeps its glyph: it's the one icon that
-// genuinely encodes state (charge level, charging). No pill background
-// on purpose: boxes are for things you can click.
+// System numbers, flat on the bar: CPU / RAM / root fs ("/" tag is the
+// mountpoint), plus battery on laptops (hidden when none). Text tags in
+// the slstatus color story; battery keeps its state-encoding glyph.
+// No pill background: boxes are for things you can click.
 BarModule {
     interactive: false
     color: "transparent"
 
-    // dim middle dot between segments — with "/" as the disk tag,
-    // "RAM 15% / 19%" would otherwise scan as a fraction
+    // dim dot — keeps "RAM 15% / 19%" from scanning as a fraction
     component Sep: Text {
         anchors.verticalCenter: parent.verticalCenter
         text: "·"

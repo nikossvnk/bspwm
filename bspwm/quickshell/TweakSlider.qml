@@ -1,9 +1,8 @@
 import QtQuick
 
-// Labeled slider for tweaks popups: applies live (throttled) while
-// dragging, persists on release. WM-agnostic — the caller supplies
-// applyFn/persistFn (bspc config, Theme properties, state files, ...).
-// Shared verbatim across WM projects per the portability contract.
+// Labeled slider for tweaks popups: applies live while dragging
+// (throttled), persists on release. WM-agnostic — callers supply
+// applyFn/persistFn.
 Item {
     id: ts
 

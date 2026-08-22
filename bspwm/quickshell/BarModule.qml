@@ -14,8 +14,7 @@ Rectangle {
     property bool interactive: true
     readonly property bool hovered: mouse.containsMouse
 
-    // optional progress underline along the pill bottom: 0..1 shows it,
-    // negative (the default) hides it. Media drives this.
+    // progress underline along the pill bottom: 0..1 shows it, negative hides
     property real progress: -1
 
     signal clicked(var mouse)

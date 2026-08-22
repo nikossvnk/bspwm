@@ -17,10 +17,8 @@
 # export XCURSOR_SIZE=48
 # ──────────────────────────────────────────────────────────────────────
 
-# Session-local kitty config: every kitty launched in this session (sxhkd,
-# scratchpads, rofi) uses the bspwm-dir copy, and wallpaper-theme writes
-# its palette there — ~/.config/kitty stays untouched, so other WMs or
-# desktops on the same machine keep their own kitty look.
+# Session-local kitty config — wallpaper-theme writes its palette there;
+# ~/.config/kitty stays untouched for other WMs on this machine.
 export KITTY_CONFIG_DIRECTORY="$HOME/.config/bspwm/kitty"
 
 # Distribute the 12 desktops evenly across connected monitors (bspwm's

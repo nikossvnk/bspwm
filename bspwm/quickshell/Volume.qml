@@ -15,8 +15,7 @@ BarModule {
     readonly property bool muted: audio?.muted ?? false
     readonly property int volume: audio ? Math.round(audio.volume * 100) : 0
 
-    // the % also flashes briefly on any change (volume keys, scripts —
-    // not just scrolling the module), then the pill collapses back
+    // flash the % briefly on any change (volume keys included)
     property bool flash: false
     onVolumeChanged: { flash = true; flashTimer.restart() }
     onMutedChanged: { flash = true; flashTimer.restart() }
