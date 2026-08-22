@@ -90,13 +90,9 @@ PACKAGES_UI=(
 
 # quickshell: skip the package when qs is already on PATH (e.g. built from
 # source) — the deb pins exact qt6 private ABIs and refuses to coexist with
-# a different Qt stack. A pre-0.3.0 qs gets a warning, not a block.
+# a different Qt stack.
 if command -v qs >/dev/null 2>&1; then
-    QS_VERSION=$(qs --version 2>/dev/null | awk '{print $2; exit}')
-    msg "quickshell already installed (${QS_VERSION:-unknown version}) - skipping package"
-    if [ -n "$QS_VERSION" ] && ! dpkg --compare-versions "$QS_VERSION" ge 0.3.0 2>/dev/null; then
-        warn "This setup was built against quickshell 0.3.0; yours is $QS_VERSION - the bar may misbehave"
-    fi
+    msg "quickshell already installed ($(qs --version 2>/dev/null | awk '{print $2; exit}')) - skipping package"
 else
     PACKAGES_UI+=(quickshell)
 fi
