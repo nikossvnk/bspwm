@@ -34,10 +34,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$HOME/.config/bspwm"
 TEMP_DIR="/tmp/bspwm_$$"
 LOG_FILE="$HOME/bspwm-install.log"
+BUTTER_RAW="https://justaguy.dev/drew/butterscripts/raw/branch/main"
 
 # Logging and cleanup
 exec > >(tee -a "$LOG_FILE") 2>&1
-trap "rm -rf $TEMP_DIR" EXIT
+trap 'rm -rf "$TEMP_DIR"' EXIT
+mkdir -p "$TEMP_DIR"
 
 # Colors
 RED='\033[0;31m'
@@ -50,6 +52,13 @@ die() { echo -e "${RED}ERROR: $*${NC}" >&2; exit 1; }
 warn() { echo -e "${YELLOW}WARNING: $*${NC}" >&2; }
 msg() { echo -e "${CYAN}$*${NC}"; }
 
+# Fetch a butterscript into TEMP_DIR and run it.
+# Runs from a file (not a pipe) so scripts can prompt the user.
+run_script() {
+    local path="$1"; shift
+    local file="$TEMP_DIR/${path##*/}"
+    wget -qO "$file" "$BUTTER_RAW/$path" && bash "$file" "$@"
+}
 
 # Package names target Debian 13 (trixie); newer releases (forky/sid) and Ubuntu differ
 if [ "$ONLY_CONFIG" = false ]; then
@@ -78,27 +87,35 @@ read -p "Install BSPWM? (y/n) " -n 1 -r
 echo
 [[ ! $REPLY =~ ^[Yy]$ ]] && exit 1
 
-# Update system
-if [ "$ONLY_CONFIG" = false ]; then
-    msg "Updating system..."
-    sudo apt-get update && sudo apt-get upgrade -y
-
-    # Add butterrepo for picom, rofi and other packages
-    msg "Checking butterrepo..."
-    wget -qO- "https://justaguy.dev/drew/butterscripts/raw/branch/main/setup/add_butterrepo.sh" | bash
-else
-    msg "Skipping system update (--only-config mode)"
-fi
-
-# Package groups for better organization
-PACKAGES_CORE=(
+PACKAGES=(
+    # core
     xorg xorg-dev xbacklight xbindkeys xvkbd xinput
     build-essential bspwm sxhkd xdotool dbus-x11
     libnotify-bin libnotify-dev
-)
 
-PACKAGES_UI=(
-    polybar dunst feh nwg-look xsettingsd network-manager-gnome lxpolkit
+    # ui
+    picom rofi polybar dunst feh
+    nwg-look xsettingsd network-manager-gnome lxpolkit
+
+    # file manager
+    thunar thunar-archive-plugin thunar-volman
+    gvfs-backends gvfs-fuse dialog mtools smbclient cifs-utils fd-find unzip
+
+    # audio
+    pavucontrol pulsemixer pamixer pipewire-audio
+
+    # utilities
+    avahi-daemon acpi acpid xfce4-power-manager power-profiles-daemon
+    flameshot qimgv xdg-user-dirs-gtk gsimplecal
+
+    # terminal tools
+    suckless-tools eza firefox-esr
+
+    # fonts
+    fonts-recommended fonts-font-awesome fonts-terminus
+
+    # build deps
+    cmake meson ninja-build curl pkg-config wget
 )
 
 # quickshell: skip the package when qs is already on PATH (e.g. built from
@@ -107,67 +124,19 @@ PACKAGES_UI=(
 if command -v qs >/dev/null 2>&1; then
     msg "quickshell already installed ($(qs --version 2>/dev/null | awk '{print $2; exit}')) - skipping package"
 else
-    PACKAGES_UI+=(quickshell)
+    PACKAGES+=(quickshell)
 fi
 
-PACKAGES_FILE_MANAGER=(
-    thunar thunar-archive-plugin thunar-volman
-    gvfs-backends gvfs-fuse dialog mtools smbclient cifs-utils fd-find unzip
-)
-
-PACKAGES_AUDIO=(
-    pavucontrol pulsemixer pamixer pipewire-audio
-)
-
-PACKAGES_UTILITIES=(
-    avahi-daemon acpi acpid xfce4-power-manager power-profiles-daemon
-    flameshot qimgv xdg-user-dirs-gtk gsimplecal
-)
-
-PACKAGES_TERMINAL=(
-    suckless-tools
-)
-
-PACKAGES_FONTS=(
-    fonts-recommended fonts-font-awesome fonts-terminus
-)
-
-PACKAGES_BUILD=(
-    cmake meson ninja-build curl pkg-config wget
-)
-
-
-# Install packages by group
 if [ "$ONLY_CONFIG" = false ]; then
-    msg "Installing core packages..."
-    sudo apt-get install -y "${PACKAGES_CORE[@]}" || die "Failed to install core packages"
+    msg "Updating system..."
+    sudo apt-get update && sudo apt-get upgrade -y
 
-    msg "Installing UI components..."
-    sudo apt-get install -y "${PACKAGES_UI[@]}" || die "Failed to install UI packages"
+    # Add butterrepo (provides picom, rofi, quickshell and other packages)
+    msg "Checking butterrepo..."
+    run_script "setup/add_butterrepo.sh"
 
-    msg "Installing file manager..."
-    sudo apt-get install -y "${PACKAGES_FILE_MANAGER[@]}" || die "Failed to install file manager"
-
-    msg "Installing audio support..."
-    sudo apt-get install -y "${PACKAGES_AUDIO[@]}" || die "Failed to install audio packages"
-
-    msg "Installing system utilities..."
-    sudo apt-get install -y "${PACKAGES_UTILITIES[@]}" || die "Failed to install utilities"
-    
-    # Try firefox-esr first (Debian), then firefox (Ubuntu)
-    sudo apt-get install -y firefox-esr 2>/dev/null || sudo apt-get install -y firefox 2>/dev/null || msg "Note: firefox not available, skipping..."
-
-    msg "Installing terminal tools..."
-    sudo apt-get install -y "${PACKAGES_TERMINAL[@]}" || die "Failed to install terminal tools"
-    
-    # eza is the Debian 13 name; exa fallback for older bases
-    sudo apt-get install -y eza 2>/dev/null || sudo apt-get install -y exa 2>/dev/null || msg "Note: eza/exa not available, skipping..."
-
-    msg "Installing fonts..."
-    sudo apt-get install -y "${PACKAGES_FONTS[@]}" || die "Failed to install fonts"
-
-    msg "Installing build dependencies..."
-    sudo apt-get install -y "${PACKAGES_BUILD[@]}" || die "Failed to install build tools"
+    msg "Installing packages..."
+    sudo apt-get install -y "${PACKAGES[@]}" || die "Package installation failed"
 
     # Enable services
     sudo systemctl enable avahi-daemon acpid
@@ -177,14 +146,12 @@ fi
 
 # Handle existing config
 if [ -d "$CONFIG_DIR" ]; then
-    clear
     read -p "Found existing bspwm config. Backup? (y/n) " -n 1 -r
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         mv "$CONFIG_DIR" "$CONFIG_DIR.bak.$(date +%s)"
         msg "Backed up existing config"
     else
-        clear
         read -p "Overwrite without backup? (y/n) " -n 1 -r
         echo
         [[ $REPLY =~ ^[Yy]$ ]] || die "Installation cancelled"
@@ -215,24 +182,12 @@ if [ -f "$SCRIPT_DIR/QUICKSTART.md" ]; then
     cp "$SCRIPT_DIR/QUICKSTART.md" "$HOME/QUICKSTART-bspwm.md"
 fi
 
-# Butterscript helper
-get_script() {
-    local script="$1"; shift
-    wget -qO- "https://justaguy.dev/drew/butterscripts/raw/branch/main/$script" | bash -s -- "$@"
-}
-
 # Install essential components
 if [ "$ONLY_CONFIG" = false ]; then
-    mkdir -p "$TEMP_DIR" && cd "$TEMP_DIR"
-
-    msg "Installing picom..."
-    sudo apt-get install -y picom || die "Failed to install picom"
-
-    msg "Installing rofi..."
-    sudo apt-get install -y rofi || die "Failed to install rofi"
+    cd "$TEMP_DIR"
 
     msg "Installing kitty..."
-    get_script "kitty/install_kitty.sh" --no-config || warn "Kitty installation failed - you can install it manually later"
+    run_script "kitty/install_kitty.sh" --no-config || warn "Kitty installation failed - you can install it manually later"
 
     msg "Building and installing tabbed..."
     cd "$CONFIG_DIR/tabbed" || die "Cannot find tabbed directory"
@@ -245,10 +200,10 @@ if [ "$ONLY_CONFIG" = false ]; then
     cd "$TEMP_DIR"
 
     msg "Installing fonts..."
-    get_script "theming/install_nerdfonts.sh" || warn "Font installation failed - you can install fonts manually later"
+    run_script "theming/install_nerdfonts.sh" || warn "Font installation failed - you can install fonts manually later"
 
     msg "Installing themes..."
-    get_script "theming/install_wallpaper_theme.sh" || warn "Theme installation failed - you can install themes manually later"
+    run_script "theming/install_wallpaper_theme.sh" || warn "Theme installation failed - you can install themes manually later"
 
     # GTK recolor template — scripts/wallpaper-theme recolors this exact
     # variant (hex substitution), so it must exist unmodified in ~/.themes.
@@ -267,28 +222,14 @@ if [ "$ONLY_CONFIG" = false ]; then
         msg "Wallpaper directory already exists, skipping..."
     fi
 
-    msg "Downloading display manager installer..."
-    wget -O "$TEMP_DIR/install_lightdm.sh" "https://justaguy.dev/drew/butterscripts/raw/branch/main/system/install_lightdm.sh"
-    chmod +x "$TEMP_DIR/install_lightdm.sh"
-    msg "Running display manager installer..."
-    # Run in current terminal session to preserve interactivity
-    bash "$TEMP_DIR/install_lightdm.sh"
+    msg "Installing display manager..."
+    run_script "system/install_lightdm.sh"
 
     # Optional tools
-    clear
     read -p "Install optional tools (browsers, editors, etc)? (y/n) " -n 1 -r
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
-        msg "Downloading optional tools installer..."
-        wget -O "$TEMP_DIR/optional_tools.sh" "https://justaguy.dev/drew/butterscripts/raw/branch/main/setup/optional_tools.sh"
-        chmod +x "$TEMP_DIR/optional_tools.sh"
-        msg "Running optional tools installer..."
-        # Run in current terminal session to preserve interactivity
-        if bash "$TEMP_DIR/optional_tools.sh"; then
-            msg "Optional tools completed successfully"
-        else
-            msg "Optional tools exited (this is normal if cancelled by user)"
-        fi
+        run_script "setup/optional_tools.sh" || msg "Optional tools exited (this is normal if cancelled by user)"
     fi
 else
     msg "Skipping external tool installation (--only-config mode)"
