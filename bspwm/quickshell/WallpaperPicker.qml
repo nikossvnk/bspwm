@@ -239,17 +239,45 @@ Popout {
         const bgL = art ? Math.min(Math.max(bgC.l, 0.09), 0.2)
                         : Math.min(Math.max(bgC.l * 0.7, 0.1), 0.17)
 
-        // primary: the most vibrant thing with real presence
-        let priC = null
-        best = 0
-        for (const c of clusters) {
-            const mid = (c.l > 0.15 && c.l < 0.85) ? 1 : 0.2
-            const score = Math.pow(c.s, 1.5) * Math.sqrt(c.n / total) * mid
-            if (c.s > 0.15 && score > best) { best = score; priC = c }
+        // beacon: a tiny bright hue-distinct cluster reads as a light
+        // source (lamp, neon, sunset sliver) — semantically the image's
+        // accent even though a histogram barely sees it. Scanned over all
+        // bins: a beacon is exactly the thing too small for the top-40.
+        // Bounds: bright against the ground, some color (glows run
+        // desaturated), and rare — common enough and the normal primary
+        // pass already owns it.
+        let bea = null
+        {
+            const cand = []
+            for (const e of bins.values()) {
+                const [h, s, l] = rgbToHsl(e[1] / e[0] / 255, e[2] / e[0] / 255, e[3] / e[0] / 255)
+                if (s >= 0.15 && l >= bgC.l + 0.3 && hueDist(h, bgH) >= 50)
+                    cand.push({ n: e[0], h, s, l })
+            }
+            if (cand.length) {
+                const seed = cand.reduce((a, c) => c.l * c.n > a.l * a.n ? c : a)
+                let n = 0, ss = 0, ls = 0
+                for (const c of cand)
+                    if (hueDist(c.h, seed.h) <= 30) { n += c.n; ss += c.s * c.n; ls += c.l * c.n }
+                if (n / total >= 0.0005 && n / total <= 0.02)
+                    bea = { n, h: seed.h, s: Math.max(ss / n, 0.45), l: ls / n }
+            }
         }
+
+        // primary: the beacon when there is one — else the most vibrant
+        // thing with real presence. The secondary pass below then picks
+        // up the dominant field hue on its own.
+        let priC = bea
+        best = 0
+        if (!priC)
+            for (const c of clusters) {
+                const mid = (c.l > 0.15 && c.l < 0.85) ? 1 : 0.2
+                const score = Math.pow(c.s, 1.5) * Math.sqrt(c.n / total) * mid
+                if (c.s > 0.15 && score > best) { best = score; priC = c }
+            }
         const priH = priC ? priC.h : bgH
         const priS = priC ? (art ? Math.min(Math.max(priC.s, 0.3), 0.85)
-                                 : Math.min(Math.max(priC.s, 0.25), 0.45)) : 0.15
+                                 : Math.min(Math.max(priC.s, 0.3), 0.55)) : 0.15
         const priL = priC ? (art ? Math.min(Math.max(priC.l, 0.45), 0.75)
                                  : Math.min(Math.max(priC.l, 0.62), 0.78)) : 0.7
 
@@ -297,21 +325,35 @@ Popout {
             hslToHex(bgH, 0.1, 0.4)                     // disabled
         ]
 
-        // terminal ANSI palette (kitty): red slot keeps the alert hue, the
-        // rest are the image's most vibrant distinct hues, padded with
-        // golden-angle rotations of primary when the image is monochrome
-        const terms = [alC ? alC : { h: 4, s: 0.4, l: 0.66 }]
+        // terminal ANSI palette (kitty): image hues placed in their nearest
+        // SEMANTIC slot — green things stay green, blue things blue — so
+        // color-coded output (diffs, ls, test runners) keeps meaning on any
+        // wallpaper. The red slot keeps the alert hue; slots the image has
+        // no hue near are synthesized at the slot's anchor hue.
+        const terms = new Array(6)
+        terms[0] = alC ? alC : { h: 4, s: 0.4, l: 0.66 }
+        const anchors = [[1, 120], [2, 55], [3, 225], [4, 300], [5, 180]]
         const cands = clusters
-            .filter(c => c.s > 0.2 && c.l > 0.15 && c.l < 0.85)
+            .filter(c => c.s > 0.2 && c.l > 0.15 && c.l < 0.85
+                && hueDist(c.h, terms[0].h) >= 30)
             .sort((a, b) => b.s * Math.sqrt(b.n) - a.s * Math.sqrt(a.n))
-        for (const c of cands) {
-            if (terms.length >= 6)
-                break
-            if (terms.every(t => hueDist(t.h, c.h) >= 30))
-                terms.push(c)
+            .slice(0, 8)
+        for (let pass = 0; pass < anchors.length; pass++) {
+            // greedy best pair; unmatched slots (dist > 45) get synthesized
+            let bi = -1, bc = -1, bd = 46
+            for (const [i, a] of anchors) {
+                if (terms[i]) continue
+                for (let j = 0; j < cands.length; j++)
+                    if (cands[j] && hueDist(cands[j].h, a) < bd) {
+                        bd = hueDist(cands[j].h, a); bi = i; bc = j
+                    }
+            }
+            if (bi < 0) break
+            terms[bi] = cands[bc]; cands[bc] = null
         }
-        for (let k = 1; terms.length < 6; k++)
-            terms.push({ h: (priH + 137.5 * k) % 360, s: priS, l: priL })
+        // synthesized slots speak more softly than hues the image earned
+        for (const [i, a] of anchors)
+            if (!terms[i]) terms[i] = { h: a, s: art ? 0.5 : 0.4, l: 0.62 }
 
         const ansi = new Array(16)
         ansi[0] = hslToHex(bgH, bgS, bgL + 0.06)
@@ -320,11 +362,11 @@ Popout {
         ansi[15] = hslToHex(fgH, 0.18, 0.86)
         for (let i = 0; i < 6; i++) {
             const t = terms[i]
-            // fidelity: each hue keeps its own body; pastel: uniform soft wash
-            const s = art ? Math.min(Math.max(t.s, 0.35), 0.8) : 0.3
+            // fidelity: each hue keeps its own body; pastel: uniform wash
+            const s = art ? Math.min(Math.max(t.s, 0.35), 0.8) : 0.4
             const l = art ? Math.min(Math.max(t.l, 0.5), 0.7) : 0.66
             ansi[i + 1] = hslToHex(t.h, s, l)
-            ansi[i + 9] = hslToHex(t.h, art ? s : 0.32, Math.min(l + 0.08, 0.78))
+            ansi[i + 9] = hslToHex(t.h, art ? s : 0.42, Math.min(l + 0.08, 0.78))
         }
 
         Quickshell.execDetached(

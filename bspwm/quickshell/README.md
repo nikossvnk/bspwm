@@ -54,7 +54,11 @@ dirs should show only the files listed as WM-specific.
 `Theme.qml` watches `polybar/colors.ini`, which `scripts/wallpaper-theme`
 rewrites on every wallpaper pick — the bar re-colors in place, no restart.
 The picker extracts the palette in QML (Canvas histogram; fidelity mode for
-flat designed art, pastel interpretation for photos) and the script fans it
+flat designed art, pastel interpretation for photos). A beacon check runs
+first: a small, bright, hue-distinct cluster — a lamp, neon sign, sunset
+sliver — becomes the accent even though it barely registers in the
+histogram, and the dominant field hue steps down to secondary; images
+without one behave exactly as before and the script fans it
 out to bar/rofi/dunst/kitty/GTK/borders. Dunst's config is symlinked from
 `~/.config/dunst/dunstrc` so D-Bus-spawned dunst is themed too.
 
