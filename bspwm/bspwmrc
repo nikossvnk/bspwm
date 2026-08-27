@@ -54,7 +54,6 @@ bspc config gapless_monocle			true
 # Colors are sourced from colors.sh — owned by the theme switcher.
 . "$HOME/.config/bspwm/colors.sh"
 
-# bspc rule -a "*" split_dir=east
 bspc rule -a \* rectangle=1600x900+0+0 center=true
 bspc rule -a qimgv state=floating layer=normal
 bspc rule -a Xarchiver state=floating layer=normal
@@ -96,12 +95,6 @@ qs -p "$HOME/.config/bspwm/quickshell" -d -n >/dev/null 2>&1
 # this launch only matters when restarting with custom layouts in use.
 "$HOME/.config/bspwm/scripts/layout" daemon &
 
-## Polybar or tint
-# ~/.config/bspwm/polybar/polybar-bspwm &
-
-## apps for systray if enabled
-# volumeicon &
-# nm-applet &
 # (re)load sxhkd for keybinds
 if hash sxhkd >/dev/null 2>&1; then
 	pkill sxhkd
