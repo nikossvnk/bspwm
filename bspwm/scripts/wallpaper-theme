@@ -167,8 +167,11 @@ fi
 
 # 6. Wallpaper now + persisted into bspwmrc so it survives restarts, and
 #    remembered so the theme lab can re-apply it after tuning changes.
+#    Written as a literal $HOME path — an expanded one bakes this user's
+#    home into bspwmrc, which breaks for everyone else if the file is
+#    ever synced back into the setup repo.
 feh --bg-fill "$IMG"
-sed -i "s|feh --bg-fill.*|feh --bg-fill $CONFIG_DIR/wallpaper/$(basename "$IMG") \&|" "$CONFIG_DIR/bspwmrc"
+sed -i "s|feh --bg-fill.*|feh --bg-fill \"\$HOME${CONFIG_DIR#"$HOME"}/wallpaper/$(basename "$IMG")\" \&|" "$CONFIG_DIR/bspwmrc"
 mkdir -p "$HOME/.cache/bspwm" "$HOME/.config/dunst"
 echo "$IMG" > "$HOME/.cache/bspwm/current_wallpaper"
 # the dunst symlink follows the active session's config
