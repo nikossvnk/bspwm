@@ -8,7 +8,7 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [dwm-setup](https://justaguy.dev/drew/dwm-setup) and [openbox-setup](https://justaguy.dev/drew/openbox-setup).
 
-> Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
+Starting from a bare machine? [butterknife](https://justaguy.dev/drew/butterknife) installs Debian 13 with this setup picked from a menu. Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection and the [Butterbian](https://butterbian.org) family.
 
 > **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the wallpaper theming? Pages exist for each.
 
@@ -117,6 +117,8 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `flameshot`           | Screenshot tool                  |
 | `qimgv`               | Lightweight image viewer         |
 | `eza`, `fd-find`, etc.| Utilities & enhancements         |
+
+kitty, Nerd Fonts, the GTK and icon themes, LightDM, and the optional-tools menu are installed by [butterscripts](https://justaguy.dev/drew/butterscripts), the install scripts shared by every setup in the collection. picom, rofi, and quickshell come from [butterrepo](https://justaguy.dev/drew/butterrepo), the collection's apt repository.
 
 ---
 
