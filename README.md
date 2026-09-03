@@ -16,9 +16,9 @@ Installs all core packages, window manager configs, and themes — ready to go o
 
 ---
 
-## 🚀 Installation
+## INSTALLATION
 
-### Quick Install
+### Quick install
 ```bash
 git clone https://justaguy.dev/drew/bspwm-setup.git
 cd bspwm-setup
@@ -28,7 +28,7 @@ chmod +x install.sh
 
 > ⚠️ **XLibre users:** This script installs `xorg` as part of its core packages, which will replace [XLibre](https://x11libre.net/) if you've installed it. Remove `xorg` from `PACKAGES_CORE` in `install.sh` before running, or use `--only-config` to skip package installation entirely.
 
-### Installation Options
+### Options
 
 The installer supports the following options:
 
@@ -46,7 +46,7 @@ Options:
 
 **Package Installation:** Packages are installed in logical groups (core, UI, file manager, audio, utilities, terminal, fonts) for better organization.
 
-### Distribution-Agnostic Installation
+### Other distributions
 
 <details>
 <summary><strong>⚠️ UNSUPPORTED: Instructions for other distributions (click to expand)</strong></summary>
@@ -88,7 +88,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 </details>
 
-### Advanced Usage Examples
+### Examples
 
 ```bash
 # Update only configuration files (useful for non-Debian systems)
@@ -99,7 +99,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 ---
 
-## 📦 What It Installs
+## PACKAGES
 
 | Component             | Purpose                          |
 |------------------------|----------------------------------|
@@ -120,13 +120,13 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 
 ---
 
-## 🤔 Why These Pieces?
+## WHY THESE PIECES
 
 The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://justaguy.dev/drew/bspwm-setup/wiki/Architecture)**.
 
 ---
 
-## 🎨 Appearance & Theming
+## APPEARANCE
 
 **The wallpaper is the theme.** Right-click the launcher icon (or press
 `Super + Shift + T`), pick a wallpaper, and everything re-themes to match —
@@ -147,7 +147,7 @@ picker — no theme files to edit, ever.
 
 ---
 
-## 🔑 Keybindings Overview
+## KEYBINDINGS
 
 | Key Combo              | Action                                |
 |------------------------|----------------------------------------|
@@ -185,7 +185,7 @@ On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a s
 
 ---
 
-## 📑 Tab Management
+## TABS
 
 `Super + W` puts the focused window into a tab container; `Super + Shift + W` detaches. Inside a container, `Alt + Tab` cycles tabs, `Alt + 1..0` jumps to a specific tab.
 
@@ -193,7 +193,7 @@ Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-ta
 
 ---
 
-## 📥 Scratchpad Promotion
+## SCRATCHPAD PROMOTION
 
 Promote any focused window into a numbered or named "scratchpad slot" you can summon and dismiss with a keybinding — inspired by dwm's `scratchtagwins` patch and i3's `move scratchpad`.
 
@@ -206,7 +206,7 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 ---
 
-## 🎨 Wallpaper Theming & Layouts
+## THEMING AND LAYOUTS
 
 `Super + Shift + T` opens the wallpaper picker — picking one generates the
 whole desktop palette (see Appearance & Theming above). The old curated
@@ -219,7 +219,7 @@ gap, border width, and split ratio — drag and watch windows re-tile.
 
 ---
 
-## 📂 Configuration Files
+## CONFIGURATION
 
 ```
 ~/.config/bspwm/
@@ -254,7 +254,7 @@ gap, border width, and split ratio — drag and watch windows re-tile.
 │   └── (wallpaper images)
 ```
 
-### Terminal Configuration
+### Terminal
 
 Both roles use kitty:
 - **Main terminal** (`Super + Enter`): kitty
@@ -262,19 +262,19 @@ Both roles use kitty:
 
 ---
 
-## 🔍 HiDPI / 4K Displays
+## HIDPI
 
 Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
 
 ---
 
-## 🎨 Customization
+## CUSTOMIZATION
 
 Colors are handled by the wallpaper picker (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
 
 ---
 
-## Credits
+## CREDITS
 
 This project is a *config* on top of other people's software. The window manager and keybinding daemon are the work of **[baskerville](https://github.com/baskerville)** — [bspwm](https://github.com/baskerville/bspwm) and [sxhkd](https://github.com/baskerville/sxhkd). Both have been stable and minimal for years; this setup adds nothing to them, only composes them with other pieces.
 
@@ -282,15 +282,15 @@ Other upstream projects this setup relies on: `tabbed` from [suckless](https://s
 
 ---
 
-## License
+## LICENSE
 
 GPL-2.0 - See [LICENSE](LICENSE) for details.
 
-## Support
+## SUPPORT
 
 <a href="https://www.buymeacoffee.com/justaguylinux" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy me a coffee" /></a>
 
-## Connect
+## CONNECT
 
 - [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
 - [Butterforge](https://justaguy.dev/drew) — source code and projects
