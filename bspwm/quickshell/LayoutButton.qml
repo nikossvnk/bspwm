@@ -5,6 +5,9 @@ import QtQuick
 BarModule {
     id: root
 
+    // lets Bar.qml's right-click-on-empty-bar toggle the same popup
+    property alias pickerVisible: picker.visible
+
     onClicked: picker.visible = !picker.visible
     onScrolled: dir => Wm.cycleLayout(dir)
 

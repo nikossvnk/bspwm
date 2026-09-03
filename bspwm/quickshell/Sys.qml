@@ -77,6 +77,10 @@ Singleton {
 
     property bool capsOn: false
     property bool dndOn: false
+    property bool micMuted: false
+    // popups need a compositor for their transparent fullscreen catcher;
+    // Popout degrades to card-only windows when picom isn't running
+    property bool composited: true
 
     Timer {
         interval: 1000
@@ -85,15 +89,21 @@ Singleton {
         onTriggered: capsProc.running = true
     }
 
-    // one process per tick covers both indicators: caps lock + dunst paused
+    // one process per tick covers the indicators: caps lock + dunst
+    // paused + default-source mute
     Process {
         id: capsProc
-        command: ["sh", "-c", "xset q | awk '/Caps Lock/{print $4}'; dunstctl is-paused 2>/dev/null"]
+        command: ["sh", "-c", "xset q | awk '/Caps Lock/{print $4}'; " +
+            "dunstctl is-paused 2>/dev/null; " +
+            "pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null; " +
+            "pgrep -x picom >/dev/null && echo comp || echo nocomp"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.trim().split("\n")
                 root.capsOn = lines[0] === "on"
                 root.dndOn = lines[1] === "true"
+                root.micMuted = lines[2] === "Mute: yes"
+                root.composited = lines[3] !== "nocomp"
             }
         }
     }
@@ -104,6 +114,13 @@ Singleton {
         id: dndRefresh
         interval: 300
         onTriggered: capsProc.running = true
+    }
+
+    function toggleMicMute() {
+        Quickshell.execDetached(["pactl", "set-source-mute",
+                                 "@DEFAULT_SOURCE@", "toggle"])
+        micMuted = !micMuted
+        dndRefresh.restart()
     }
 
     function toggleDnd() {

@@ -1,12 +1,15 @@
 import QtQuick
 
-// Notifications: quiet bell while dunst is live, red bell-off while paused
-// (do-not-disturb). Click toggles DND; right click opens recent history.
+// Do-not-disturb indicator, CapsLock-pattern: hidden while dunst is live,
+// a red bell-off pill only while DND is on — the state you must not lose
+// track of. Toggling lives in the Commands panel; this stays clickable as
+// the fast way out (click resumes notifications, right click history).
 BarModule {
     id: root
 
-    icon: Sys.dndOn ? "󰂛" : "󰂚"
-    iconColor: Sys.dndOn ? Theme.red : Qt.alpha(Theme.fg, 0.45)
+    visible: Sys.dndOn
+    icon: "󰂛"
+    iconColor: Theme.red
 
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton)

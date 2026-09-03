@@ -167,6 +167,7 @@ picker — no theme files to edit, ever.
 | `Super + Shift + R`    | Restart bspwm                          |
 | `Super + Shift + T`    | Wallpaper picker (re-themes everything) |
 | `Super + N`            | Network app (wifi / VPN)               |
+| `Super + Shift + M`    | Command menu (bar quick-settings popup) |
 | `Super + 1-0, -, =`    | Switch to workspace 1-12               |
 | `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
 | `Super + Alt + 1-3`    | Toggle scratchpad slot 1-3 (see below) |

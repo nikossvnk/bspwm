@@ -7,8 +7,10 @@ Tags Tags.qml
 LayoutButton LayoutButton.qml
 LayoutIcon LayoutIcon.qml
 LayoutPicker LayoutPicker.qml
+Commands Commands.qml
 Title Title.qml
 Media Media.qml
+MediaPopup MediaPopup.qml
 Metrics Metrics.qml
 Volume Volume.qml
 Network Network.qml
@@ -20,6 +22,8 @@ WallpaperPicker WallpaperPicker.qml
 PowerButton PowerButton.qml
 Screenshot Screenshot.qml
 CapsLock CapsLock.qml
+MicMute MicMute.qml
+Updates Updates.qml
 Bell Bell.qml
 Popout Popout.qml
 TweakSlider TweakSlider.qml

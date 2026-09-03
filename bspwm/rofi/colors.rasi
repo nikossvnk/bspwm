@@ -1,16 +1,16 @@
-/* Generated from wallpaper: tuxanaut.png */
+/* Generated from wallpaper: butterhead1.png */
 
 * {
-    bg:          #131720;
+    bg:          #17171c;
     fg:          #d2cbbc;
-    accent:      #728fca;
-    accent-2:    #d5c59c;
-    border:      #728fca;
-    urgent:      #cb8a86;
+    accent:      #d88c79;
+    accent-2:    #9499d1;
+    border:      #d88c79;
+    urgent:      #cf9181;
     selected-fg: #d2cbbc;
-    entry-fg:    #d5c59c;
-    prompt-fg:   #728fca;
-    header:      #d5c59c;
+    entry-fg:    #9499d1;
+    prompt-fg:   #d88c79;
+    header:      #9499d1;
 
     background-color: @bg;
 }

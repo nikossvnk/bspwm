@@ -44,6 +44,15 @@ PanelWindow {
         Behavior on color { ColorAnimation { duration: 400 } }
         Behavior on border.color { ColorAnimation { duration: 400 } }
 
+        // right-click empty bar = the layout/tweaks picker (same popup
+        // as clicking the layout button); declared before the clusters
+        // so module mouse areas stack above it
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: layoutBtn.pickerVisible = !layoutBtn.pickerVisible
+        }
+
         Row {
             id: leftCluster
             anchors.left: parent.left
@@ -53,13 +62,20 @@ PanelWindow {
 
             Launcher {}
             Tags {}
-            LayoutButton {}
+            LayoutButton { id: layoutBtn }
         }
 
+        // Title lives in the gap between the clusters: screen-centered when
+        // it fits, nudged inward when it doesn't, elided to the gap width.
+        // (A symmetric clamp goes negative on narrow screens — the right
+        // cluster is wide — and a negative-width Text ignores elide.)
         Title {
-            anchors.centerIn: parent
-            width: Math.min(implicitWidth,
-                parent.width - 2 * Math.max(leftCluster.width, rightCluster.width) - 48)
+            anchors.verticalCenter: parent.verticalCenter
+            readonly property real gapL: leftCluster.x + leftCluster.width + 24
+            readonly property real gapR: rightCluster.x - 24
+            width: Math.max(0, Math.min(implicitWidth, gapR - gapL))
+            x: Math.max(gapL, Math.min((parent.width - width) / 2, gapR - width))
+            visible: width > 40
         }
 
         Row {
@@ -74,12 +90,14 @@ PanelWindow {
             Metrics {}
             Volume {}
             Network {}
+            Updates {}
             Tray {}
             Bell {}
             Clock {}
+            MicMute {}
             CapsLock {}
             Screenshot {}
-            PowerButton {}
+            Commands {}
         }
     }
 }

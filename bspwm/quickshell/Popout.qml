@@ -1,10 +1,16 @@
 import QtQuick
 import Quickshell
 
-// Shared shell for every bar popup: a fullscreen transparent catcher window
-// with the styled card anchored under its bar item. Clicking anywhere
-// outside the card closes it; Escape too (when X grants the popup key
-// focus). All popups use this, so chrome and behavior stay identical.
+// Shared shell for every bar popup: a fullscreen transparent catcher
+// window with the styled card anchored under its bar item. Clicking
+// anywhere outside the card closes it; Escape too (when X grants the
+// popup key focus). All popups use this, so chrome and behavior stay
+// identical.
+// Without a compositor the "transparent" catcher would render opaque
+// black — blacking out the whole screen — so when picom isn't running
+// (Sys.composited) the window degrades to card-only: same card, same
+// spot, no catcher. Click-outside close is lost in that mode; Escape
+// and the module's own toggle still close.
 // Note: spans the primary screen — revisit offsets if a second monitor
 // ever joins.
 PopupWindow {
@@ -17,28 +23,45 @@ PopupWindow {
     // right-edge panel mode (control center) instead of centered-under-anchor
     property bool alignRight: false
 
+    readonly property bool catcher: Sys.composited
+
     default property alias content: inner.data
 
     visible: false
     color: "transparent"
 
     anchor.item: anchorItem
-    // stretch the window over the whole screen so outside clicks land on it
-    anchor.rect.x: anchorItem ? -anchorItem.mapToGlobal(0, 0).x : 0
-    anchor.rect.y: anchorItem ? -anchorItem.mapToGlobal(0, 0).y : 0
-    implicitWidth: Quickshell.screens.length ? Quickshell.screens[0].width : 1920
-    implicitHeight: Quickshell.screens.length ? Quickshell.screens[0].height : 1080
+    // catcher mode: stretch the window over the whole screen so outside
+    // clicks land on it; card-only mode: the window IS the card
+    anchor.rect.x: catcher ? (anchorItem ? -anchorItem.mapToGlobal(0, 0).x : 0)
+                           : uOffsetX
+    anchor.rect.y: catcher ? (anchorItem ? -anchorItem.mapToGlobal(0, 0).y : 0)
+                           : (anchorItem?.height ?? 0) + 12
+    implicitWidth: catcher
+        ? (Quickshell.screens.length ? Quickshell.screens[0].width : 1920)
+        : cardWidth
+    implicitHeight: catcher
+        ? (Quickshell.screens.length ? Quickshell.screens[0].height : 1080)
+        : cardHeight
 
     // anchor's global position, captured at open time — mapToGlobal in a
     // static binding evaluates before the item is mapped and returns 0
     property real ax: 0
     property real ay: 0
+    // card-only mode: window x offset from the anchor item, clamped to
+    // the screen like the catcher-mode card
+    property real uOffsetX: 0
 
     onVisibleChanged: {
         if (visible && anchorItem) {
             const p = anchorItem.mapToGlobal(0, 0)
             ax = p.x
             ay = p.y
+            const sw = Quickshell.screens.length ? Quickshell.screens[0].width : 1920
+            const desired = alignRight ? sw - cardWidth - 8
+                : Math.min(Math.max(ax + anchorItem.width / 2 - cardWidth / 2, 8),
+                           sw - cardWidth - 8)
+            uOffsetX = desired - ax
             inner.forceActiveFocus()
             enterAnim.restart()
         }
@@ -52,10 +75,11 @@ PopupWindow {
     Rectangle {
         id: card
 
-        x: root.alignRight ? root.width - width - 8
+        x: !root.catcher ? 0
+         : root.alignRight ? root.width - width - 8
          : Math.min(Math.max(root.ax + (root.anchorItem?.width ?? 0) / 2 - width / 2, 8),
                     root.width - width - 8)
-        y: root.ay + (root.anchorItem?.height ?? 0) + 12
+        y: root.catcher ? root.ay + (root.anchorItem?.height ?? 0) + 12 : 0
 
         transform: Translate { id: slide; y: 0 }
 

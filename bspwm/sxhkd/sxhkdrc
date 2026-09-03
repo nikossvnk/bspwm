@@ -16,7 +16,7 @@ super + shift + Return
 super + b
 	firefox-esr
 
-# Launch Private Browser (Firefox Incognito Mode)
+# Launch Private Browser (Firefox private window)
 super + shift + b
 	firefox-esr -private-window
 
@@ -35,6 +35,10 @@ super + slash
 # Wallpaper picker (re-themes desktop from the image)
 super + shift + t
 	qs -p ~/.config/bspwm/quickshell ipc call wallpapers toggle
+
+# Command Menu (bar popup of shell actions)
+super + shift + m
+	qs -p ~/.config/bspwm/quickshell ipc call commands toggle
 
 # Network app
 super + n
@@ -108,6 +112,10 @@ super + Escape
 # Reload bspwm (Window Manager)
 super + shift + r
 	bspc wm -r; notify-send 'bspwm' 'Restarted'
+
+# Restart the quickshell bar (recovery; super+shift+r restarts bspwm)
+super + ctrl + r
+	~/.config/bspwm/scripts/bar restart
 
 # Quit bspwm (Exit Window Manager)
 super + shift + q

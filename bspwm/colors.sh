@@ -1,7 +1,7 @@
 #!/bin/sh
-# Generated from wallpaper: tuxanaut.png
+# Generated from wallpaper: butterhead1.png
 
-bspc config presel_feedback_color "#1e2533"
-bspc config active_border_color   "#728fca"
-bspc config focused_border_color  "#728fca"
-bspc config normal_border_color   "#131720"
+bspc config presel_feedback_color "#25252d"
+bspc config active_border_color   "#d88c79"
+bspc config focused_border_color  "#d88c79"
+bspc config normal_border_color   "#17171c"

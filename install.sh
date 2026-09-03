@@ -101,12 +101,14 @@ PACKAGES=(
     thunar thunar-archive-plugin thunar-volman
     gvfs-backends gvfs-fuse dialog mtools smbclient cifs-utils fd-find unzip
 
-    # audio
-    pavucontrol pulsemixer pamixer pipewire-audio
+    # audio (pulseaudio-utils: pactl/paplay for the bar's mic pill + chime)
+    pavucontrol pulsemixer pamixer pipewire-audio pulseaudio-utils
 
-    # utilities
+    # utilities (redshift: night light · brightnessctl: panel slider on
+    # laptops · sound-theme-freedesktop: pomodoro alarm sound)
     avahi-daemon acpi acpid xfce4-power-manager power-profiles-daemon
     flameshot qimgv xdg-user-dirs-gtk gsimplecal
+    redshift brightnessctl sound-theme-freedesktop
 
     # terminal tools
     suckless-tools eza firefox-esr
@@ -127,6 +129,14 @@ else
     PACKAGES+=(quickshell)
 fi
 
+# bluetooth stack only where hardware exists (kernel exposes the adapter
+# in sysfs without bluez): the network app's bluetooth section appears on
+# its own once bluetoothctl works; libspa carries the audio routing.
+# Added a dongle later? apt install bluez libspa-0.2-bluetooth
+if [ -d /sys/class/bluetooth ] && [ -n "$(ls -A /sys/class/bluetooth 2>/dev/null)" ]; then
+    PACKAGES+=(bluez libspa-0.2-bluetooth)
+fi
+
 if [ "$ONLY_CONFIG" = false ]; then
     msg "Updating system..."
     sudo apt-get update && sudo apt-get upgrade -y
@@ -140,6 +150,15 @@ if [ "$ONLY_CONFIG" = false ]; then
 
     # Enable services
     sudo systemctl enable avahi-daemon acpid
+
+    # Daily apt list refresh (download only, never installs) so the bar's
+    # pending-updates pill can discover upgrades on its own. Guarded:
+    # don't clobber existing periodic config (e.g. unattended-upgrades).
+    if [ ! -f /etc/apt/apt.conf.d/02periodic ]; then
+        echo 'APT::Periodic::Update-Package-Lists "1";' \
+            | sudo tee /etc/apt/apt.conf.d/02periodic >/dev/null
+        msg "Enabled daily apt list refresh (02periodic)"
+    fi
 else
     msg "Skipping package installation (--only-config mode)"
 fi
@@ -180,6 +199,50 @@ mkdir -p ~/Screenshots
 # Drop quickstart cheatsheet in $HOME (user can delete once read)
 if [ -f "$SCRIPT_DIR/QUICKSTART.md" ]; then
     cp "$SCRIPT_DIR/QUICKSTART.md" "$HOME/QUICKSTART-bspwm.md"
+fi
+
+# Thunar "Open Terminal Here" goes through exo's TerminalEmulator helper.
+# Register kitty as that helper so it doesn't fall back to a chooser dialog.
+mkdir -p ~/.config/xfce4 ~/.local/share/xfce4/helpers
+cat > ~/.local/share/xfce4/helpers/kitty.desktop <<EOF
+[Desktop Entry]
+NoDisplay=true
+Version=1.0
+Encoding=UTF-8
+Type=X-XFCE-Helper
+X-XFCE-Category=TerminalEmulator
+X-XFCE-Commands=kitty
+X-XFCE-CommandsWithParameter=kitty -e %s
+Icon=kitty
+Name=kitty
+EOF
+if grep -q '^TerminalEmulator=' ~/.config/xfce4/helpers.rc 2>/dev/null; then
+    sed -i 's/^TerminalEmulator=.*/TerminalEmulator=kitty/' ~/.config/xfce4/helpers.rc
+else
+    echo 'TerminalEmulator=kitty' >> ~/.config/xfce4/helpers.rc
+fi
+
+# Thunar custom action (right-click menu) — only seeded if the user has none,
+# so existing custom actions are never clobbered.
+if [ ! -f ~/.config/Thunar/uca.xml ]; then
+    mkdir -p ~/.config/Thunar
+    cat > ~/.config/Thunar/uca.xml <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Terminal Here</name>
+	<submenu></submenu>
+	<unique-id>$(date +%s%N)-1</unique-id>
+	<command>kitty --directory %f</command>
+	<description>Open kitty in this folder</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+</actions>
+EOF
 fi
 
 # Install essential components

@@ -27,7 +27,8 @@ BarModule {
 
     icon: muted ? "󰝟" : volume < 25 ? "󰕿" : volume < 65 ? "󰖀" : "󰕾"
     iconColor: muted ? Qt.alpha(Theme.fg, 0.45) : Theme.green
-    label: hovered || flash ? (muted ? "--" : volume + "%") : ""
+    // label only flashes on change — deliberate feedback, never hover
+    label: flash ? (muted ? "--" : volume + "%") : ""
 
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton)

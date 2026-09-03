@@ -14,6 +14,11 @@ Rectangle {
     property bool interactive: true
     readonly property bool hovered: mouse.containsMouse
 
+    // No hover-expanding labels: the right cluster is right-anchored, so
+    // a module growing on hover shifts its neighbors out from under the
+    // cursor mid-aim. Labels are static or event-flashed (Volume) only;
+    // details live in each module's popup/app.
+
     // progress underline along the pill bottom: 0..1 shows it, negative hides
     property real progress: -1
 

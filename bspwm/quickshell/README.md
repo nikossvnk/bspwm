@@ -23,8 +23,11 @@ dirs should show only the files listed as WM-specific.
 `Weather.qml` `NotifyPopup.qml` `Network.qml` `CalendarPopup.qml`
 `Clock.qml` `Media.qml` `Metrics.qml` `Volume.qml` `Tray.qml` `Bell.qml`
 `CapsLock.qml` `Screenshot.qml` `PowerButton.qml` `Launcher.qml` `Title.qml`
-`Sys.qml` `TweakSlider.qml` — plus `scripts/wallpaper-theme` (all but its WM tail),
+`Sys.qml` `TweakSlider.qml` `Commands.qml` `MicMute.qml` `MediaPopup.qml`
+`Updates.qml` — plus `scripts/wallpaper-theme` (all but its WM tail),
 `scripts/network`, `scripts/bar`, and the `quickshell-network/` app.
+(`Commands.qml` and `Updates.qml` are shared with dwm-setup too, differing
+only in the terminal they spawn — `kitty` here, `st` there.)
 
 **WM-specific (rewrite per WM):**
 - `Wm.qml` — bspwm backend (`bspc subscribe report`). For EWMH WMs
@@ -44,7 +47,7 @@ dirs should show only the files listed as WM-specific.
   primary, secondary, alert, disabled, border) — Theme.qml's watch target.
 - `wallpaper-theme <image> <8 semantic> <16 ansi>` argument order.
 - IPC targets: `wallpapers` (toggle/random/set), `tweaks` (toggle),
-  `wm` (refreshLayout, bspwm only).
+  `commands` (toggle), `wm` (refreshLayout, bspwm only).
 - Script names in `scripts/`: wallpaper-theme, network, bar, layout.
 - Bar-tweaks state file names: `bar-height` and `bar-scale` in the WM
   config dir (Theme.qml's watch targets, plain integers/floats).
@@ -69,21 +72,40 @@ out to bar/rofi/dunst/kitty/GTK/borders. Dunst's config is symlinked from
 | Launcher | rofi drun         | wallpaper picker | random wallpaper | —         |
 | Desktop  | focus             | —             | send window  | cycle occupied  |
 | Layout   | layout + tweaks panel | —         | —            | cycle layouts   |
-| Media    | play/pause        | —             | —            | prev/next track |
+| (empty bar) | —              | layout + tweaks panel | —    | —               |
+| Media    | play/pause        | now-playing popup | dismiss until track changes | prev/next track |
 | Weather  | 3-day forecast popup | rofi config (city/zip · °C/°F/auto) | — | — |
 | Volume   | mute              | pavucontrol   | —            | ±2%             |
 | Network  | network app       | nm-connection-editor | —     | —               |
 | Tray     | activate          | menu          | secondary    | —               |
-| Bell     | toggle do-not-disturb | notification history popup | — | —       |
+| Bell     | (appears only while DND is on — click resumes, right-click history) |||
 | Clock    | calendar popup    | —             | —            | —               |
+| Updates  | (appears only with pending apt upgrades — click opens upgrade terminal, middle re-checks) |||
+| Mic      | (appears only while the mic is muted — click unmutes) |||
 | Caps     | (indicator — appears only while caps lock is on) |||
 | Screenshot | flameshot gui   | —             | —            | —               |
-| Power    | rofi power menu   | —             | —            | —               |
+| Commands | command menu popup | —            | —            | —               |
 
 Keybindings: `super+shift+t` wallpaper picker · `super+n` network app ·
-`super+t` cycle layouts.
+`super+t` cycle layouts · `super+shift+m` command menu · `super+ctrl+r`
+restart the bar.
 
-Bar tweaks: the layout button's Desktop section has **bar height**
+The command menu (󰘳, right end of the bar) is the quick-settings panel:
+actions with **no other bar surface**. A 2-col grid of toggle pills
+(filled = on; right-click opens the full tool where one exists —
+mic → pavucontrol's input tab): power profile cycle, keep-screen-awake,
+mic mute, night light, DND (right-click = notification history; the Bell
+module is CapsLock-pattern now — on the bar only while DND is active, so
+the silenced state stays glanceable), and a pomodoro (countdown + drain
+bar show on the 󰘳 pill itself; right-click cycles 15/25/45/60 presets,
+scroll nudges ±5 min, idle only). Below: brightness slider (laptops with
+a backlight only), then launcher rows — apt updates, keybind help, bar
+restart, and the rofi power menu (which replaced the old PowerButton
+module — the file stays for other ports). Stateful glanceable modules
+(volume, network, DND, media) never move in here. IPC: `commands toggle`.
+
+Bar tweaks: the layout button's Desktop section (also reached by
+right-clicking an empty stretch of the bar) has **bar height**
 (36–72 px) and **element scale** (0.7–2.0×) sliders alongside the bspc
 ones. Element scale resizes fonts, icons, module pills, tags, and tray
 (popups stay fixed); height is a floor, not a cap — the bar grows to fit
@@ -99,8 +121,11 @@ locale). State is two plain live-watched files — `weather-location` and
 scripts. Location auto-detect follows VPN exit nodes; the popup's 󰍎 line
 shows which location the data is actually for.
 
-Design grammar: indicators sit flat on the bar or icon-only (details on
-hover); pill backgrounds mean "clickable". One popup per module — no hub:
+Design grammar: indicators sit flat on the bar or icon-only — no
+hover-expanding labels (a module growing on hover shifts the
+right-anchored row out from under the cursor); details live in popups
+and apps, and Volume's label flashes only on change. Pill backgrounds
+mean "clickable". One popup per module — no hub:
 three hub concepts (card, side panel, expanding deck) were built and
 retired; every control lives in its module's obvious place. Anything
 needing keyboard input (wifi passwords) is a floating window with its own
@@ -108,7 +133,12 @@ qs instance, not a popup. All popups share `Popout.qml` (card chrome +
 click-outside/Escape close) — never hand-roll popup chrome. Battery joins
 the flat metrics on laptops. VPN state (vpn/wireguard/tun) shows as a
 green shield on the network module; the network app can toggle saved VPN
-profiles.
+profiles (NM-managed vpn/wireguard only — externally managed tunnels
+like tailscale show the shield and a read-only "external" row, but no
+toggle: nmcli can down them but never bring them back), and carries the
+bluetooth manager (power, paired-device connect/disconnect, PIN-less
+pairing via "pair new"; PIN pairing stays blueman's job) — the section
+renders only when an adapter exists.
 
 ## Development notes
 
@@ -118,6 +148,13 @@ profiles.
 - Debug: `scripts/bar log` · IPC surface: `scripts/bar ipc show`.
 
 ## Fallback
+
+Bar dies the moment you click it: check `~/.icons/default/index.theme`
+for a self-referential Inherits loop — nwg-look ≤1.0.2 (what trixie
+ships) generates one applying a cursor theme, and libxcb-cursor
+recurses forever resolving the click cursor (found by ddubs, Aug 2026;
+fixed upstream in nwg-look 1.0.3, issue #90). Delete the file or fix
+the chain.
 
 Uncomment the polybar line in bspwmrc and comment the qs line. If quickshell
 misbehaves: `scripts/bar restart`.
