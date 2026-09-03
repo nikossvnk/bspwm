@@ -1,12 +1,12 @@
 # bspwm-setup(1)
 
-![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
-![Stars](https://img.shields.io/gitea/stars/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
-![Forks](https://img.shields.io/gitea/forks/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
-![Last Commit](https://img.shields.io/gitea/last-commit/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
+![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
+![Last Commit](https://img.shields.io/gitea/last-commit/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=flat-square&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
 
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
+
+The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [dwm-setup](https://justaguy.dev/drew/dwm-setup) and [openbox-setup](https://justaguy.dev/drew/openbox-setup).
 
 > Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
 
