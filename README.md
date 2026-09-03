@@ -1,4 +1,4 @@
-# 🌿 bspwm-setup
+# bspwm-setup(1)
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 ![Stars](https://img.shields.io/gitea/stars/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
