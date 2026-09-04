@@ -83,6 +83,12 @@ EOF
     done
 }
 
+# The daemon inherits this shell's cwd and passes it to everything it
+# spawns; launched from a directory that later gets deleted (a repo
+# checkout, say), every child `sh` warns "getcwd() failed". Home outlives
+# any terminal's cwd.
+cd "$HOME" || cd /
+
 case "${1:-restart}" in
     restart) qs -p "$P" kill 2>/dev/null; sleep 0.5; (place >/dev/null 2>&1 &); exec qs -p "$P" -d -n ;;
     place)   place "$2" ;;
