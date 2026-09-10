@@ -13,6 +13,7 @@ Media Media.qml
 MediaPopup MediaPopup.qml
 Metrics Metrics.qml
 Volume Volume.qml
+VolumePopup VolumePopup.qml
 Network Network.qml
 Tray Tray.qml
 Clock Clock.qml

@@ -21,7 +21,7 @@ dirs should show only the files listed as WM-specific.
 **Shared verbatim (do not fork per WM):**
 `Theme.qml` `BarModule.qml` `Popout.qml` `WallpaperPicker.qml`
 `Weather.qml` `NotifyPopup.qml` `Network.qml` `CalendarPopup.qml`
-`Clock.qml` `Media.qml` `Metrics.qml` `Volume.qml` `Tray.qml` `Bell.qml`
+`Clock.qml` `Media.qml` `Metrics.qml` `Volume.qml` `VolumePopup.qml` `Tray.qml` `Bell.qml`
 `CapsLock.qml` `Screenshot.qml` `PowerButton.qml` `Launcher.qml` `Title.qml`
 `Sys.qml` `TweakSlider.qml` `Commands.qml` `MicMute.qml` `MediaPopup.qml`
 `Updates.qml` — plus `scripts/wallpaper-theme` (all but its WM tail),
@@ -75,7 +75,7 @@ out to bar/rofi/dunst/kitty/GTK/borders. Dunst's config is symlinked from
 | (empty bar) | —              | layout + tweaks panel | —    | —               |
 | Media    | play/pause        | now-playing popup | dismiss until track changes | prev/next track |
 | Weather  | 3-day forecast popup | rofi config (city/zip · °C/°F/auto) | — | — |
-| Volume   | mute              | pavucontrol   | —            | ±2%             |
+| Volume   | mute              | volume popup: slider, output picker, pavucontrol | — | ±2% |
 | Network  | network app       | nm-connection-editor | —     | —               |
 | Tray     | activate          | menu          | secondary    | —               |
 | Bell     | (appears only while DND is on — click resumes, right-click history) |||
