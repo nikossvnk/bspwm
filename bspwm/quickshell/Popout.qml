@@ -11,8 +11,8 @@ import Quickshell
 // (Sys.composited) the window degrades to card-only: same card, same
 // spot, no catcher. Click-outside close is lost in that mode; Escape
 // and the module's own toggle still close.
-// Note: spans the primary screen — revisit offsets if a second monitor
-// ever joins.
+// Multi-monitor: the catcher covers the output whose bar owns the anchor
+// item, and all offsets are relative to that output, not the X root.
 PopupWindow {
     id: root
 
@@ -27,25 +27,29 @@ PopupWindow {
 
     default property alias content: inner.data
 
+    // the output whose bar owns the anchor item (falls back to the first)
+    readonly property var barScreen: anchorItem?.QsWindow?.window?.screen
+        ?? (Quickshell.screens.length ? Quickshell.screens[0] : null)
+    readonly property real screenX: barScreen?.x ?? 0
+    readonly property real screenY: barScreen?.y ?? 0
+    readonly property real screenW: barScreen?.width ?? 1920
+    readonly property real screenH: barScreen?.height ?? 1080
+
     visible: false
     color: "transparent"
 
     anchor.item: anchorItem
     // catcher mode: stretch the window over the whole screen so outside
     // clicks land on it; card-only mode: the window IS the card
-    anchor.rect.x: catcher ? (anchorItem ? -anchorItem.mapToGlobal(0, 0).x : 0)
+    anchor.rect.x: catcher ? (anchorItem ? screenX - anchorItem.mapToGlobal(0, 0).x : 0)
                            : uOffsetX
-    anchor.rect.y: catcher ? (anchorItem ? -anchorItem.mapToGlobal(0, 0).y : 0)
+    anchor.rect.y: catcher ? (anchorItem ? screenY - anchorItem.mapToGlobal(0, 0).y : 0)
                            : (anchorItem?.height ?? 0) + 12
-    implicitWidth: catcher
-        ? (Quickshell.screens.length ? Quickshell.screens[0].width : 1920)
-        : cardWidth
-    implicitHeight: catcher
-        ? (Quickshell.screens.length ? Quickshell.screens[0].height : 1080)
-        : cardHeight
+    implicitWidth: catcher ? screenW : cardWidth
+    implicitHeight: catcher ? screenH : cardHeight
 
-    // anchor's global position, captured at open time — mapToGlobal in a
-    // static binding evaluates before the item is mapped and returns 0
+    // anchor's position on its output, captured at open time — mapToGlobal
+    // in a static binding evaluates before the item is mapped and returns 0
     property real ax: 0
     property real ay: 0
     // card-only mode: window x offset from the anchor item, clamped to
@@ -55,9 +59,9 @@ PopupWindow {
     onVisibleChanged: {
         if (visible && anchorItem) {
             const p = anchorItem.mapToGlobal(0, 0)
-            ax = p.x
-            ay = p.y
-            const sw = Quickshell.screens.length ? Quickshell.screens[0].width : 1920
+            ax = p.x - screenX
+            ay = p.y - screenY
+            const sw = screenW
             const desired = alignRight ? sw - cardWidth - 8
                 : Math.min(Math.max(ax + anchorItem.width / 2 - cardWidth / 2, 8),
                            sw - cardWidth - 8)
