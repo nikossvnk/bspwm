@@ -11,7 +11,7 @@ Popout {
     id: root
 
     cardWidth: 176 * 3 + 2 * cardPadding
-    cardHeight: 4 * 103 + 2 * cardPadding
+    cardHeight: 4 * 103 + folderRow.height + 4 + 2 * cardPadding
 
     property var wallpapers: []
     property string applyingPath: ""
@@ -27,6 +27,13 @@ Popout {
     }
 
     function toggle() { visible = !visible }
+
+    // the folder the grid scans — open it in the file manager so new
+    // images can be dropped in; they appear on the picker's next open
+    function openFolder() {
+        Quickshell.execDetached(["xdg-open", Theme.configDir + "/wallpaper"])
+        visible = false
+    }
 
     function applyRandom() {
         randomPending = true
@@ -108,16 +115,70 @@ Popout {
             }
         }
 
+        // "open folder" row above the grid (PR #5 on mangowc-setup, by
+        // abdrezzakboumediene) — mouse or `o`
+        Rectangle {
+            id: folderRow
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 4
+            anchors.rightMargin: 4
+            height: 30
+            radius: 6
+            color: folderMouse.containsMouse ? Qt.alpha(Theme.accent, 0.2)
+                                             : Qt.alpha(Theme.fg, 0.06)
+
+            Row {
+                anchors.centerIn: parent
+                spacing: 8
+                Text {
+                    text: "󰉋"
+                    color: Theme.accent
+                    font.family: Theme.fontFamily
+                    font.pixelSize: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                Text {
+                    text: "Open wallpaper folder"
+                    color: Theme.fg
+                    font.family: Theme.fontFamily
+                    font.pixelSize: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                Text {
+                    text: "o"
+                    color: Qt.alpha(Theme.fg, 0.5)
+                    font.family: Theme.fontFamily
+                    font.pixelSize: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+
+            MouseArea {
+                id: folderMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.openFolder()
+            }
+        }
+
         GridView {
             id: grid
-            anchors.fill: parent
+            anchors.top: folderRow.bottom
+            anchors.topMargin: 4
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
             clip: true
             cellWidth: 176
             cellHeight: 103
             cacheBuffer: 4000
             model: root.wallpapers
 
-            // keyboard: arrows/hjkl move, Enter/Space applies, Escape closes
+            // keyboard: arrows/hjkl move, Enter/Space applies, o opens the
+            // folder, Escape closes
             // (handled here: with the grid focused the event doesn't reach
             // Popout's own Escape handler)
             focus: true
@@ -137,6 +198,9 @@ Popout {
                 case Qt.Key_Space:
                     if (currentIndex >= 0)
                         root.apply(root.wallpapers[currentIndex])
+                    break
+                case Qt.Key_O:
+                    root.openFolder()
                     break
                 case Qt.Key_Escape:
                     root.visible = false

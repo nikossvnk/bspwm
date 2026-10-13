@@ -210,7 +210,8 @@ Promote any focused window into a numbered or named "scratchpad slot" you can su
 
 ## THEMING AND LAYOUTS
 
-`Super + Shift + T` opens the wallpaper picker — picking one generates the
+`Super + Shift + T` opens the wallpaper picker (arrows or `hjkl` move, Enter
+applies, `o` opens the wallpaper folder, Escape closes) — picking one generates the
 whole desktop palette (see Appearance & Theming above). The old curated
 theme switcher is retired; every wallpaper is now a theme.
 
