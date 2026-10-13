@@ -17,10 +17,13 @@ Popout {
     property string applyingPath: ""
     property bool randomPending: false
 
-    // re-scan the wallpaper dir on every open, so new files just show up
+    // re-scan the wallpaper dir on every open, so new files just show up;
+    // the grid takes key focus so arrows/Enter work without the mouse
     onVisibleChanged: {
-        if (visible)
+        if (visible) {
             lister.running = true
+            grid.forceActiveFocus()
+        }
     }
 
     function toggle() { visible = !visible }
@@ -114,10 +117,42 @@ Popout {
             cacheBuffer: 4000
             model: root.wallpapers
 
+            // keyboard: arrows/hjkl move, Enter/Space applies, Escape closes
+            // (handled here: with the grid focused the event doesn't reach
+            // Popout's own Escape handler)
+            focus: true
+            keyNavigationWraps: true
+            highlightFollowsCurrentItem: true
+            highlightMoveDuration: 0
+            currentIndex: -1
+            onModelChanged: currentIndex = count > 0 ? 0 : -1
+            Keys.onPressed: event => {
+                switch (event.key) {
+                case Qt.Key_H: moveCurrentIndexLeft(); break
+                case Qt.Key_L: moveCurrentIndexRight(); break
+                case Qt.Key_K: moveCurrentIndexUp(); break
+                case Qt.Key_J: moveCurrentIndexDown(); break
+                case Qt.Key_Return:
+                case Qt.Key_Enter:
+                case Qt.Key_Space:
+                    if (currentIndex >= 0)
+                        root.apply(root.wallpapers[currentIndex])
+                    break
+                case Qt.Key_Escape:
+                    root.visible = false
+                    break
+                default:
+                    event.accepted = false
+                    return
+                }
+                event.accepted = true
+            }
+
             delegate: Item {
                 id: cell
                 required property string modelData
                 readonly property bool busy: root.applyingPath === modelData
+                readonly property bool current: grid.activeFocus && GridView.isCurrentItem
                 width: grid.cellWidth
                 height: grid.cellHeight
 
@@ -141,7 +176,7 @@ Popout {
                         anchors.fill: parent
                         radius: 6
                         color: "transparent"
-                        border.width: cell.busy ? 3 : mouse.containsMouse ? 2 : 0
+                        border.width: cell.busy ? 3 : (mouse.containsMouse || cell.current) ? 2 : 0
                         border.color: cell.busy ? Theme.accent : Qt.alpha(Theme.accent, 0.8)
 
                         SequentialAnimation on opacity {
