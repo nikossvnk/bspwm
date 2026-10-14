@@ -116,6 +116,11 @@ PACKAGES=(
     # fonts
     fonts-recommended fonts-font-awesome fonts-terminus
 
+
+    # gtk + icon themes (butterrepo: prebuilt vinceliuice selections, see deb-builders)
+
+    orchis-gtk-theme-butter colloid-icon-theme-butter
+
     # build deps
     cmake meson ninja-build curl pkg-config wget
 )
