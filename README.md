@@ -118,7 +118,7 @@ sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
 | `qimgv`               | Lightweight image viewer         |
 | `eza`, `fd-find`, etc.| Utilities & enhancements         |
 
-kitty, Nerd Fonts, the GTK and icon themes, LightDM, and the optional-tools menu are installed by [butterscripts](https://justaguy.dev/drew/butterscripts), the install scripts shared by every setup in the collection. picom, rofi, and quickshell come from [butterrepo](https://justaguy.dev/drew/butterrepo), the collection's apt repository.
+kitty, Nerd Fonts, LightDM, and the optional-tools menu are installed by [butterscripts](https://justaguy.dev/drew/butterscripts), the install scripts shared by every setup in the collection. picom, rofi, quickshell, and the GTK and icon themes (`orchis-gtk-theme-butter`, `colloid-icon-theme-butter`) come from [butterrepo](https://justaguy.dev/drew/butterrepo), the collection's apt repository.
 
 ---
 
