@@ -2,13 +2,13 @@
 
 Polybar and the curated theme switcher are replaced by a quickshell-based
 shell where **the wallpaper is the theme** — the same system shipped in
-[openbox-setup](https://justaguy.dev/drew/openbox-setup), vendored here per
+[butterbox](https://justaguy.dev/drew/butterbox), vendored here per
 the cross-WM model. This was actually the reference implementation: built on
 bspwm first, then ported to openbox. The architecture contract lives in
 `bspwm/quickshell/README.md`; the openbox repo's CHANGES.md covers the
 shared design in depth. This file covers what's bspwm-specific.
 
-## Shared with openbox-setup (identical files)
+## Shared with butterbox (identical files)
 
 Bar modules and popups, the wallpaper picker with two-mode palette
 extraction, the network app, weather, notification history, the theming
@@ -64,7 +64,7 @@ repos' quickshell trees shows only the intended WM-specific files.
 
 ## Review focus
 
-Same caveats as openbox-setup (hot-reload rule, Orchis hex coupling,
+Same caveats as butterbox (hot-reload rule, Orchis hex coupling,
 dunst symlink, single-monitor popups, untested wifi-password path) plus:
 
 - `scripts/layout` keeps its state (per-desktop layout + window-set

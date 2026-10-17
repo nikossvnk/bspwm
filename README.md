@@ -6,7 +6,7 @@
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [dwm-setup](https://justaguy.dev/drew/dwm-setup) and [openbox-setup](https://justaguy.dev/drew/openbox-setup).
+The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [dwm-setup](https://justaguy.dev/drew/dwm-setup) and [butterbox](https://justaguy.dev/drew/butterbox).
 
 Starting from a bare machine? [butterknife](https://justaguy.dev/drew/butterknife) installs Debian 13 with this setup picked from a menu. Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection and the [Butterbian](https://butterbian.org) family.
 
