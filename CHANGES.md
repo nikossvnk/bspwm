@@ -2,7 +2,7 @@
 
 Polybar and the curated theme switcher are replaced by a quickshell-based
 shell where **the wallpaper is the theme** — the same system shipped in
-[butterbox](https://justaguy.dev/drew/butterbox), vendored here per
+[butterbox](https://justaguy.dev/butter/openbox), vendored here per
 the cross-WM model. This was actually the reference implementation: built on
 bspwm first, then ported to openbox. The architecture contract lives in
 `bspwm/quickshell/README.md`; the openbox repo's CHANGES.md covers the

@@ -1,16 +1,16 @@
-# bspwm-setup(1)
+# bspwm(1)
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
-![Last Commit](https://img.shields.io/gitea/last-commit/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=flat-square&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
+![Last Commit](https://img.shields.io/gitea/last-commit/butter/bspwm?gitea_url=https://justaguy.dev&style=flat-square&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
 
 A minimal but functional BSPWM rice script for Debian-based systems.  
 Installs all core packages, window manager configs, and themes — ready to go out of the box.
 
-The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [dwm-setup](https://justaguy.dev/drew/dwm-setup) and [butterbox](https://justaguy.dev/drew/butterbox).
+The bar is [quickshell](https://quickshell.org/): tags, media, weather, tray, a command menu, and wallpaper-driven live theming — the same shell that ships with [butterdwm](https://justaguy.dev/butter/dwm) and [butterbox](https://justaguy.dev/butter/openbox).
 
 Starting from a bare machine? [butterknife](https://justaguy.dev/drew/butterknife) installs Debian 13 with this setup picked from a menu. Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection and the [Butterbian](https://butterbian.org) family.
 
-> **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the wallpaper theming? Pages exist for each.
+> **📖 Deep dive: [the wiki](https://justaguy.dev/butter/bspwm/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/butter/bspwm/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the wallpaper theming? Pages exist for each.
 
 ![BSPWM Desktop](screenshots/bspwm-desktop.png)
 
@@ -20,8 +20,8 @@ Starting from a bare machine? [butterknife](https://justaguy.dev/drew/butterknif
 
 ### Quick install
 ```bash
-git clone https://justaguy.dev/drew/bspwm-setup.git
-cd bspwm-setup
+git clone https://justaguy.dev/butter/bspwm.git
+cd bspwm
 chmod +x install.sh
 ./install.sh
 ```
@@ -124,7 +124,7 @@ kitty, Nerd Fonts, LightDM, and the optional-tools menu are installed by [butter
 
 ## WHY THESE PIECES
 
-The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://justaguy.dev/drew/bspwm-setup/wiki/Architecture)**.
+The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://justaguy.dev/butter/bspwm/wiki/Architecture)**.
 
 ---
 
@@ -191,7 +191,7 @@ On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a s
 
 `Super + W` puts the focused window into a tab container; `Super + Shift + W` detaches. Inside a container, `Alt + Tab` cycles tabs, `Alt + 1..0` jumps to a specific tab.
 
-Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Tabs)**.
+Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://justaguy.dev/butter/bspwm/wiki/Tabs)**.
 
 ---
 
@@ -267,13 +267,13 @@ Both roles use kitty:
 
 ## HIDPI
 
-Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
+Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://justaguy.dev/butter/bspwm/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
 
 ---
 
 ## CUSTOMIZATION
 
-Colors are handled by the wallpaper picker (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
+Colors are handled by the wallpaper picker (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/butter/bspwm/wiki/Customization)** — it walks through each config file with examples.
 
 ---
 

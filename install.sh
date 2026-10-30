@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# JustAGuy Linux - BSPWM Setup
-# https://justaguy.dev/drew/bspwm-setup
+# JustAGuy Linux - bspwm
+# https://justaguy.dev/butter/bspwm
 
 set -e
 
