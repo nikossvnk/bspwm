@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# desktop — the twelve desktops are shared by the monitors: `desktop N`
+# shows desktop N on the monitor you're on. Already here: it's focused.
+# Hidden on another monitor: it comes over. Showing on another monitor:
+# the two monitors trade desktops, so nothing goes missing. With one
+# monitor this is just "go to desktop N".
+#
+# usage: desktop <name>    (the super + 1-9, 0, -, = keys and polybar)
+
+d="$1"
+[ -n "$d" ] || { echo "usage: desktop <name>" >&2; exit 1; }
+bspc query -D -d "$d" >/dev/null 2>&1 || exit 1
+
+here=$(bspc query -M -m focused)
+there=$(bspc query -M -d "$d")
+
+if [ "$there" = "$here" ]; then
+    bspc desktop -f "$d"
+elif bspc query -D -d "$d.active" >/dev/null 2>&1; then
+    # showing on the other monitor: swap it with the one shown here
+    bspc desktop focused -s "$d"
+    bspc desktop -f "$d"
+else
+    bspc desktop "$d" -m focused
+    bspc desktop -f "$d"
+fi

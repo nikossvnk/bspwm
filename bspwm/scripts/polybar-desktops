@@ -1,0 +1,47 @@
+#!/bin/sh
+
+# polybar-desktops — polybar's desktops (custom/script, tail): all twelve,
+# always in order, on every monitor's bar, as the desktops are shared
+# (scripts/desktop). The one on this monitor in the accent, underlined
+# while this monitor has the focus; one showing on another monitor in the
+# second color; occupied ones in the text color, empty ones faded, urgent
+# ones on the alert color. Clicking a number brings it to this monitor.
+# Redrawn on every bspwm event; MONITOR comes from polybar-bspwm.
+
+DIR="$HOME/.config/bspwm"
+INI="$DIR/polybar/colors.ini"
+color() { sed -n "s/^$1[[:space:]]*=[[:space:]]*//p" "$INI" | head -n 1; }
+BG=$(color background); FG=$(color foreground)
+PRIMARY=$(color primary); SECONDARY=$(color secondary)
+ALERT=$(color alert); DISABLED=$(color disabled)
+
+mon=${MONITOR:-$(bspc query -M -m focused --names)}
+
+draw() {
+    focused_mon=$(bspc query -M -m focused --names)
+    here=$(bspc query -D -m "$mon" -d .active --names)
+    shown=$(bspc query -D -d .active --names)
+    occupied=$(bspc query -D -d .occupied --names)
+    urgent=$(bspc query -D -d .urgent --names)
+    line=""
+    for d in $(bspc query -D --names | grep -x '[0-9][0-9]*' | sort -n); do
+        if echo "$urgent" | grep -qx "$d"; then
+            look="%{B$ALERT}%{F$BG}"
+        elif [ "$d" = "$here" ] && [ "$mon" = "$focused_mon" ]; then
+            look="%{F$PRIMARY}%{u$PRIMARY}%{+u}"
+        elif [ "$d" = "$here" ]; then
+            look="%{F$PRIMARY}"
+        elif echo "$shown" | grep -qx "$d"; then
+            look="%{F$SECONDARY}"
+        elif echo "$occupied" | grep -qx "$d"; then
+            look="%{F$FG}"
+        else
+            look="%{F$DISABLED}"
+        fi
+        line="$line%{A1:$DIR/scripts/desktop $d:}$look $d %{-u}%{F-}%{B-}%{A}"
+    done
+    echo "$line"
+}
+
+draw
+bspc subscribe report | while read -r _; do draw; done

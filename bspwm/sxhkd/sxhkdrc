@@ -152,22 +152,32 @@ super + shift + {Right,l}
 	bspc node -s east
 
 # === WORKSPACES ===
+# (the twelve are shared: a desktop comes to the monitor you're on, and
+# trades places with the other monitor if that one is showing it)
 
-# Switch to Workspace 1-10
+# Show workspace 1-10 here
 super + {1-9,0}
-	bspc desktop --focus ^{1-9,10}
+	~/.config/bspwm/scripts/desktop {1-9,10}
 
-# Switch to Workspace 11-12
+# Show workspace 11-12 here
 super + {minus,equal}
-	bspc desktop --focus ^{11,12}
+	~/.config/bspwm/scripts/desktop {11,12}
 
-# Move Focused Window to Workspace 1-10
+# Move focused window to workspace 1-10
 super + shift + {1-9,0}
-	bspc node --to-desktop ^{1-9,10}
+	bspc node --to-desktop {1-9,10}
 
-# Move Focused Window to Workspace 11-12
+# Move focused window to workspace 11-12
 super + shift + {minus,equal}
-	bspc node --to-desktop ^{11,12}
+	bspc node --to-desktop {11,12}
+
+# Focus the previous / next monitor
+super + {comma,period}
+	bspc monitor --focus {prev,next}
+
+# Send focused window to the previous / next monitor, and follow it
+super + shift + {comma,period}
+	bspc node --to-monitor {prev,next} --follow
 
 # === WINDOW RESIZE ===
 
