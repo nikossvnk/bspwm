@@ -43,11 +43,13 @@ mark=()
 [ "$row" -ge 0 ] && mark=(-selected-row "$row" -a "$row")
 
 i=$(
-    printf 'Open folder\0icon\x1ffolder-open\n'
-    for img in "${images[@]}"; do
-        name=$(basename "$img")
-        printf '%s\0icon\x1f%s\n' "${name%.*}" "$THUMBS/$name.png"
-    done |
+    {
+        printf 'Open folder\0icon\x1ffolder-open\n'
+        for img in "${images[@]}"; do
+            name=$(basename "$img")
+            printf '%s\0icon\x1f%s\n' "${name%.*}" "$THUMBS/$name.png"
+        done
+    } |
     rofi -dmenu -i -no-custom -format i -show-icons "${mark[@]}" \
         -mesg "Pick a wallpaper: the desktop takes its colors" -theme "$THEME"
 )
