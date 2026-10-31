@@ -41,7 +41,7 @@ for m in $monitors; do
     first=$((first + n))
 done
 
-bspc config border_width			4
+bspc config border_width			2
 bspc config window_gap				8
 
 bspc config split_ratio				0.5
@@ -82,8 +82,14 @@ respawn() {
 respawn lxpolkit
 respawn dunst -config ~/.config/bspwm/dunst/dunstrc
 respawn picom --config ~/.config/bspwm/picom/picom.conf -b
+# open GTK apps follow theme switches through it (~/.xsettingsd)
+respawn xsettingsd
 
-feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png &
+# Wallpaper: the last one picked (scripts/wallpaper-theme records it), else
+# the default
+wp=$(cat "$HOME/.config/bspwm/current-wallpaper" 2>/dev/null)
+[ -f "$wp" ] || wp="$HOME/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png"
+feh --no-fehbg --bg-fill "$wp" &
 
 ## Polybar: one bar per monitor
 ~/.config/bspwm/polybar/polybar-bspwm &

@@ -1,113 +1,44 @@
-@import "colors.rasi"
-
-* {
-    font: "JetBrainsMono Nerd Font 12";  /* Monospace font for alignment */
-}
-
-configuration {
-    show-icons: true;
-    icon-theme: "Papirus";
-    location: 0;
-    display-drun: "Launch:";
-}
+/* The power menu: one row of big buttons under the uptime; the confirm
+   step reuses it with two. */
+@import "shared.rasi"
 
 window {
-    width: 20%;
-    transparency: "real";
-    orientation: vertical;
-    border-color: @border;
-    border-radius: 10px;
+    width: 660px;
 }
 
 mainbox {
-    children: [inputbar, listview];
+    padding: 20px;
+    spacing: 16px;
+    children: [ message, listview ];
 }
 
-// ELEMENT
-// -----------------------------------
-
-element {
-    padding: 4 8;
-    text-color: @fg;
-    background-color: @bg;
-    border-radius: 5px;
-}
-
-element.selected {
-    text-color: @selected-fg;
-    background-color: @accent;
-}
-
-element-text {
-    background-color: inherit;
-    text-color: inherit;
-}
-
-element-icon {
-    size: 16 px;
-    background-color: inherit;
-    padding: 0 6 0 0;
-    alignment: vertical;
-}
-
-element.selected.active {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.alternate.normal {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.alternate.active {
-    background-color: @accent;
-    text-color: @fg;
-}
-
-element.selected.normal {
-    background-color: @accent;
-    text-color: @bg;
-}
-
-element.normal.active {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.normal.normal {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.normal.urgent {
-    background-color: @urgent;
-    text-color: @bg;
+textbox {
+    text-color: @header;
+    horizontal-align: 0.5;
 }
 
 listview {
-    columns: 1;
-    lines: 8;
-    padding: 8 0;
-    fixed-height: true;
-    fixed-columns: true;
-    fixed-lines: true;
-    border: 0 10 6 10;
+    columns: 4;
+    lines: 1;
+    spacing: 12px;
+    layout: vertical;
 }
 
-inputbar {
-    padding: 10 0 0;
-    margin: 0 0 0 0;
+element {
+    padding: 18px 0 14px;
+    spacing: 10px;
+    orientation: vertical;
 }
 
-entry {
-    text-color: @entry-fg;
-    padding: 10 10 0 0;
-    margin: 0 -2 0 0;
+element-icon {
+    size: 32px;
 }
 
-prompt {
-    text-color: @prompt-fg;
-    padding: 10 6 0 10;
-    margin: 0 -2 0 0;
+element-text {
+    horizontal-align: 0.5;
+}
+
+/* the current power profile */
+element normal.active, element alternate.active {
+    text-color: @accent-2;
 }

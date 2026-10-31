@@ -1,112 +1,68 @@
-@import "colors.rasi"
+/* The app launcher: Super+Space. It opens in the middle of the focused
+   monitor, with the wallpaper down the left side; wallpaper.rasi holds the
+   image, written by the theme switcher. */
+@import "shared.rasi"
+@import "wallpaper.rasi"
 
 configuration {
-    show-icons: true;
-    icon-theme: "Papirus";
-    location: 0;
-    font: "JetBrainsMono Nerd Font 12";
-    display-drun: "Launch:";
+    modi: "drun";
+    drun-display-format: "{name}[<span size='small' fgalpha='55%'>  ·  {generic}</span>]";
+    font: "Inter 12";
 }
 
 window {
-    width: 45%;
-    transparency: "real";
-    orientation: vertical;
-    border-color: @accent-2;
-    border-radius: 10px;
+    width: 860px;
 }
 
 mainbox {
-    children: [inputbar, listview];
+    padding: 0;
+    spacing: 0;
+    orientation: horizontal;
+    children: [ imagebox, listbox ];
 }
 
-// ELEMENT
-// -----------------------------------
-
-element {
-    padding: 4 12;
-    text-color: @bg;
-    border-radius: 5px;
+imagebox {
+    width: 300px;
+    expand: false;
+    orientation: vertical;
+    children: [ dummy, textbox-badge ];
 }
 
-element selected {
-    text-color: @selected-fg;
-    background-color: @accent-2;
+dummy {
+    background-color: transparent;
 }
 
-element-text {
-    background-color: inherit;
-    text-color: inherit;
-}
-
-element-icon {
-    size: 16 px;
-    background-color: inherit;
-    padding: 0 6 0 0;
-    alignment: vertical;
-}
-
-element.selected.active {
+textbox-badge {
+    expand: false;
+    margin: 0 16px 16px;
+    padding: 10px 12px;
     background-color: @bg;
-    text-color: @fg;
+    text-color: @accent-2;
+    font: "Inter Bold 12";
+    str: "bspwm";
+    horizontal-align: 0.5;
 }
 
-element.alternate.normal {
-    background-color: @bg;
-    text-color: @fg;
+listbox {
+    padding: 18px;
+    spacing: 14px;
+    orientation: vertical;
+    children: [ inputbar, listview ];
 }
 
-element.alternate.active {
-    background-color: @accent;
-    text-color: @fg;
-}
-
-element.selected.normal {
-    background-color: @accent;
-    text-color: @bg;
-}
-
-element.normal.active {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.normal.normal {
-    background-color: @bg;
-    text-color: @fg;
-}
-
-element.normal.urgent {
-    background-color: @urgent;
-    text-color: @bg;
+entry {
+    placeholder: "Search apps";
 }
 
 listview {
-    columns: 2;
-    lines: 9;
-    padding: 8 0;
-    fixed-height: true;
-    fixed-columns: true;
-    fixed-lines: true;
-    border: 0 10 6 10;
+    lines: 10;
 }
 
-// INPUT BAR
-//------------------------------------------------
-
-entry {
-    text-color: @entry-fg;
-    padding: 10 10 0 0;
-    margin: 0 -2 0 0;
+element {
+    padding: 9px 12px;
+    spacing: 14px;
 }
 
-inputbar {
-    padding: 10 0 0;
-    margin: 0 0 0 0;
-}
-
-prompt {
-    text-color: @prompt-fg;
-    padding: 10 6 0 10;
-    margin: 0 -2 0 0;
+element-icon {
+    size: 28px;
 }

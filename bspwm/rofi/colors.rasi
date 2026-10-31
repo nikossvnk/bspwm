@@ -3,14 +3,14 @@
 * {
     bg:          #0d1117;
     fg:          #d0d7de;
-    accent:      #D29922;
+    accent:      #58a6ff;
     accent-2:    #39c5cf;
-    border:      #D29922;
-    urgent:      #D29922;
+    border:      #58a6ff;
+    urgent:      #f85149;
     selected-fg: #d0d7de;
     entry-fg:    #39c5cf;
-    prompt-fg:   #D29922;
-    header:      #b3e5fc;
+    prompt-fg:   #58a6ff;
+    header:      #bc8cff;
 
     background-color: @bg;
 }

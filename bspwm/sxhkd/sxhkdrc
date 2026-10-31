@@ -2,7 +2,7 @@
 
 # Launch Rofi Application Menu
 super + space
-	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/bspwm/rofi/config.rasi
+	rofi -show drun -theme ~/.config/bspwm/rofi/config.rasi
 
 # Launch Terminal (kitty)
 super + Return
@@ -20,21 +20,13 @@ super + b
 super + shift + b
 	firefox-esr -private-window
 
-# Helium browser
-super + c
-	helium
-
-# Helium browser (incognito)
-super + shift + c
-	helium --incognito
-
 # Show Keybinding Help Script
 super + slash
 	~/.config/bspwm/scripts/help
 
-# Theme Switcher (rofi)
+# Wallpaper picker: the desktop takes its colors from the one picked
 super + shift + t
-	~/.config/bspwm/scripts/thememenu
+	~/.config/bspwm/scripts/wallpapers
 
 # Launch File Manager (Thunar)
 super + f

@@ -1,0 +1,59 @@
+#!/bin/bash
+
+# wallpapers — the wallpaper picker: the images in ~/.config/bspwm/wallpaper
+# as a rofi grid of thumbnails, the current one marked. Picking one hands it
+# to wallpaper-theme, which colors the desktop from it; the first row opens
+# the folder, to add pictures of your own.
+#
+# Thumbnails are made once into ~/.cache/bspwm/thumbs (again when an image
+# changes), so the grid opens at once; a fresh folder takes a few seconds.
+
+set -u
+
+DIR="$HOME/.config/bspwm"
+WALLS="$DIR/wallpaper"
+THUMBS="${XDG_CACHE_HOME:-$HOME/.cache}/bspwm/thumbs"
+THEME="$DIR/rofi/wallpapers.rasi"
+
+mkdir -p "$THUMBS"
+current=$(cat "$DIR/current-wallpaper" 2>/dev/null)
+
+mapfile -t images < <(find "$WALLS" -maxdepth 1 -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort)
+
+# thumbnails missing or older than their image, made a few at a time
+stale=()
+for img in "${images[@]}"; do
+    t="$THUMBS/$(basename "$img").png"
+    [ "$t" -nt "$img" ] || stale+=("$img")
+done
+if [ ${#stale[@]} -gt 0 ]; then
+    notify-send -a "Wallpaper" -t 3000 "Wallpapers" "Making ${#stale[@]} thumbnails…" 2>/dev/null
+    # shellcheck disable=SC2016  # $1 and $2 are the inner sh's, not ours
+    printf '%s\0' "${stale[@]}" | xargs -0 -P 4 -I{} sh -c \
+        'gdk-pixbuf-thumbnailer -s 256 "$1" "$2/$(basename "$1").png" 2>/dev/null' _ {} "$THUMBS"
+fi
+
+# the row of the current wallpaper (the folder row is 0), -1 for none
+row=-1
+for n in "${!images[@]}"; do
+    [ "${images[$n]}" = "$current" ] && row=$((n + 1))
+done
+mark=()
+[ "$row" -ge 0 ] && mark=(-selected-row "$row" -a "$row")
+
+i=$(
+    printf 'Open folder\0icon\x1ffolder-open\n'
+    for img in "${images[@]}"; do
+        name=$(basename "$img")
+        printf '%s\0icon\x1f%s\n' "${name%.*}" "$THUMBS/$name.png"
+    done |
+    rofi -dmenu -i -no-custom -format i -show-icons "${mark[@]}" \
+        -mesg "Pick a wallpaper: the desktop takes its colors" -theme "$THEME"
+)
+[ -n "$i" ] || exit 0
+
+if [ "$i" -eq 0 ]; then
+    exec xdg-open "$WALLS"
+fi
+exec "$DIR/scripts/wallpaper-theme" "${images[$((i - 1))]}"

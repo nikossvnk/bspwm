@@ -1,0 +1,47 @@
+/* The wallpaper picker: a grid of thumbnails, each with its name under
+   it; the current wallpaper in the theme color, the folder to open first. */
+@import "shared.rasi"
+
+window {
+    width: 960px;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}
+
+entry {
+    placeholder: "Search wallpapers";
+}
+
+textbox {
+    text-color: @header;
+}
+
+listview {
+    columns: 4;
+    lines: 3;
+    spacing: 10px;
+    flow: horizontal;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    spacing: 6px;
+}
+
+element-icon {
+    size: 120px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font: "Inter 9";
+}
+
+/* the current wallpaper */
+element normal.active, element alternate.active {
+    text-color: @accent-2;
+}
