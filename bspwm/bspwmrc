@@ -65,6 +65,12 @@ bspc rule -a mpv state=floating layer=normal rectangle=1920x1080+0+0 center=true
 bspc rule -a Pavucontrol state=floating
 bspc rule -a Nwg-look state=floating layer=normal rectangle=1200x900+0+0 center=true
 
+# An app on a workspace of its own: GIMP opens on workspace 9 of the
+# monitor you're on, and you follow it there. Add your own the same way;
+# `xprop WM_CLASS` and a click on the window gives its class (the second
+# name). Restart bspwm (Super + Shift + R) after an edit.
+bspc rule -a Gimp desktop='focused:^9' follow=on
+
 xsetroot -cursor_name left_ptr &
 
 # Restart-safe launches: kill prior instance, wait for it to actually die,
