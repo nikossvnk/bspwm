@@ -25,8 +25,12 @@ super + slash
 	~/.config/bspwm/scripts/help
 
 # Wallpaper picker: the desktop takes its colors from the one picked
-super + shift + t
+super + shift + p
 	~/.config/bspwm/scripts/wallpapers
+
+# Layout menu
+super + shift + t
+	~/.config/bspwm/scripts/layoutmenu
 
 # Launch File Manager (Thunar)
 super + f

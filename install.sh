@@ -254,7 +254,7 @@ if [ ! -f "$WALLPAPER" ]; then
 fi
 if [ -f "$WALLPAPER" ]; then
     "$CONFIG_DIR/scripts/wallpaper-theme" "$WALLPAPER" \
-        || warn "The colors were not applied - pick a wallpaper with Super + Shift + t"
+        || warn "The colors were not applied - pick a wallpaper with Super + Shift + p"
 fi
 
 # Optional tools come last: their menu can reboot, and everything above is
@@ -278,6 +278,6 @@ else
 fi
 echo "2. Press Super + / for keybindings"
 echo "3. Super + Return for terminal, Super + Space for rofi"
-echo "4. Super + Shift + t to pick a wallpaper: the desktop takes its colors"
+echo "4. Super + Shift + p to pick a wallpaper: the desktop takes its colors"
 echo "5. See ~/QUICKSTART-bspwm.md for a quick reference"
 echo "Installation log: $LOG_FILE"

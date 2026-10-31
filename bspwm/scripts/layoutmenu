@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# layoutmenu — the layout menu (Super + Shift + T, or a click on the bar's
+# layout symbol): the nine layouts with their symbols, the focused
+# desktop's current one marked; picking one sets it (scripts/layout).
+
+DIR="$HOME/.config/bspwm"
+THEME="$DIR/rofi/layouts.rasi"
+
+names=(tiled tall rtall wide rwide grid rgrid even monocle)
+labels=("󰕮  Tiled" "󰕴  Tall" "󰯌  Tall, master right" "󰯋  Wide" "󰯋  Wide, master below"
+        "󰕰  Grid" "󰕰  Grid, rotated" "󰕶  Even columns" "󰊓  Monocle")
+
+current=$("$DIR/scripts/layout" get)
+[ "$current" = "-" ] && current=$(bspc query -T -d focused | grep -o '"layout":"[a-z]*"' | head -n 1 | cut -d'"' -f4)
+
+mark=()
+for i in "${!names[@]}"; do
+    [ "${names[$i]}" = "$current" ] && mark=(-selected-row "$i" -a "$i")
+done
+
+i=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -i -no-custom -format i "${mark[@]}" \
+    -mesg "Layout for this desktop" -theme "$THEME")
+[ -n "$i" ] || exit 0
+
+"$DIR/scripts/layout" set "${names[$i]}"
