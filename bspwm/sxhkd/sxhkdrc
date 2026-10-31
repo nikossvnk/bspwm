@@ -175,9 +175,9 @@ super + shift + {minus,equal}
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send focused window to the previous / next monitor, and follow it
+# Send focused window to the previous / next monitor
 super + shift + {comma,period}
-	bspc node --to-monitor {prev,next} --follow
+	bspc node --to-monitor {prev,next}
 
 # === WINDOW RESIZE ===
 
