@@ -30,33 +30,25 @@ if [ ! -e "${XDG_RUNTIME_DIR:-/tmp}/bspwm-screenlayout" ]; then
     [ -x "$HOME/.screenlayout/default.sh" ] && "$HOME/.screenlayout/default.sh"
 fi
 
-# Desktops: twelve, shared by the monitors (scripts/desktop brings one to
-# the monitor you're on). A fresh login puts desktop 2 on the second
-# monitor, 3 on a third, the rest on the first. A restart (Super + Shift +
-# R, or randr-watch after a monitor change) keeps every desktop, its name
-# and its windows: a monitor new to bspwm takes a free one, and a desktop
-# left on an unplugged monitor moves to the others.
-bspc config remove_unplugged_monitors true
-bspc config remove_disabled_monitors true
-first=$(bspc query -M --names | head -n 1)
-if ! bspc query -D --names | grep -qx 1; then
-    i=2
-    for m in $(bspc query -M --names | tail -n +2); do
-        bspc monitor "$m" -d "$i"
-        i=$((i + 1))
-    done
-    bspc monitor "$first" -d 1 $(seq "$i" 12)
-else
-    for m in $(bspc query -M --names); do
-        bspc query -D -m "$m" --names | grep -qx '[0-9][0-9]*' && continue
-        # the lowest numbered desktop not on screen comes here
-        free=$(bspc query -D -d '.!active' --names | grep -x '[0-9][0-9]*' | sort -n | head -n 1)
-        [ -n "$free" ] && bspc desktop "$free" -m "$m"
-        for p in $(bspc query -D -m "$m" --names | grep -vx '[0-9][0-9]*'); do
-            bspc desktop "$p" -r
-        done
-    done
-fi
+# Distribute the 12 desktops evenly across connected monitors (bspwm's
+# monitor order; extras go to the first monitors — 2 monitors: 1-6 / 7-12).
+# One monitor gets all 12. randr-watch restarts bspwm when monitors change,
+# so this runs again for the new layout. Names stay globally unique: polybar, the
+# super+N binds and the layout engine address desktops by name.
+#
+# Prefer a fixed arrangement? Replace this block with explicit lines:
+#   bspc monitor HDMI-1 -d 1 2 3 4 5 6
+#   bspc monitor DP-1   -d 7 8 9 10 11 12
+# (monitor names from `bspc query -M --names`)
+monitors=$(bspc query -M --names)
+mcount=$(printf '%s\n' "$monitors" | wc -l)
+base=$((12 / mcount)); extra=$((12 % mcount)); first=1
+for m in $monitors; do
+    n=$base
+    [ "$extra" -gt 0 ] && { n=$((n + 1)); extra=$((extra - 1)); }
+    bspc monitor "$m" -d $(seq "$first" $((first + n - 1)))
+    first=$((first + n))
+done
 
 bspc config border_width			2
 bspc config window_gap				8
