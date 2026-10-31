@@ -65,7 +65,8 @@ bspc config presel_feedback_color "$ALTBG"
 EOF
 session && sh "$CONFIG_DIR/colors.sh"
 
-# 3. Rofi.
+# 3. Rofi: frames and the picked row in the accent, like the focused
+#    window and the bar; the second color for headers.
 cat > "$CONFIG_DIR/rofi/colors.rasi" <<EOF
 /* Generated from wallpaper: $(basename "$IMG") */
 
@@ -73,7 +74,7 @@ cat > "$CONFIG_DIR/rofi/colors.rasi" <<EOF
     bg:          $BG;
     fg:          $FG;
     accent:      $PRIMARY;
-    accent-2:    $SECONDARY;
+    accent-2:    $PRIMARY;
     border:      $PRIMARY;
     urgent:      $ALERT;
     selected-fg: $FG;

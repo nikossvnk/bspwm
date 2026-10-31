@@ -4,7 +4,7 @@
     bg:          #11121c;
     fg:          #d2cabc;
     accent:      #c4a360;
-    accent-2:    #7679ad;
+    accent-2:    #c4a360;
     border:      #c4a360;
     urgent:      #cb8a86;
     selected-fg: #d2cabc;

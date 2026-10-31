@@ -12,7 +12,8 @@ COLORS="$HOME/.config/bspwm/rofi/colors.rasi"
 
 # the theme's colors (the wallpaper picker rewrites colors.rasi)
 color() { sed -n "s/^[[:space:]]*$1:[[:space:]]*\(#[0-9a-fA-F]\{6\}\).*/\1/p" "$COLORS" 2>/dev/null | head -n 1; }
-ACCENT=$(color accent); ACCENT=${ACCENT:-#feb939}
+# headings in the second color, keys in the accent
+ACCENT=$(color header); ACCENT=${ACCENT:-#feb939}
 KEYS=$(color accent-2); KEYS=${KEYS:-$ACCENT}
 
 # awk marks headings with @NS@; sed turns that into rofi's "can't pick"
