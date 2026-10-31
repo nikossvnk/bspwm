@@ -247,6 +247,10 @@ if [ ! -f "$WALLPAPER" ]; then
         wget -qO "$WALLPAPER" "https://raw.githubusercontent.com/drewgrif/wallpapers/main/$DEFAULT_WALLPAPER" \
             || { rm -f "$WALLPAPER"; warn "could not fetch the default wallpaper ($DEFAULT_WALLPAPER)"; }
     fi
+    # without it, the first wallpaper in the folder: the desktop still
+    # gets its colors
+    [ -f "$WALLPAPER" ] || WALLPAPER=$(find "$CONFIG_DIR/wallpaper" -maxdepth 1 -type f \
+        \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) 2>/dev/null | sort | head -n 1)
 fi
 if [ -f "$WALLPAPER" ]; then
     "$CONFIG_DIR/scripts/wallpaper-theme" "$WALLPAPER" \
