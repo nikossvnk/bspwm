@@ -31,8 +31,8 @@ if [ ! -e "${XDG_RUNTIME_DIR:-/tmp}/bspwm-screenlayout" ]; then
 fi
 
 # Desktops: every monitor has its own 1-12, like dwm's tags. Super + 3 is
-# desktop 3 of the monitor you're on, and a window sent to the other
-# monitor keeps its number there. A monitor new to bspwm (its one desktop
+# desktop 3 of the monitor you're on; a window sent to the other monitor
+# joins the workspace it's showing. A monitor new to bspwm (its one desktop
 # the default "Desktop") gets its twelve; a restart (Super + Shift + R, or
 # randr-watch after a monitor change) leaves the others as they are, and
 # a monitor unplugged hands its desktops to the ones left.

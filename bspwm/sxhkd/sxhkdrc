@@ -174,10 +174,10 @@ super + shift + {minus,equal}
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send focused window to the same workspace on the previous / next monitor,
-# and follow it (from workspace 8 here to workspace 8 there)
+# Send focused window to the previous / next monitor, onto the workspace
+# it's showing (as dwm does), and follow it
 super + shift + {comma,period}
-	i=$(bspc query -D -m focused | grep -nx "$(bspc query -D -d focused)" | cut -d: -f1); bspc node --to-desktop {prev,next}:^"$i" --follow
+	bspc node --to-monitor {prev,next} --follow
 
 # === WINDOW RESIZE ===
 
