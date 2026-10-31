@@ -162,8 +162,7 @@ super + shift + {minus,equal}
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send focused window to the previous / next monitor, onto the workspace
-# it's showing (as dwm does), and follow it
+# Send window to the previous / next monitor's workspace, and follow it
 super + shift + {comma,period}
 	bspc node --to-monitor {prev,next} --follow
 

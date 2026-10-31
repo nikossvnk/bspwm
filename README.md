@@ -1,209 +1,152 @@
-# 🌿 bspwm-setup
+# 🌿 bspwm
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
-![Stars](https://img.shields.io/gitea/stars/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
-![Forks](https://img.shields.io/gitea/forks/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
-![Last Commit](https://img.shields.io/gitea/last-commit/drew/bspwm-setup?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
+![Stars](https://img.shields.io/gitea/stars/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
+![Forks](https://img.shields.io/gitea/forks/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
+![Last Commit](https://img.shields.io/gitea/last-commit/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
 
-A minimal but functional BSPWM rice script for Debian-based systems.  
-Installs all core packages, window manager configs, and themes — ready to go out of the box.
+bspwm for Debian, colored by your wallpaper: bspwm and sxhkd, a polybar along the top, rofi menus, and a wallpaper picker that colors the whole desktop from the picture you choose. No extra shell, so it stays light.
 
 > Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
 
-> **📖 Deep dive: [the wiki](https://justaguy.dev/drew/bspwm-setup/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/drew/bspwm-setup/wiki/Bspwm-Concepts). Want to understand the pieces, the tab tool, the scratchpad system, the theme switcher? Pages exist for each.
+> **📖 Deep dive: [the wiki](https://justaguy.dev/butter/bspwm/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/butter/bspwm/wiki/Bspwm-Concepts). The pieces, the layouts, the tab tool, the scratchpads and the wallpaper colors each have a page.
 
-![BSPWM Desktop](screenshots/bspwm-desktop_wide.png)
+![bspwm](screenshots/bspwm-desktop_wide.png)
 
 ---
 
 ## 🚀 Installation
 
-### Quick Install
 ```bash
-git clone https://justaguy.dev/drew/bspwm-setup.git
-cd bspwm-setup
+git clone https://justaguy.dev/butter/bspwm.git
+cd bspwm
 chmod +x install.sh
 ./install.sh
 ```
 
-> ⚠️ **XLibre users:** This script installs `xorg` as part of its core packages, which will replace [XLibre](https://x11libre.net/) if you've installed it. Remove `xorg` from `PACKAGES_CORE` in `install.sh` before running, or use `--only-config` to skip package installation entirely.
+> ⚠️ **XLibre users:** This script installs `xorg` as part of its core packages, which will replace [XLibre](https://x11libre.net/) if you've installed it. Remove `xorg` from `PACKAGES` in `install.sh` before running, or use `--only-config` to skip package installation entirely.
 
-### Installation Options
-
-The installer supports the following options:
+This needs **Debian 13 (trixie)** with `sudo` access. Ubuntu isn't supported.
 
 ```bash
 ./install.sh [OPTIONS]
 
 Options:
-  --only-config      Only copy config files (skip packages and external tools)
-  --help             Show help message
+  --only-config       Only copy config files (skip packages and external tools)
+  --help              Show usage information
 ```
 
-**Features:**
-- **Streamlined installation**: Simpler, more reliable installation process
-- **Better error handling**: Installation fails fast on errors to prevent partial setups
+**After install, it's yours.** This setup is a starting point, not a setup that updates itself: change anything in `~/.config/bspwm` as you like. Running `./install.sh` again replaces that folder; answer `y` at the prompt to keep the old one as `~/.config/bspwm.bak.<number>`, then copy your changes back from it. Your wallpapers and the one you picked last are kept either way.
 
-**Package Installation:** Packages are installed in logical groups (core, UI, file manager, audio, utilities, terminal, fonts) for better organization.
-
-### Distribution-Agnostic Installation
-
-<details>
-<summary><strong>⚠️ UNSUPPORTED: Instructions for other distributions (click to expand)</strong></summary>
-
-**IMPORTANT:** These instructions are provided as-is for advanced users. Non-Debian distributions are **NOT officially supported**. Package names and availability may vary. Use at your own risk.
-
-**Arch Linux:**
-```bash
-# Install dependencies (package names may differ)
-sudo pacman -S bspwm sxhkd polybar rofi dunst picom thunar \
-  xorg-xbacklight pamixer pavucontrol feh flameshot firefox \
-  network-manager-applet xfce4-power-manager ttf-font-awesome
-
-# Copy configuration files
-./install.sh --only-config
-```
-
-**Fedora:**
-```bash
-# Install dependencies (package names may differ)
-sudo dnf install bspwm sxhkd polybar rofi dunst picom thunar \
-  xbacklight pamixer pavucontrol feh flameshot firefox \
-  network-manager-applet xfce4-power-manager fontawesome-fonts
-
-# Copy configuration files
-./install.sh --only-config
-```
-
-**openSUSE:**
-```bash
-# Install dependencies (package names may differ)
-sudo zypper install bspwm sxhkd polybar rofi dunst picom thunar \
-  xbacklight pamixer pavucontrol feh flameshot firefox \
-  NetworkManager-applet xfce4-power-manager fontawesome-fonts
-
-# Copy configuration files
-./install.sh --only-config
-```
-
-</details>
-
-### Advanced Usage Examples
-
-```bash
-# Update only configuration files (useful for non-Debian systems)
-./install.sh --only-config
-```
-
-**Note:** The script can be run from any location - it automatically detects its directory.
+On a minimal Debian with no login screen yet, reboot when the installer finishes (it says so), then pick **bspwm** at the login screen.
 
 ---
 
 ## 📦 What It Installs
 
-| Component             | Purpose                          |
-|------------------------|----------------------------------|
-| `bspwm`               | Tiling window manager            |
-| `sxhkd`               | Hotkey daemon                    |
-| `picom` `(yshui)`     | Compositor for transparency      |
-| `polybar`             | Status bar                       |
-| `rofi`                | Application launcher             |
-| `dunst`               | Notifications                    |
-| `kitty`               | Terminal emulator (main)         |
-| `tabbed`              | Embedded tabbing for X apps      |
-| `firefox-esr`         | Default web browser              |
-| `thunar` + plugins    | File manager                     |
-| `pipewire`            | Audio handling                   |
-| `flameshot`           | Screenshot tool                  |
-| `qimgv`               | Lightweight image viewer         |
-| `eza`, `fd-find`, etc.| Utilities & enhancements         |
+| Component              | Purpose                                      |
+|------------------------|----------------------------------------------|
+| `bspwm`, `sxhkd`       | Tiling window manager and its keys           |
+| `polybar`              | The bar, one per monitor                     |
+| `picom` (yshui)        | Compositor: rounded corners, shadows, fades  |
+| `rofi`                 | Launcher, wallpaper picker, layout menu, power menu, keybind help |
+| `butterpal`            | Makes a palette from the wallpaper (butterrepo) |
+| `dunst`                | Notifications                                |
+| `kitty`                | Terminal emulator                            |
+| `tabbed` + `bspwm-tabs`| Tabs for any X window (built here)           |
+| `thunar` + plugins     | File manager                                 |
+| `firefox-esr`          | Web browser                                  |
+| `feh`                  | Wallpaper                                    |
+| `xsettingsd`, `nwg-look` | Live GTK theme changes, GTK settings       |
+| `network-manager-gnome`| Network tray icon                            |
+| `lxpolkit`             | Password prompts for admin tasks             |
+| `flameshot`            | Screenshots                                  |
+| `pamixer`, `pavucontrol`, `pulsemixer` | Volume keys, mixer, scratchpad mixer |
+| `brightnessctl`        | Brightness keys                              |
+| `arandr`               | Arrange monitors                             |
+| `gsimplecal`           | The calendar behind the bar's date           |
+| `butterview`           | Image viewer                                 |
+| `lightdm`              | Login screen                                 |
+| Orchis, Colloid        | GTK and icon themes (butterrepo)             |
+| Nerd Fonts, Inter      | Fonts with icons, and the menus' font        |
+
+An optional tools menu at the end offers browsers, editors and more.
 
 ---
 
-## 🤔 Why These Pieces?
+## 🎨 Colored by Your Wallpaper
 
-The full rationale for each component (and why this stack over alternatives like mako/i3blocks/dmenu-only) lives in the wiki's **[Architecture page](https://justaguy.dev/drew/bspwm-setup/wiki/Architecture)**.
+`Super + Shift + p` opens the wallpaper picker: a grid of your wallpapers, the current one marked, and a row to open the folder and add your own. Pick one and [butterpal](https://justaguy.dev/drew/butterpal) makes a palette from it, and the whole desktop takes it on: polybar, the window borders, rofi, dunst, kitty's colors, GTK (Orchis, recolored) and the icon folders (the Colloid color nearest the wallpaper's). It takes under a second.
 
----
+The default wallpaper is `bspwm-tiles-sunset`, so a fresh install comes up in its gold and navy. Wallpapers live in `~/.config/bspwm/wallpaper`; the [Themes wiki page](https://justaguy.dev/butter/bspwm/wiki/Themes) covers what gets written where.
 
-## 🎨 Appearance & Theming
-
-- Minimal theme with custom wallpapers
-- Polybar with optimized layout: system info (left), workspaces (center), controls (right)
-- Enhanced polybar with multiple font support (Roboto Mono, FontAwesome, Hack Nerd Font)
-- Dunst, rofi, and GTK themes preconfigured
-- Wallpapers stored in `~/.config/bspwm/wallpaper`
-- GTK Theme: [Orchis](https://github.com/vinceliuice/Orchis-theme)
-- Icon Theme: [Colloid](https://github.com/vinceliuice/Colloid-icon-theme)
+- **GTK Theme:** [Orchis](https://github.com/vinceliuice/Orchis-theme)
+- **Icon Theme:** [Colloid](https://github.com/vinceliuice/Colloid-icon-theme)
 
 > 💡 _Special thanks to [vinceliuice](https://github.com/vinceliuice) for the excellent GTK and icon themes._
 
 ---
 
+## 🧭 The Bar
+
+- **Left:** the Debian swirl opens the app launcher. This monitor's workspaces: an empty one is a dot, one with windows shows its number, the current one is in the accent and underlined. The layout as a symbol: click it for the layout menu, scroll over it to step through. Then the window title.
+- **Right:** what's playing (only while something plays), volume (right-click for the mixer), brightness and battery on laptops, and one icon that unfolds CPU, memory and disk. Then the date (click for a calendar), the time, the tray and the power menu.
+
+The bar floats in line with the window gaps, rounded like the windows, framed at the same 3px. It's all in `~/.config/bspwm/polybar/config.ini`.
+
+---
+
 ## 🔑 Keybindings Overview
 
-| Key Combo              | Action                                |
+`Super + /` opens every keybind in rofi, read from `sxhkdrc` each time, so a key you add there shows up.
+
+| Shortcut               | Action                                |
 |------------------------|----------------------------------------|
-| `Super + Enter`        | Launch terminal (kitty)                |
-| `Super + Shift + Enter`| Toggle scratchpad terminal             |
-| `Super + Space`        | Launch rofi                            |
-| `Super + Q`            | Close focused window                   |
-| `Super + /`            | Help via keybind viewer                |
-| `Super + T`            | Cycle desktop layout                   |
-| `Super + B`            | Launch Firefox                         |
-| `Super + Shift + B`    | Launch Firefox (private window)        |
-| `Super + F`            | Launch file manager (Thunar)           |
-| `Super + E`            | Launch text editor (Geany)             |
-| `Super + G`            | Launch GIMP                            |
-| `Super + D`            | Launch Discord                         |
-| `Super + O`            | Launch OBS                             |
-| `Super + Shift + R`    | Restart bspwm                          |
-| `Super + Shift + T`    | Theme switcher (rofi)                  |
-| `Super + 1-0, -, =`    | Switch to workspace 1-12               |
-| `Super + Shift + 1-0, -, =` | Move window to workspace 1-12     |
-| `Super + Alt + 1-3`    | Toggle scratchpad slot 1-3 (see below) |
-| `Super + Alt + A`      | Toggle "audio" named scratchpad        |
-| `Super + Alt + N`      | Toggle "notes" named scratchpad        |
-
-Keybindings are configured via:
-
-- `~/.config/bspwm/sxhkd/sxhkdrc`
-- `~/.config/bspwm/scripts/help` (run manually or with `Super + /`)
-
-On first login, a welcome notification points to `~/QUICKSTART-bspwm.md` — a short cheat sheet you can delete when you're comfortable.
-
-> **Note:** sxhkd only reliably binds keys in the `a-z` / standard ASCII range. If you use a non-US keyboard layout (German, French, Russian, Japanese, etc.), bindings that involve characters outside that range may not fire. You'll need to rework the relevant `sxhkdrc` entries to use keysyms that exist on your layout, or remove them.
-
----
-
-## 📑 Tab Management
-
-`Super + W` puts the focused window into a tab container; `Super + Shift + W` detaches. Inside a container, `Alt + Tab` cycles tabs, `Alt + 1..0` jumps to a specific tab.
-
-Built on the suckless `tabbed` tool with a small C reparenting helper (`bspwm-tabs`). Deep dive — including the libX11 internals, theming, and troubleshooting — on **[the Tabs wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Tabs)**.
+| `Super + Return`       | Terminal (kitty)                      |
+| `Super + Space`        | App launcher                          |
+| `Super + /`            | Keybind help                          |
+| `Super + Shift + p`    | Wallpaper picker                      |
+| `Super + Shift + t`    | Layout menu                           |
+| `Super + x`            | Power menu                            |
+| `Super + q`            | Close window                          |
+| `Super + b` / `Super + Shift + b` | Firefox / private window   |
+| `Super + f`            | File manager                          |
+| `Super + Arrows` / `h j k l` | Focus a window                  |
+| `Super + Shift + Arrows` / `h j k l` | Swap the window         |
+| `Super + Ctrl + Arrows` / `h j k l` | Resize the window        |
+| `Super + Ctrl + =`     | Even out window sizes                 |
+| `Super + i` / `Super + Shift + i` | Rotate the window's pair   |
+| `Super + t`            | Next layout                           |
+| `Super + w` / `Super + Shift + w` | Tab attach / detach        |
+| `Super + Shift + Space`| Float                                 |
+| `Super + Shift + f`    | Fullscreen                            |
+| `Super + Shift + Return` | Drop-down terminal                  |
+| `Super + Alt + 1-3`, `a`, `n` | Scratchpad slots (any window)  |
+| `Super + 1-9, 0, -, =` | Workspace 1-12 of this monitor        |
+| `Super + Shift + 1-9, 0, -, =` | Move window there, and follow |
+| `Super + ,` / `Super + .` | Focus the previous / next monitor  |
+| `Super + Shift + ,` / `Super + Shift + .` | Send window to that monitor, and follow |
+| `Super + s` / `Super + Shift + s` | Screenshot (full / region) |
+| `Super + F10/F11/F12`  | Mute / volume down / volume up        |
+| `Super + Escape`       | Reload the keys (sxhkd)               |
+| `Super + Shift + r`    | Restart bspwm                         |
+| `Super + Shift + q`    | Log out                               |
 
 ---
 
-## 📥 Scratchpad Promotion
+## 🖥️ Layouts and Monitors
 
-Promote any focused window into a numbered or named "scratchpad slot" you can summon and dismiss with a keybinding — inspired by dwm's `scratchtagwins` patch and i3's `move scratchpad`.
+`Super + Shift + t` (or a click on the bar's layout symbol) opens the layout menu: tiled, tall, tall with the master right, wide, wide with the master below, grid, grid rotated, even columns, monocle. `Super + t` steps through them. Each desktop keeps its own.
 
-| Key Combo                       | Action                                            |
-|---------------------------------|---------------------------------------------------|
-| `Super + Alt + {1,2,3}`         | Slot 1/2/3: add focused window if empty, else toggle |
-| `Super + Alt + Shift + {1,2,3}` | Release slot 1/2/3                                |
-| `Super + Alt + A`               | Named slot "audio"                                |
-| `Super + Alt + N`               | Named slot "notes"                                |
+Every monitor has its own workspaces 1-12, like dwm's tags: `Super + 3` is workspace 3 of the monitor you're on. `Super + ,` and `Super + .` move between monitors; with Shift, the window goes along onto the workspace the other monitor is showing. A monitor plugged in after login switches on to the right of the others and bspwm restarts on the new layout, windows kept. Arrange monitors with `arandr` and save the layout as `~/.screenlayout/default.sh` (Layout → Save As): it is applied at every login.
 
 ---
 
-## 🎨 Theme Switcher
+## 📑 Tabs and Scratchpads
 
-`Super + Shift + T` opens a rofi menu of available themes. Each theme swaps the bspwm border colors, polybar palette, rofi palette, dunst notification colors, kitty color scheme, GTK theme + icons, and wallpaper.
+`Super + w` puts the focused window into a tab container; `Super + Shift + w` detaches it. Inside a container, `Alt + Tab` cycles tabs. Built on suckless `tabbed` with a small C helper, `bspwm-tabs` — the [Tabs wiki page](https://justaguy.dev/butter/bspwm/wiki/Tabs) has the details.
 
-Shipped themes: Catppuccin, Doom One, Dracula, Everforest, GitHub Dark (default), Gruvbox, Kanagawa, Monokai, Moonfly, Nord, Retro, Rose Pine Moon.
-
-See [the Themes wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Themes) for how it works, how to add a theme, or how to extend what the switcher touches.
+`Super + Alt + 1`, `2`, `3`, `a` (audio) and `n` (notes) turn any focused window into a scratchpad you can summon and dismiss; with Shift on the numbers, the slot is released. See the [Scratchpad wiki page](https://justaguy.dev/butter/bspwm/wiki/Scratchpad).
 
 ---
 
@@ -211,54 +154,38 @@ See [the Themes wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Themes) fo
 
 ```
 ~/.config/bspwm/
-├── bspwmrc                # Main bspwm config
-├── sxhkd/
-│   └── sxhkdrc            # Keybinding configuration
-├── colors.sh              # Active bspwm border colors (sourced by bspwmrc; theme-managed)
+├── bspwmrc                  # Startup, desktops, gaps, window rules
+├── sxhkd/sxhkdrc            # Every key
+├── colors.sh                # Window border colors (written by the wallpaper picker)
+├── current-wallpaper        # The wallpaper picked last
 ├── polybar/
-│   ├── config.ini
-│   └── colors.ini         # Active polybar palette (theme-managed)
-├── dunst/
-│   └── dunstrc            # Color values theme-managed via sed
-├── rofi/
-│   ├── config.rasi
-│   ├── power.rasi
-│   ├── keybinds.rasi
-│   └── colors.rasi        # Active rofi palette (@imported by the above; theme-managed)
-├── scripts/
-│   ├── changevolume
-│   ├── help
-│   ├── power
-│   ├── scratchpad
-│   ├── scratchpad-promote
-│   └── thememenu          # Theme switcher (rofi)
-├── themes/
-│   └── <name>/            # Per-theme colors.{sh,ini,rasi} + theme.conf manifest
-├── bspwm-tabs/
-│   └── (tab manager source, built during install)
-├── tabbed/
-│   └── (tabbed source and config)
-├── wallpaper/
-│   └── (wallpaper images)
+│   ├── config.ini           # The bar
+│   ├── colors.ini           # Its colors (written by the wallpaper picker)
+│   └── polybar-bspwm        # Starts one bar per monitor
+├── rofi/                    # The menus, sharing one look (shared.rasi)
+├── dunst/dunstrc            # Notifications (colors written by the wallpaper picker)
+├── picom/picom.conf         # Compositor: 10px corners, shadows
+├── kitty/                   # The session's own kitty config, ~/.config/kitty is left alone
+├── tabbed/, bspwm-tabs/     # The tab tool's sources (built by the installer)
+├── wallpaper/               # Wallpapers
+└── scripts/
+    ├── wallpapers           # The wallpaper picker
+    ├── wallpaper-theme      # Colors the desktop from a wallpaper
+    ├── layout, layoutmenu   # The layout engine and its menu
+    ├── polybar-*            # The bar's layout symbol, now playing, stats toggle
+    ├── randr-watch          # Switches on a monitor plugged in after login
+    ├── scratchpad*          # The drop-down terminal and scratchpad slots
+    ├── help, power          # Keybind help, power menu
+    └── changevolume         # Volume keys with a notification
 ```
 
-### Terminal Configuration
-
-Both roles use kitty:
-- **Main terminal** (`Super + Enter`): kitty
-- **Scratchpad terminal** (`Super + Shift + Enter`): a class-tagged kitty window
+Window rules are in `bspwmrc`; GIMP opening on workspace 9 is there as an example to copy.
 
 ---
 
 ## 🔍 HiDPI / 4K Displays
 
-Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough — 200% vs 150%, GTK/Qt/cursor, the bar — on the **[Troubleshooting wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
-
----
-
-## 🎨 Customization
-
-Colors are handled by the theme switcher (`Super + Shift + T`). For layout, fonts, gaps, keybindings, and other non-color tweaks, see the **[Customization wiki page](https://justaguy.dev/drew/bspwm-setup/wiki/Customization)** — it walks through each config file with examples.
+Tiny type on a 4K screen? There's no single scaling knob — each toolkit (X fonts, GTK, Qt, the cursor) has to be told separately. `bspwmrc` ships a commented **HiDPI block** at the top; uncomment it and restart bspwm (`Super + Shift + R`). Full walkthrough on the **[Troubleshooting wiki page](https://justaguy.dev/butter/bspwm/wiki/Troubleshooting)** under *HiDPI / 4K displays*.
 
 ---
 
@@ -291,4 +218,3 @@ GPL-2.0 - See [LICENSE](LICENSE) for details.
 ---
 
 Made with butter by JustAGuyLinux
-
