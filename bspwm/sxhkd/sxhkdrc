@@ -163,21 +163,22 @@ super + {1-9,0}
 super + {minus,equal}
 	~/.config/bspwm/scripts/desktop {11,12}
 
-# Move focused window to workspace 1-10
+# Move focused window to workspace 1-10, and follow it (the workspace
+# comes to this monitor with it)
 super + shift + {1-9,0}
-	bspc node --to-desktop {1-9,10}
+	bspc node --to-desktop {1-9,10}; ~/.config/bspwm/scripts/desktop {1-9,10}
 
-# Move focused window to workspace 11-12
+# Move focused window to workspace 11-12, and follow it
 super + shift + {minus,equal}
-	bspc node --to-desktop {11,12}
+	bspc node --to-desktop {11,12}; ~/.config/bspwm/scripts/desktop {11,12}
 
 # Focus the previous / next monitor
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send focused window to the previous / next monitor
+# Send focused window to the previous / next monitor, and follow it
 super + shift + {comma,period}
-	bspc node --to-monitor {prev,next}
+	bspc node --to-monitor {prev,next} --follow
 
 # === WINDOW RESIZE ===
 
