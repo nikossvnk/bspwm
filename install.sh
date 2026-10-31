@@ -35,7 +35,7 @@ CONFIG_DIR="$HOME/.config/bspwm"
 TEMP_DIR="/tmp/bspwm_$$"
 LOG_FILE="$HOME/bspwm-install.log"
 BUTTER_RAW="https://justaguy.dev/drew/butterscripts/raw/branch/main"
-DEFAULT_WALLPAPER=wallhaven-218x7m_3440x1440.png
+DEFAULT_WALLPAPER=bspwm-tiles-sunset.png
 
 # Logging and cleanup
 exec > >(tee -a "$LOG_FILE") 2>&1

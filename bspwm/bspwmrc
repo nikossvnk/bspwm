@@ -97,7 +97,7 @@ respawn xsettingsd
 # Wallpaper: the last one picked (scripts/wallpaper-theme records it), else
 # the default
 wp=$(cat "$HOME/.config/bspwm/current-wallpaper" 2>/dev/null)
-[ -f "$wp" ] || wp="$HOME/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png"
+[ -f "$wp" ] || wp="$HOME/.config/bspwm/wallpaper/bspwm-tiles-sunset.png"
 feh --no-fehbg --bg-fill "$wp" &
 
 ## Polybar: one bar per monitor

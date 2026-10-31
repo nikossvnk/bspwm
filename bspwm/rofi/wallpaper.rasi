@@ -1,4 +1,4 @@
 /* Written by the theme switcher: the launcher's image */
 imagebox {
-    background-image: url("~/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png", height);
+    background-image: url("~/.config/bspwm/wallpaper/bspwm-tiles-sunset.png", height);
 }
