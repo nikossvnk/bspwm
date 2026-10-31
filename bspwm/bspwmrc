@@ -17,7 +17,29 @@
 # export XCURSOR_SIZE=48
 # ──────────────────────────────────────────────────────────────────────
 
-bspc monitor -d 1 2 3 4 5 6 7 8 9 10 11 12
+# Session-local kitty config: every kitty launched in this session (sxhkd,
+# scratchpads, rofi) uses the bspwm-dir copy, and the theme switcher writes
+# its colors there, so ~/.config/kitty stays as other desktops left it.
+export KITTY_CONFIG_DIRECTORY="$HOME/.config/bspwm/kitty"
+
+# Distribute the 12 desktops evenly across connected monitors (bspwm's
+# monitor order; extras go to the first monitors — 2 monitors: 1-6 / 7-12).
+# One monitor gets all 12. Names stay globally unique: polybar, the
+# super+N binds and the layout engine address desktops by name.
+#
+# Prefer a fixed arrangement? Replace this block with explicit lines:
+#   bspc monitor HDMI-1 -d 1 2 3 4 5 6
+#   bspc monitor DP-1   -d 7 8 9 10 11 12
+# (monitor names from `bspc query -M --names`)
+monitors=$(bspc query -M --names)
+mcount=$(printf '%s\n' "$monitors" | wc -l)
+base=$((12 / mcount)); extra=$((12 % mcount)); first=1
+for m in $monitors; do
+    n=$base
+    [ "$extra" -gt 0 ] && { n=$((n + 1)); extra=$((extra - 1)); }
+    bspc monitor "$m" -d $(seq "$first" $((first + n - 1)))
+    first=$((first + n))
+done
 
 bspc config border_width			4
 bspc config window_gap				8
@@ -63,8 +85,13 @@ respawn picom --config ~/.config/bspwm/picom/picom.conf -b
 
 feh --bg-fill ~/.config/bspwm/wallpaper/wallhaven-218x7m_3440x1440.png &
 
-## Polybar or tint
+## Polybar: one bar per monitor
 ~/.config/bspwm/polybar/polybar-bspwm &
+
+# Layout engine daemon — reflows desktops with a custom layout when their
+# window set changes. Exits immediately when no custom layout is active
+# (zero standing processes), and flock-guarded, so `bspc wm -r` is safe.
+"$HOME/.config/bspwm/scripts/layout" daemon &
 
 ## apps for systray if enabled
 # volumeicon &
