@@ -1,4 +1,4 @@
-/* Written by the theme switcher: the launcher's image */
+/* Written by the wallpaper picker: the launcher's image */
 imagebox {
     background-image: url("~/.config/bspwm/wallpaper/bspwm-tiles-sunset.png", height);
 }

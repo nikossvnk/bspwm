@@ -3,7 +3,7 @@
 # changevolume - volume control with on-screen notification.
 # Uses dunst's `progress_bar = true` rendering via the int:value hint so the
 # bar responds to per-theme `progress_bar_*` settings (height, frame width,
-# colors). Pairs with the theme switcher.
+# colors). Its colors follow the wallpaper picker.
 #
 # Usage: changevolume {up|down|mute}
 

@@ -1,0 +1,14 @@
+#!/bin/sh
+
+# polybar-media — what's playing, for polybar (custom/script, tail): the
+# title and artist while a player plays, nothing otherwise, so the module
+# disappears. Follows playerctl, so it changes with the track.
+
+playerctl --follow metadata --format '{{status}}	{{trunc(title, 36)}}	{{trunc(artist, 24)}}' 2>/dev/null |
+    while IFS='	' read -r status title artist; do
+        if [ "$status" = Playing ] && [ -n "$title" ]; then
+            echo "󰎆 $title${artist:+ · $artist}"
+        else
+            echo ""
+        fi
+    done

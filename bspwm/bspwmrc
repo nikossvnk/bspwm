@@ -18,7 +18,7 @@
 # ──────────────────────────────────────────────────────────────────────
 
 # Session-local kitty config: every kitty launched in this session (sxhkd,
-# scratchpads, rofi) uses the bspwm-dir copy, and the theme switcher writes
+# scratchpads, rofi) uses the bspwm-dir copy, and the wallpaper picker writes
 # its colors there, so ~/.config/kitty stays as other desktops left it.
 export KITTY_CONFIG_DIRECTORY="$HOME/.config/bspwm/kitty"
 
@@ -51,7 +51,7 @@ bspc config focus_follows_pointer	true
 bspc config borderless_monocle		true
 bspc config gapless_monocle			true
 
-# Colors are sourced from colors.sh — owned by the theme switcher.
+# Border colors are sourced from colors.sh — written by the wallpaper picker.
 . "$HOME/.config/bspwm/colors.sh"
 
 # bspc rule -a "*" split_dir=east
@@ -104,9 +104,8 @@ feh --no-fehbg --bg-fill "$wp" &
 # (zero standing processes), and flock-guarded, so `bspc wm -r` is safe.
 "$HOME/.config/bspwm/scripts/layout" daemon &
 
-## apps for systray if enabled
-# volumeicon &
-# nm-applet &
+## the network applet in polybar's tray
+pgrep -u "$(id -u)" -x nm-applet >/dev/null || nm-applet &
 # (re)load sxhkd for keybinds
 if hash sxhkd >/dev/null 2>&1; then
 	pkill sxhkd

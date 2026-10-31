@@ -35,12 +35,17 @@ shift 8  # $1..$16 are now the ANSI terminal colors
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/wallpaper-theme.lock"
 flock -w 60 9 || echo "wallpaper-theme: lock timeout, proceeding unlocked" >&2
 
-# 1. Polybar's palette (polybar/config.ini includes it).
+# 1. Polybar's palette (polybar/config.ini includes it), with a faded text
+#    color for the date, as polybar can't fade one itself.
+FGDIM=$(awk -v a="$FG" -v b="$BG" 'function hx(s, i) { return index("0123456789abcdef", tolower(substr(s, i, 1))) - 1 }
+    function ch(s, o) { return hx(s, o) * 16 + hx(s, o + 1) }
+    BEGIN { r = 0.6; printf "#%02x%02x%02x", ch(a,2)*r + ch(b,2)*(1-r) + 0.5, ch(a,4)*r + ch(b,4)*(1-r) + 0.5, ch(a,6)*r + ch(b,6)*(1-r) + 0.5 }')
 cat > "$CONFIG_DIR/polybar/colors.ini" <<EOF
 [colors]
 background = $BG
 background-alt = $ALTBG
 foreground = $FG
+foreground-dim = $FGDIM
 primary = $PRIMARY
 secondary = $SECONDARY
 alert = $ALERT

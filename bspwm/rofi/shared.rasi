@@ -1,6 +1,7 @@
-/* The look every rofi menu here shares: square, a 2px border in the
-   theme color, Inter, rows that fill with the theme color when picked.
-   The colors come from colors.rasi, which the theme switcher swaps. */
+/* The look every rofi menu here shares: rounded like the windows (picom's
+   10px), a 2px border in the theme color, Inter, rows that fill with the
+   theme color when picked. The colors come from colors.rasi, which the
+   wallpaper picker writes. */
 @import "colors.rasi"
 
 configuration {
@@ -15,7 +16,7 @@ configuration {
 window {
     border: 2px;
     border-color: @accent-2;
-    border-radius: 0;
+    border-radius: 10px;
 }
 
 mainbox {
@@ -28,6 +29,7 @@ inputbar {
     spacing: 10px;
     border: 2px;
     border-color: @accent-2;
+    border-radius: 6px;
     children: [ icon-search, entry ];
 }
 

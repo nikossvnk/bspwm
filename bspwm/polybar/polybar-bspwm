@@ -1,16 +1,27 @@
-#!/usr/bin/env sh
-# Terminate already running bar instances
+#!/bin/sh
+# polybar-bspwm — (re)start polybar: one bar per monitor, the primary first
+# so it claims the tray (only one can exist; the others' stays empty).
+# A machine with a battery gets the laptop bar (brightness and battery
+# too), the modules named after what it has.
+
+config="$HOME/.config/bspwm/polybar/config.ini"
+
 killall -q polybar
-# Wait until the processes have been shut down
-# while pgrep -x polybar >/dev/null; do sleep 1; done
-# Launch one bar per monitor. The primary goes first so it claims the
-# tray (only one can exist; the tray module on the others stays empty).
-config=~/.config/bspwm/polybar/config.ini
+while pgrep -u "$(id -u)" -x polybar >/dev/null; do sleep 0.1; done
+
+BACKLIGHT_CARD="" BATTERY="" ADAPTER=""
+for f in /sys/class/backlight/*; do [ -e "$f" ] && { BACKLIGHT_CARD=${f##*/}; break; }; done
+for f in /sys/class/power_supply/BAT*; do [ -e "$f" ] && { BATTERY=${f##*/}; break; }; done
+for f in /sys/class/power_supply/AC* /sys/class/power_supply/ADP*; do [ -e "$f" ] && { ADAPTER=${f##*/}; break; }; done
+export BACKLIGHT_CARD BATTERY ADAPTER
+bar=main
+[ -n "$BATTERY" ] && bar=laptop
+
 monitors=$(polybar -m | cut -d: -f1)
 primary=$(polybar -m | awk -F: '/\(primary\)/ {print $1; exit}')
 [ -n "$primary" ] || primary=$(echo "$monitors" | head -n 1)
-MONITOR=$primary polybar -c "$config" &
+MONITOR=$primary polybar -c "$config" "$bar" >/dev/null 2>&1 &
 for m in $monitors; do
     [ "$m" = "$primary" ] && continue
-    MONITOR=$m polybar -c "$config" &
+    MONITOR=$m polybar -c "$config" "$bar" >/dev/null 2>&1 &
 done

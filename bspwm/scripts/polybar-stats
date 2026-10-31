@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# polybar-stats — the stats icon's click: show or hide cpu, memory and disk
+# on the bars (polybar's module_toggle over polybar-msg)
+
+for m in cpu memory disk; do
+    polybar-msg action "#$m.module_toggle" >/dev/null 2>&1
+done

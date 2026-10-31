@@ -1,6 +1,6 @@
 /* The app launcher: Super+Space. It opens in the middle of the focused
    monitor, with the wallpaper down the left side; wallpaper.rasi holds the
-   image, written by the theme switcher. */
+   image, written by the wallpaper picker. */
 @import "shared.rasi"
 @import "wallpaper.rasi"
 

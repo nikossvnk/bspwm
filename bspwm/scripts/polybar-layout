@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# polybar-layout — polybar's layout symbol (custom/script, tail): the layout
+# of the desktop this bar's monitor is showing, redrawn when it changes
+# (the layout engine's own layouts from its state, bspwm's tiled and
+# monocle from the tree). MONITOR comes from polybar-bspwm.
+
+STATE="${XDG_RUNTIME_DIR:-/tmp}/bspwm-layout-$(id -u)"
+mon=${MONITOR:-$(bspc query -M -m focused --names)}
+
+draw() {
+    d=$(bspc query -D -m "$mon" -d .active)
+    layout=$(cat "$STATE/$d.layout" 2>/dev/null) ||
+        layout=$(bspc query -T -d "$d" | grep -o '"layout":"[a-z]*"' | head -n 1 | cut -d'"' -f4)
+    case $layout in
+        tall)          echo "󰕴" ;;   # one big, a stack beside
+        rtall)         echo "󰯌" ;;
+        wide)          echo "󰯋" ;;   # one wide, a row below
+        rwide)         echo "󰯋" ;;
+        grid|rgrid)    echo "󰕰" ;;
+        even)          echo "󰕶" ;;   # even columns
+        monocle)       echo "󰊓" ;;   # one at a time
+        *)             echo "󰕮" ;;   # tiled: split and split again
+    esac
+}
+
+draw
+bspc subscribe desktop_focus desktop_layout node_add node_remove node_transfer |
+    while read -r _; do draw; done
