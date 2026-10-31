@@ -30,24 +30,16 @@ if [ ! -e "${XDG_RUNTIME_DIR:-/tmp}/bspwm-screenlayout" ]; then
     [ -x "$HOME/.screenlayout/default.sh" ] && "$HOME/.screenlayout/default.sh"
 fi
 
-# Distribute the 12 desktops evenly across connected monitors (bspwm's
-# monitor order; extras go to the first monitors — 2 monitors: 1-6 / 7-12).
-# One monitor gets all 12. randr-watch restarts bspwm when monitors change,
-# so this runs again for the new layout. Names stay globally unique: polybar, the
-# super+N binds and the layout engine address desktops by name.
-#
-# Prefer a fixed arrangement? Replace this block with explicit lines:
-#   bspc monitor HDMI-1 -d 1 2 3 4 5 6
-#   bspc monitor DP-1   -d 7 8 9 10 11 12
-# (monitor names from `bspc query -M --names`)
-monitors=$(bspc query -M --names)
-mcount=$(printf '%s\n' "$monitors" | wc -l)
-base=$((12 / mcount)); extra=$((12 % mcount)); first=1
-for m in $monitors; do
-    n=$base
-    [ "$extra" -gt 0 ] && { n=$((n + 1)); extra=$((extra - 1)); }
-    bspc monitor "$m" -d $(seq "$first" $((first + n - 1)))
-    first=$((first + n))
+# Desktops: every monitor has its own 1-12, like dwm's tags. Super + 3 is
+# desktop 3 of the monitor you're on, and a window sent to the other
+# monitor keeps its number there. A monitor new to bspwm (its one desktop
+# the default "Desktop") gets its twelve; a restart (Super + Shift + R, or
+# randr-watch after a monitor change) leaves the others as they are, and
+# a monitor unplugged hands its desktops to the ones left.
+bspc config remove_unplugged_monitors true
+bspc config remove_disabled_monitors true
+for m in $(bspc query -M --names); do
+    [ "$(bspc query -D -m "$m" | wc -l)" -eq 1 ] && bspc monitor "$m" -d 1 2 3 4 5 6 7 8 9 10 11 12
 done
 
 bspc config border_width			2
@@ -72,9 +64,9 @@ bspc rule -a Galculator state=floating layer=normal rectangle=900x600+0+0 center
 bspc rule -a mpv state=floating layer=normal rectangle=1920x1080+0+0 center=true
 bspc rule -a Pavucontrol state=floating
 bspc rule -a Nwg-look state=floating layer=normal rectangle=1200x900+0+0 center=true
-bspc rule -a Gimp desktop='^9' follow=on
-bspc rule -a obs desktop='^10' follow=on
-bspc rule -a discord desktop='^8'
+bspc rule -a Gimp desktop='focused:^9' follow=on
+bspc rule -a obs desktop='focused:^10' follow=on
+bspc rule -a discord desktop='focused:^8'
 
 xsetroot -cursor_name left_ptr &
 

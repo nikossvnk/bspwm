@@ -152,31 +152,32 @@ super + shift + {Right,l}
 	bspc node -s east
 
 # === WORKSPACES ===
-# (each monitor has its own: 1-6 and 7-12 with two monitors)
+# (every monitor has its own 1-12: these keys mean the monitor you're on)
 
 # Switch to workspace 1-10
 super + {1-9,0}
-	bspc desktop --focus {1-9,10}
+	bspc desktop --focus focused:^{1-9,10}
 
 # Switch to workspace 11-12
 super + {minus,equal}
-	bspc desktop --focus {11,12}
+	bspc desktop --focus focused:^{11,12}
 
 # Move focused window to workspace 1-10, and follow it
 super + shift + {1-9,0}
-	bspc node --to-desktop {1-9,10} --follow
+	bspc node --to-desktop focused:^{1-9,10} --follow
 
 # Move focused window to workspace 11-12, and follow it
 super + shift + {minus,equal}
-	bspc node --to-desktop {11,12} --follow
+	bspc node --to-desktop focused:^{11,12} --follow
 
 # Focus the previous / next monitor
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send focused window to the previous / next monitor, and follow it
+# Send focused window to the same workspace on the previous / next monitor,
+# and follow it (from workspace 8 here to workspace 8 there)
 super + shift + {comma,period}
-	bspc node --to-monitor {prev,next} --follow
+	i=$(bspc query -D -m focused | grep -nx "$(bspc query -D -d focused)" | cut -d: -f1); bspc node --to-desktop {prev,next}:^"$i" --follow
 
 # === WINDOW RESIZE ===
 

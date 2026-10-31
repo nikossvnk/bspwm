@@ -17,7 +17,8 @@ RMASTER=0.42   # presel -o sets the FIRST child's share; west/north presels
 
 STATE="${XDG_RUNTIME_DIR:-/tmp}/bspwm-layout-$(id -u)"
 
-focused() { bspc query -D -d focused --names; }
+# by ID, not name: every monitor has its own desktops 1-12
+focused() { bspc query -D -d focused; }
 state_of() { cat "$STATE/$1.layout" 2>/dev/null || echo "-"; }
 wins_of() { bspc query -N -d "$1" -n '.window.!hidden.!floating.!fullscreen'; }
 
