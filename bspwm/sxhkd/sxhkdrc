@@ -36,22 +36,6 @@ super + shift + t
 super + f
 	thunar
 
-# Launch Geany (Text Editor)
-super + e
-	geany
-
-# Launch GIMP (Image Editor)
-super + g
-	gimp
-
-# Launch Discord
-super + d
-	Discord
-
-# Launch OBS (Screen Recording/Streaming)
-super + o
-	obs
-
 # === WINDOW STATE ===
 # (~ quoted: sxhkd runs binds through $SHELL, and zsh errors on an unquoted ~word)
 
