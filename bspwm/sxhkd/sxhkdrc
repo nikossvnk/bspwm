@@ -219,11 +219,11 @@ XF86AudioMute
 
 # Increase Screen Brightness
 XF86MonBrightnessUp
-	xbacklight +10
+	brightnessctl set +5%
 
 # Decrease Screen Brightness
 XF86MonBrightnessDown
-	xbacklight -10
+	brightnessctl set 5%-
 
 # === SCREENSHOTS ===
 
