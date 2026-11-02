@@ -11,7 +11,7 @@ bspwm for Debian, colored by your wallpaper: bspwm and sxhkd, a polybar along th
 
 > **📖 Deep dive: [the wiki](https://justaguy.dev/butter/bspwm/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/butter/bspwm/wiki/Bspwm-Concepts). The pieces, the layouts, the tab tool, the scratchpads and the wallpaper colors each have a page.
 
-![bspwm](screenshots/bspwm-desktop_wide.png)
+![bspwm](screenshots/bspwm-desktop.png)
 
 ---
 
