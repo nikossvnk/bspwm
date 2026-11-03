@@ -21,6 +21,9 @@ monitors=$(polybar -m | cut -d: -f1)
 primary=$(polybar -m | awk -F: '/\(primary\)/ {print $1; exit}')
 [ -n "$primary" ] || primary=$(echo "$monitors" | head -n 1)
 MONITOR=$primary polybar -c "$config" "$bar" >/dev/null 2>&1 &
+# the tray goes to whichever bar claims it first: give the first one a
+# second before starting the rest, so it stays on the primary monitor
+[ "$(echo "$monitors" | wc -l)" -gt 1 ] && sleep 1
 for m in $monitors; do
     [ "$m" = "$primary" ] && continue
     MONITOR=$m polybar -c "$config" "$bar" >/dev/null 2>&1 &

@@ -1,0 +1,53 @@
+#!/bin/sh
+
+# polybar-title — polybar's window title (custom/script, tail): the window
+# focused on this bar's monitor, not the one focused anywhere, so each bar
+# names its own. Redrawn on bspwm's focus events and when the window
+# renames itself (a browser tab, a terminal's directory). MONITOR comes
+# from polybar-bspwm.
+
+mon=${MONITOR:-$(bspc query -M -m focused --names)}
+fifo="${XDG_RUNTIME_DIR:-/tmp}/polybar-title-$mon-$$"
+mkfifo "$fifo" || exit 1
+sub='' spy=''
+trap 'kill $sub $spy 2>/dev/null; rm -f "$fifo"' EXIT
+trap 'exit' INT TERM HUP
+
+# the focused window of the desktop this monitor shows (empty or 0: none)
+focused() {
+    d=$(bspc query -D -m "$mon" -d .active)
+    bspc query -T -d "$d" | grep -o '"focusedNodeId":[0-9]*' | head -n 1 | cut -d: -f2
+}
+
+# its name, unquoted; "%{" would read as a polybar tag
+title() {
+    xprop -id "$1" -notype _NET_WM_NAME WM_NAME 2>/dev/null |
+        sed -n 's/^[A-Z_]* = "\(.*\)"$/\1/p' | head -n 1 |
+        sed 's/\\\(.\)/\1/g; s/%{/% {/g'
+}
+
+# the fifo is held open both ways, so writers coming and going never end
+# the read; bspc and xprop -spy each write a line when something changes
+exec 3<>"$fifo"
+bspc subscribe node_focus node_remove node_transfer node_swap desktop_focus desktop_activate >&3 &
+sub=$!
+echo >&3
+
+cur='' last=''
+while read -r _ <&3; do
+    id=$(focused)
+    if [ "$id" != "$cur" ]; then
+        [ -n "$spy" ] && kill "$spy" 2>/dev/null
+        spy='' cur=$id
+        if [ "${id:-0}" != 0 ]; then
+            xprop -spy -id "$id" _NET_WM_NAME >&3 2>/dev/null &
+            spy=$!
+        fi
+    fi
+    t=
+    [ "${id:-0}" != 0 ] && t=$(title "$id")
+    if [ "$t" != "$last" ]; then
+        printf '%s\n' "$t"
+        last=$t
+    fi
+done
