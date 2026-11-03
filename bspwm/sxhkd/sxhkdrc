@@ -36,6 +36,10 @@ super + shift + t
 super + f
 	thunar
 
+# Launch Editor (Geany)
+super + e
+	geany
+
 # === WINDOW STATE ===
 # (~ quoted: sxhkd runs binds through $SHELL, and zsh errors on an unquoted ~word)
 

@@ -203,6 +203,11 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing fonts..."
     run_script "theming/install_nerdfonts.sh" || warn "Font installation failed - you can install fonts manually later"
 
+    # the editor Super+E opens: Geany 2.1 from butterrepo with the
+    # butterscripts config (after the fonts, so its own font step is skipped)
+    msg "Installing geany..."
+    run_script "geany/install_geany.sh" || warn "Geany installation failed - Super+E needs an editor called geany"
+
     msg "Installing themes..."
     run_script "theming/install_theme.sh" || warn "Theme installation failed - you can install themes manually later"
 

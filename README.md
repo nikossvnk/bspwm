@@ -112,6 +112,7 @@ The default wallpaper is `bspwm-tiles-sunset`, so a fresh install comes up in it
 | `Super + q`            | Close window                          |
 | `Super + b` / `Super + Shift + b` | Firefox / private window   |
 | `Super + f`            | File manager                          |
+| `Super + e`            | Editor (Geany)                        |
 | `Super + Arrows` / `h j k l` | Focus a window                  |
 | `Super + Shift + Arrows` / `h j k l` | Swap the window         |
 | `Super + Ctrl + Arrows` / `h j k l` | Resize the window        |

@@ -17,6 +17,7 @@ Welcome to the JustAGuy Linux bspwm setup. This file is yours to delete once you
 | `Super + Shift + t` | Layout menu |
 | `Super + b` | Browser |
 | `Super + f` | File manager |
+| `Super + e` | Editor (Geany) |
 | `Super + q` | Close focused window |
 | `Super + 1-0`, `minus`, `equal` | Workspace 1-12 (of the monitor you're on) |
 | `Super + Shift + 1-0`, `minus`, `equal` | Move window to workspace 1-12, and follow it |
