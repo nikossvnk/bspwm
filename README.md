@@ -1,6 +1,7 @@
 # 🌿 bspwm
 
 ![Made for Debian](https://img.shields.io/badge/Made%20for-Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
+![bspwm](https://img.shields.io/badge/WM-bspwm%200.9.10-1d1f21?style=for-the-badge)
 ![Stars](https://img.shields.io/gitea/stars/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=yellow&label=Stars)
 ![Forks](https://img.shields.io/gitea/forks/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
 ![Last Commit](https://img.shields.io/gitea/last-commit/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
@@ -11,7 +12,7 @@ bspwm for Debian, colored by your wallpaper: bspwm and sxhkd, a polybar along th
 
 > **📖 Deep dive: [the wiki](https://justaguy.dev/butter/bspwm/wiki).** New to bspwm? Start with [Bspwm Concepts](https://justaguy.dev/butter/bspwm/wiki/Bspwm-Concepts). The pieces, the layouts, the tab tool, the scratchpads and the wallpaper colors each have a page.
 
-![bspwm](screenshots/bspwm-desktop.png)
+![bspwm — polybar, rofi menus, colored by the wallpaper](screenshots/bspwm-classic.png)
 
 ---
 
@@ -74,6 +75,15 @@ An optional tools menu at the end offers browsers, editors and more.
 
 ---
 
+## 🧭 The Bar
+
+- **Left:** the Debian swirl opens the app launcher. This monitor's workspaces: an empty one is a dot, one with windows shows its number, the current one is in the accent and underlined. The layout as a symbol: click it for the layout menu, scroll over it to step through. Then the window title.
+- **Right:** what's playing (only while something plays), volume (right-click for the mixer), brightness and battery on laptops, and one icon that unfolds CPU, memory and disk. Then the date (click for a calendar), the time, the tray and the power menu.
+
+The bar floats in line with the window gaps, rounded like the windows, framed at the same 3px. It's all in `~/.config/bspwm/polybar/config.ini`.
+
+---
+
 ## 🎨 Colored by Your Wallpaper
 
 `Super + Shift + p` (or a right-click on the Debian logo in the bar) opens the wallpaper picker: a grid of your wallpapers, the current one marked, and a row to open the folder and add your own. Pick one and [butterpal](https://justaguy.dev/drew/butterpal) makes a palette from it, and the whole desktop takes it on: polybar, the window borders, rofi, dunst, kitty's colors, GTK (Orchis, recolored) and the icon folders (the Colloid color nearest the wallpaper's). It takes under a second.
@@ -84,15 +94,6 @@ The default wallpaper is `bspwm-tiles-sunset`, so a fresh install comes up in it
 - **Icon Theme:** [Colloid](https://github.com/vinceliuice/Colloid-icon-theme)
 
 > 💡 _Special thanks to [vinceliuice](https://github.com/vinceliuice) for the excellent GTK and icon themes._
-
----
-
-## 🧭 The Bar
-
-- **Left:** the Debian swirl opens the app launcher. This monitor's workspaces: an empty one is a dot, one with windows shows its number, the current one is in the accent and underlined. The layout as a symbol: click it for the layout menu, scroll over it to step through. Then the window title.
-- **Right:** what's playing (only while something plays), volume (right-click for the mixer), brightness and battery on laptops, and one icon that unfolds CPU, memory and disk. Then the date (click for a calendar), the time, the tray and the power menu.
-
-The bar floats in line with the window gaps, rounded like the windows, framed at the same 3px. It's all in `~/.config/bspwm/polybar/config.ini`.
 
 ---
 
