@@ -1,7 +1,7 @@
 /* See LICENSE file for copyright and license details. */
 
 /* appearance */
-static const char font[]        = "JetBrainsMono Nerd Font:size=11";
+static const char font[]        = "RobotoMono Nerd Font:size=11";
 static const char* normbgcolor  = "#2f363d";  /* Inactive tab - matches bspwm inactive border */
 static const char* normfgcolor  = "#c9d1d9";  /* Inactive tab text - light gray */
 static const char* selbgcolor   = "#539bf5";  /* Active tab - bspwm blue accent */
