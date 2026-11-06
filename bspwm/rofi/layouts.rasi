@@ -2,10 +2,6 @@
    the current one in the theme color. */
 @import "shared.rasi"
 
-configuration {
-    font: "RobotoMono Nerd Font Propo 12";
-}
-
 window {
     width: 420px;
 }
@@ -16,7 +12,6 @@ mainbox {
 
 textbox {
     text-color: @header;
-    font: "Inter 11";
 }
 
 listview {

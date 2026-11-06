@@ -7,7 +7,6 @@
 configuration {
     modi: "drun";
     drun-display-format: "{name}[<span size='small' fgalpha='55%'>  ·  {generic}</span>]";
-    font: "Inter 12";
 }
 
 window {
@@ -38,7 +37,7 @@ textbox-badge {
     padding: 10px 12px;
     background-color: @bg;
     text-color: @accent-2;
-    font: "Inter Bold 12";
+    font: "Inter Bold 11";
     str: "bspwm";
     horizontal-align: 0.5;
 }
