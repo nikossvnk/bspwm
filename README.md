@@ -88,7 +88,7 @@ The bar floats in line with the window gaps, rounded like the windows, framed at
 
 `Super + Shift + p` (or a right-click on the Debian logo in the bar) opens the wallpaper picker: a grid of your wallpapers, the current one marked, and a row to open the folder and add your own. Pick one and [butterpal](https://justaguy.dev/drew/butterpal) makes a palette from it, and the whole desktop takes it on: polybar, the window borders, rofi, dunst, kitty's colors, GTK (Orchis, recolored) and the icon folders (the Colloid color nearest the wallpaper's). It takes under a second.
 
-The default wallpaper is `bspwm-tiles-sunset`, so a fresh install comes up in its gold and navy. Wallpapers live in `~/.config/bspwm/wallpaper`; the [Themes wiki page](https://justaguy.dev/butter/bspwm/wiki/Themes) covers what gets written where.
+The default wallpaper is `pat-bspwm-desk`, Pat at the desk, so a fresh install comes up in its butter gold and deep blue. Wallpapers live in `~/.config/bspwm/wallpaper`; the [Themes wiki page](https://justaguy.dev/butter/bspwm/wiki/Themes) covers what gets written where.
 
 - **GTK Theme:** [Orchis](https://github.com/vinceliuice/Orchis-theme)
 - **Icon Theme:** [Colloid](https://github.com/vinceliuice/Colloid-icon-theme)

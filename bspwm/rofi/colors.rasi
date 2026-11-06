@@ -1,16 +1,16 @@
-/* Generated from wallpaper: bspwm-tiles-sunset.png */
+/* Generated from wallpaper: pat-bspwm-desk.png */
 
 * {
-    bg:          #11121c;
+    bg:          #14141f;
     fg:          #d2cabc;
-    accent:      #c4a360;
-    accent-2:    #c4a360;
-    border:      #c4a360;
-    urgent:      #cb8a86;
+    accent:      #eabc6a;
+    accent-2:    #eabc6a;
+    border:      #eabc6a;
+    urgent:      #d4987d;
     selected-fg: #d2cabc;
-    entry-fg:    #7679ad;
-    prompt-fg:   #c4a360;
-    header:      #7679ad;
+    entry-fg:    #777ac5;
+    prompt-fg:   #eabc6a;
+    header:      #777ac5;
 
     background-color: @bg;
 }
