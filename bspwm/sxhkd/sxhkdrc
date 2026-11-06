@@ -24,7 +24,8 @@ super + shift + b
 super + slash
 	~/.config/bspwm/scripts/help
 
-# Wallpaper picker: the desktop takes its colors from the one picked
+# the desktop takes its colors from the wallpaper picked
+# Wallpaper picker
 super + shift + p
 	~/.config/bspwm/scripts/wallpapers
 
@@ -55,7 +56,7 @@ super + shift + f
 super + t
 	~/.config/bspwm/scripts/layout next
 
-# Create tab container or attach window to tabs (bspwm-tabs)
+# Attach window to tabs (bspwm-tabs)
 super + w
 	~/.config/bspwm/bspwm-tabs/bspwm-tabs attach
 
@@ -63,19 +64,23 @@ super + w
 super + shift + w
 	~/.config/bspwm/bspwm-tabs/bspwm-tabs detach
 
-# Scratchpad slots 1-3: add focused window if slot empty, else toggle visibility
+# an empty slot takes the focused window; a full one shows or hides it
+# Scratchpad slot 1-3
 super + alt + {1,2,3}
 	~/.config/bspwm/scripts/scratchpad-promote auto {1,2,3}
 
-# Scratchpad slots 1-3: release (window stays visible, slot freed)
+# the window stays visible, the slot is free again
+# Scratchpad slot 1-3: release
 super + alt + shift + {1,2,3}
 	~/.config/bspwm/scripts/scratchpad-promote release {1,2,3}
 
-# Named scratchpad: audio (pulsemixer or any mixer/music app)
+# pulsemixer, or any mixer or music app
+# Named scratchpad: audio
 super + alt + a
 	~/.config/bspwm/scripts/scratchpad-promote auto audio
 
-# Named scratchpad: notes (any text editor or notes window)
+# any text editor or notes window
+# Named scratchpad: notes
 super + alt + n
 	~/.config/bspwm/scripts/scratchpad-promote auto notes
 
@@ -154,11 +159,11 @@ super + {1-9,0}
 super + {minus,equal}
 	bspc desktop --focus focused:^{11,12}
 
-# Move focused window to workspace 1-10, and follow it
+# Move window to workspace 1-10, follow it
 super + shift + {1-9,0}
 	bspc node --to-desktop focused:^{1-9,10} --follow
 
-# Move focused window to workspace 11-12, and follow it
+# Move window to workspace 11-12, follow it
 super + shift + {minus,equal}
 	bspc node --to-desktop focused:^{11,12} --follow
 
@@ -166,13 +171,14 @@ super + shift + {minus,equal}
 super + {comma,period}
 	bspc monitor --focus {prev,next}
 
-# Send window to the previous / next monitor's workspace, and follow it
+# Send window to previous / next monitor, follow it
 super + shift + {comma,period}
 	bspc node --to-monitor {prev,next} --follow
 
 # === WINDOW RESIZE ===
 
-# Resize: shrink width (falls back to the opposite edge at screen borders)
+# at a screen border it moves the opposite edge instead
+# Resize: shrink width
 super + ctrl + {Left,h}
 	bspc node -z right -40 0 || bspc node -z left 40 0
 
