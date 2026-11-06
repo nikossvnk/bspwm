@@ -286,3 +286,8 @@ echo "3. Super + Return for terminal, Super + Space for rofi"
 echo "4. Super + Shift + p to pick a wallpaper: the desktop takes its colors"
 echo "5. See ~/QUICKSTART-bspwm.md for a quick reference"
 echo "Installation log: $LOG_FILE"
+
+# a connection NetworkManager leaves alone (Debian's netinst writes the wired
+# one into /etc/network/interfaces): a DHCP one is offered over, a static one
+# gets the fix (butterscripts' check_network_manager)
+run_script "system/check_network_manager.sh" || true
