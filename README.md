@@ -199,10 +199,6 @@ Other upstream projects this setup relies on: `tabbed` from [suckless](https://s
 
 ---
 
-## License
-
-GPL-2.0 - See [LICENSE](LICENSE) for details.
-
 ## Support
 
 <a href="https://www.buymeacoffee.com/justaguylinux" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy me a coffee" /></a>
@@ -211,12 +207,17 @@ GPL-2.0 - See [LICENSE](LICENSE) for details.
 
 - [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
 - [Butterforge](https://justaguy.dev/drew) — source code and projects
+- [Butter desktops](https://justaguy.dev/butter) — ready-to-use window manager desktops for Debian
 - [The Butter Lab](https://lab.justaguylinux.com) — Discourse forum
 - [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
 - [Wiki](https://justaguy.wiki) — documentation and guides
 - [Mastodon](https://fosstodon.org/@justaguylinux) — @justaguylinux@fosstodon.org
-- [Butterbian](https://butterbian.org) — a Debian-based distro
+- [Butterbian](https://butterbian.org) — a maintained Debian derivative built on Debian stable
+
+## License
+
+GPL-2.0 - See [LICENSE](LICENSE) for details.
 
 ---
 
-Made with butter by JustAGuyLinux
+Made with 🧈 by JustAGuyLinux
