@@ -1,25 +1,17 @@
 #! /bin/sh
 
-# ─── HiDPI / 4K displays ──────────────────────────────────────────────
-# There's no single scaling knob — bspwm doesn't scale, so each toolkit
-# has to be told separately. If type is tiny on a 4K screen, uncomment
-# this whole block and restart bspwm (Super + Shift + R).
-#
-# The values below give ~200% (good for a 4K laptop or 27"). For ~150%,
-# use Xft.dpi 144, drop GDK_SCALE, and set Xcursor.size/XCURSOR_SIZE to 36.
-# Exports live up here so every app launched from this file — and from
-# sxhkd — inherits them.
-#
+# HiDPI / 4K: bspwm doesn't scale, so each toolkit is told on its own.
+# Uncomment for ~200% and restart bspwm (Super + Shift + R); for ~150% use
+# Xft.dpi 144, drop GDK_SCALE and set the cursor sizes to 36. Up here, so
+# everything started from this file and from sxhkd inherits them.
 # printf 'Xft.dpi: 192\nXcursor.size: 48\n' | xrdb -merge   # X apps, fonts + cursor
 # export GDK_SCALE=2          # GTK app widgets (thunar)
 # export GDK_DPI_SCALE=0.5    # cancel GTK's double font scaling on top of GDK_SCALE
 # export QT_AUTO_SCREEN_SCALE_FACTOR=1   # Qt apps follow Xft.dpi
 # export XCURSOR_SIZE=48
-# ──────────────────────────────────────────────────────────────────────
 
-# Session-local kitty config: every kitty launched in this session (sxhkd,
-# scratchpads, rofi) uses the bspwm-dir copy, and the wallpaper picker writes
-# its colors there, so ~/.config/kitty stays as other desktops left it.
+# kitty reads this session's own config (the wallpaper picker writes its
+# colors there), so ~/.config/kitty stays as other desktops left it
 export KITTY_CONFIG_DIRECTORY="$HOME/.config/bspwm/kitty"
 
 # Monitor layout saved in arandr (Layout > Save As, as default.sh): applied
@@ -30,31 +22,25 @@ if [ ! -e "${XDG_RUNTIME_DIR:-/tmp}/bspwm-screenlayout" ]; then
     [ -x "$HOME/.screenlayout/default.sh" ] && "$HOME/.screenlayout/default.sh"
 fi
 
-# Desktops: every monitor has its own 1-12, like dwm's tags. Super + 3 is
-# desktop 3 of the monitor you're on; a window sent to the other monitor
-# joins the workspace it's showing. A monitor new to bspwm (its one desktop
-# the default "Desktop") gets its twelve; a restart (Super + Shift + R, or
-# randr-watch after a monitor change) leaves the others as they are, and
-# a monitor unplugged hands its desktops to the ones left.
+# Every monitor has its own desktops 1-12, like dwm's tags: Super + 3 is
+# desktop 3 of the monitor you're on. A monitor new to bspwm gets its
+# twelve; a restart leaves the others as they are, and an unplugged
+# monitor hands its desktops to the ones left.
 bspc config remove_unplugged_monitors true
-bspc config remove_disabled_monitors true
+bspc config remove_disabled_monitors  true
 for m in $(bspc query -M --names); do
     [ "$(bspc query -D -m "$m" | wc -l)" -eq 1 ] && bspc monitor "$m" -d 1 2 3 4 5 6 7 8 9 10 11 12
 done
 
-bspc config border_width			3
-bspc config window_gap				8
+bspc config border_width          3
+bspc config window_gap            8
+bspc config focus_follows_pointer true
+bspc config borderless_monocle    true
+bspc config gapless_monocle       true
 
-bspc config split_ratio				0.5
-bspc config single_monocle			false
-bspc config focus_follows_pointer	true
-bspc config borderless_monocle		true
-bspc config gapless_monocle			true
-
-# Border colors are sourced from colors.sh — written by the wallpaper picker.
+# border colors, written by the wallpaper picker
 . "$HOME/.config/bspwm/colors.sh"
 
-# bspc rule -a "*" split_dir=east
 bspc rule -a \* rectangle=1600x900+0+0 center=true
 bspc rule -a butterview state=floating layer=normal
 bspc rule -a Xarchiver state=floating layer=normal
@@ -73,9 +59,8 @@ bspc rule -a Gimp desktop='focused:^9' follow=on
 
 xsetroot -cursor_name left_ptr &
 
-# Restart-safe launches: kill prior instance, wait for it to actually die,
-# then relaunch. Picom in particular races on the X compositor selection
-# if the old process is still releasing it.
+# Restart-safe launches: the old instance is gone before the new one
+# starts (picom races for the compositor selection otherwise)
 respawn() {
     proc="$1"; shift
     pkill -x "$proc"
@@ -86,41 +71,31 @@ respawn() {
 respawn lxpolkit
 respawn dunst -config ~/.config/bspwm/dunst/dunstrc
 respawn picom --config ~/.config/bspwm/picom/picom.conf -b
-# open GTK apps follow theme switches through it (~/.xsettingsd)
-respawn xsettingsd
+respawn xsettingsd    # open GTK apps follow theme switches through it
+respawn sxhkd -c "$HOME/.config/bspwm/sxhkd/sxhkdrc"
 
-# Wallpaper: the last one picked (scripts/wallpaper-theme records it), else
-# the default
+# the wallpaper picked last (scripts/wallpaper-theme records it), else the default
 wp=$(cat "$HOME/.config/bspwm/current-wallpaper" 2>/dev/null)
 [ -f "$wp" ] || wp="$HOME/.config/bspwm/wallpaper/pat-bspwm-desk.png"
 feh --no-fehbg --bg-fill "$wp" &
 
-## Polybar: one bar per monitor
 ~/.config/bspwm/polybar/polybar-bspwm &
 
-# Monitors plugged in after login: switched on, then bspwm restarts on the
+# monitors plugged in after login: switched on, then bspwm restarts on the
 # new layout (one watcher per session; a restart finds it running)
 "$HOME/.config/bspwm/scripts/randr-watch" &
 
-# Layout engine daemon — reflows desktops with a custom layout when their
-# window set changes. Exits immediately when no custom layout is active
-# (zero standing processes), and flock-guarded, so `bspc wm -r` is safe.
+# the custom-layout daemon: exits at once when no desktop uses one, and is
+# flock-guarded, so a restart is safe
 "$HOME/.config/bspwm/scripts/layout" daemon &
 
-## the network applet in polybar's tray
 pgrep -u "$(id -u)" -x nm-applet >/dev/null || nm-applet &
-# (re)load sxhkd for keybinds
-if hash sxhkd >/dev/null 2>&1; then
-	pkill sxhkd
-	sleep 0.5
-	sxhkd -c "$HOME/.config/bspwm/sxhkd/sxhkdrc" &
-fi
 
-# First-login welcome (shown once, dismissable)
+# first login only: where the keybindings are
 if [ ! -f "$HOME/.cache/bspwm/welcomed" ]; then
-	mkdir -p "$HOME/.cache/bspwm"
-	touch "$HOME/.cache/bspwm/welcomed"
-	(sleep 3; notify-send -u normal -t 15000 \
-		"Welcome to bspwm" \
-		"Press Super + / anytime to see all keybindings.&#10;See ~/QUICKSTART-bspwm.md for a cheat sheet.") &
+    mkdir -p "$HOME/.cache/bspwm"
+    touch "$HOME/.cache/bspwm/welcomed"
+    (sleep 3; notify-send -u normal -t 15000 \
+        "Welcome to bspwm" \
+        "Press Super + / anytime to see all keybindings.&#10;See ~/QUICKSTART-bspwm.md for a cheat sheet.") &
 fi
