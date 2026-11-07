@@ -2,8 +2,9 @@
 
 # wallpaper-theme — apply a wallpaper plus a palette generated from it by
 # butterpal: polybar, the window borders, rofi, dunst, kitty, GTK and icons.
-# Called by the wallpaper picker (scripts/wallpapers); outside a session
-# (the installer) it only writes the files.
+# Called by the wallpaper picker (scripts/wallpapers); outside a bspwm
+# session (the installer, from a console or another desktop) it only
+# writes the files.
 #
 # usage: wallpaper-theme <image>
 
@@ -13,7 +14,11 @@ CONFIG_DIR="$(dirname "$(dirname "$(readlink -f "$0")")")"
 IMG="${1:-}"
 [ -f "$IMG" ] || { echo "usage: wallpaper-theme <image>" >&2; exit 1; }
 
-session() { [ -n "${DISPLAY:-}" ]; }
+# bspwm answering on this display, not just any X session: run from
+# another desktop, the wallpaper, borders and GTK restyle stay out of it
+IN_SESSION=false
+[ -n "${DISPLAY:-}" ] && bspc query -M >/dev/null 2>&1 && IN_SESSION=true
+session() { [ "$IN_SESSION" = true ]; }
 say() { session && notify-send -a "Wallpaper" "$@" 2>/dev/null; }
 
 # butterpal prints 24 colors, one a line: background, second background,
