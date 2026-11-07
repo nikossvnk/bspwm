@@ -91,6 +91,19 @@ cat > "$CONFIG_DIR/rofi/colors.rasi" <<EOF
 }
 EOF
 
+# The launcher strip Pat stands on: from the background halfway to the
+# primary color (the focused border's), so it carries the wallpaper's colors
+# and is never as bright as Pat.
+STRIP_END=$(awk -v a="$BG" -v b="$PRIMARY" 'function hx(s, i) { return index("0123456789abcdef", tolower(substr(s, i, 1))) - 1 }
+    function ch(s, o) { return hx(s, o) * 16 + hx(s, o + 1) }
+    BEGIN { printf "#%02x%02x%02x", (ch(a,2) + ch(b,2)) / 2 + 0.5, (ch(a,4) + ch(b,4)) / 2 + 0.5, (ch(a,6) + ch(b,6)) / 2 + 0.5 }')
+cat > "$CONFIG_DIR/rofi/strip.rasi" <<EOF
+/* Written by wallpaper-theme: the launcher strip Pat stands on */
+imagebox {
+    background-image: linear-gradient(to bottom, $BG, $STRIP_END);
+}
+EOF
+
 # 4. Dunst — replace the quoted hex on each `# THEME: dunst_<key>` marker line.
 DUNSTRC="$CONFIG_DIR/dunst/dunstrc"
 set_dunst() { sed -i "/# THEME: dunst_$1\$/s/\"#[0-9a-fA-F]*\"/\"$2\"/" "$DUNSTRC"; }
@@ -185,17 +198,10 @@ return {
 EOF
 fi
 
-# 6. Wallpaper now, recorded in current-wallpaper for bspwmrc (next login)
-#    and shown down the side of the app launcher. Not ~/.fehbg: that file
-#    is shared by every feh user on the machine.
+# 6. Wallpaper now, recorded in current-wallpaper for bspwmrc (next login).
+#    Not ~/.fehbg: that file is shared by every feh user on the machine.
 session && feh --no-fehbg --bg-fill "$IMG"
 echo "$IMG" > "$CONFIG_DIR/current-wallpaper"
-cat > "$CONFIG_DIR/rofi/wallpaper.rasi" <<EOF
-/* Written by wallpaper-theme: the launcher's image */
-imagebox {
-    background-image: url("$IMG", height);
-}
-EOF
 
 # 7. GTK — wpgtk-style recolor: copy Orchis-Nord-Template and substitute its
 #    (fixed, known) palette with ours. Text in Orchis-dark is white-alpha,

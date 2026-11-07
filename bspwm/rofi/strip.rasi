@@ -1,0 +1,4 @@
+/* Written by wallpaper-theme: the launcher strip Pat stands on */
+imagebox {
+    background-image: linear-gradient(to bottom, #14141f, #7f6845);
+}

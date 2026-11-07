@@ -1,4 +1,0 @@
-/* Written by the wallpaper picker: the launcher's image */
-imagebox {
-    background-image: url("~/.config/bspwm/wallpaper/pat-bspwm-desk.png", height);
-}
