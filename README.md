@@ -78,7 +78,7 @@ An optional tools menu at the end offers browsers, editors and more.
 ## 🧭 The Bar
 
 - **Left:** the Debian swirl opens the app launcher. This monitor's workspaces: an empty one is a dot, one with windows shows its number, the current one is in the accent and underlined. The layout as a symbol: click it for the layout menu, scroll over it to step through. Then the window title.
-- **Right:** what's playing (only while something plays), volume (right-click for the mixer), brightness and battery on laptops, and one icon that unfolds CPU, memory and disk. Then the date (click for a calendar), the time, the tray and the power menu.
+- **Right:** what's playing (only while something plays), volume (right-click for the mixer), brightness and battery on laptops, and one icon that unfolds CPU, memory and disk. Then the date (click for a calendar), the time, a screenshot button (a region; Super + s takes the whole screen), the tray and the power menu.
 
 The bar floats in line with the window gaps, rounded like the windows, framed at the same 3px. It's all in `~/.config/bspwm/polybar/config.ini`.
 
