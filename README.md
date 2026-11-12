@@ -169,7 +169,7 @@ Every monitor has its own workspaces 1-12, like dwm's tags: `Super + 3` is works
 ├── picom/picom.conf         # Compositor: 10px corners, shadows
 ├── kitty/                   # The session's own kitty config, ~/.config/kitty is left alone
 ├── tabbed/, bspwm-tabs/     # The tab tool's sources (built by the installer)
-├── wallpaper/               # Wallpapers
+├── wallpaper/               # Wallpapers (a link to ~/.local/share/wallpapers, shared by all the setups)
 └── scripts/
     ├── wallpapers           # The wallpaper picker
     ├── wallpaper-theme      # Colors the desktop from a wallpaper

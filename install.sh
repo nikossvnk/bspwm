@@ -212,18 +212,20 @@ if [ "$ONLY_CONFIG" = false ]; then
     msg "Installing themes..."
     run_script "theming/install_theme.sh" || warn "Theme installation failed - you can install themes manually later"
 
-    msg "Downloading wallpaper directory..."
-    if [ ! -d "$CONFIG_DIR/wallpaper" ]; then
-        git clone --depth 1 --progress https://github.com/drewgrif/wallpapers.git "$CONFIG_DIR/wallpaper" || die "Failed to clone wallpapers"
-        rm -rf "$CONFIG_DIR/wallpaper/.git"
-    else
-        msg "Wallpaper directory already exists, skipping..."
-    fi
-
     msg "Installing display manager..."
     run_script "system/install_lightdm.sh" || warn "The display manager installer stopped - run it later: bash <(wget -qO- $BUTTER_RAW/system/install_lightdm.sh)"
 else
     msg "Skipping external tool installation (--only-config mode)"
+fi
+
+# The wallpapers: one folder all the setups share (~/.local/share/wallpapers),
+# linked here as wallpaper/. An earlier install's own folder is moved into
+# it; a full install downloads the collection when there is none yet.
+if [ "$ONLY_CONFIG" = false ]; then
+    msg "Setting up the wallpapers..."
+    run_script "theming/install_wallpapers.sh" --clone "$CONFIG_DIR/wallpaper" || die "Failed to set up the wallpapers"
+else
+    run_script "theming/install_wallpapers.sh" "$CONFIG_DIR/wallpaper" || warn "Could not link the wallpapers to the shared folder - this setup keeps its own"
 fi
 
 # Ensure ~/.local/bin is on PATH for display-manager logins.
@@ -255,7 +257,7 @@ if [ ! -f "$WALLPAPER" ]; then
     fi
     # without it, the first wallpaper in the folder: the desktop still
     # gets its colors
-    [ -f "$WALLPAPER" ] || WALLPAPER=$(find "$CONFIG_DIR/wallpaper" -maxdepth 1 -type f \
+    [ -f "$WALLPAPER" ] || WALLPAPER=$(find -H "$CONFIG_DIR/wallpaper" -maxdepth 1 -type f \
         \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) 2>/dev/null | sort | head -n 1)
 fi
 if [ -f "$WALLPAPER" ]; then
