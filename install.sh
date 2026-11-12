@@ -161,7 +161,8 @@ if [ -d "$CONFIG_DIR" ]; then
         clear 2>/dev/null || true
         read -rp "Overwrite without backup? (y/n) " REPLY
         [[ $REPLY =~ ^[Yy]$ ]] || die "Installation cancelled"
-        rm -rf "$CONFIG_DIR"
+        # the wallpapers stay: only a full install fetches them
+        find "$CONFIG_DIR" -mindepth 1 -maxdepth 1 ! -name wallpaper -exec rm -rf {} +
     fi
 fi
 
