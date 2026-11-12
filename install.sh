@@ -186,6 +186,16 @@ fi
 chmod +x "$CONFIG_DIR"/bspwmrc "$CONFIG_DIR"/polybar/polybar-bspwm
 find "$CONFIG_DIR"/scripts -type f -exec chmod +x {} \; 2>/dev/null || true
 
+# The wallpapers: one folder all the setups share (~/.local/share/wallpapers),
+# linked here as wallpaper/. An earlier install's own folder is moved into
+# it; a full install downloads the collection when there is none yet.
+if [ "$ONLY_CONFIG" = false ]; then
+    msg "Setting up the wallpapers..."
+    run_script "theming/install_wallpapers.sh" --clone "$CONFIG_DIR/wallpaper" || die "Failed to set up the wallpapers"
+else
+    run_script "theming/install_wallpapers.sh" "$CONFIG_DIR/wallpaper" || warn "Could not link the wallpapers to the shared folder - this setup keeps its own"
+fi
+
 # Install essential components
 if [ "$ONLY_CONFIG" = false ]; then
     cd "$TEMP_DIR"
@@ -216,16 +226,6 @@ if [ "$ONLY_CONFIG" = false ]; then
     run_script "system/install_lightdm.sh" || warn "The display manager installer stopped - run it later: bash <(wget -qO- $BUTTER_RAW/system/install_lightdm.sh)"
 else
     msg "Skipping external tool installation (--only-config mode)"
-fi
-
-# The wallpapers: one folder all the setups share (~/.local/share/wallpapers),
-# linked here as wallpaper/. An earlier install's own folder is moved into
-# it; a full install downloads the collection when there is none yet.
-if [ "$ONLY_CONFIG" = false ]; then
-    msg "Setting up the wallpapers..."
-    run_script "theming/install_wallpapers.sh" --clone "$CONFIG_DIR/wallpaper" || die "Failed to set up the wallpapers"
-else
-    run_script "theming/install_wallpapers.sh" "$CONFIG_DIR/wallpaper" || warn "Could not link the wallpapers to the shared folder - this setup keeps its own"
 fi
 
 # Ensure ~/.local/bin is on PATH for display-manager logins.
