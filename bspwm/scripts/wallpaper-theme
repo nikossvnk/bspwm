@@ -12,7 +12,7 @@ set -u
 
 CONFIG_DIR="$(dirname "$(dirname "$(readlink -f "$0")")")"
 IMG="${1:-}"
-[ -f "$IMG" ] || { echo "usage: wallpaper-theme <image>" >&2; exit 1; }
+[ -f "$IMG" ] || { echo "usage: wallpaper-theme <image> [24 colors]" >&2; exit 1; }
 
 # bspwm answering on this display, not just any X session: run from
 # another desktop, the wallpaper, borders and GTK restyle stay out of it
@@ -23,8 +23,13 @@ say() { session && notify-send -a "Wallpaper" "$@" 2>/dev/null; }
 
 # butterpal prints 24 colors, one a line: background, second background,
 # text, border, primary, secondary, alert, disabled, then the 16 terminal
-# colors
-PALETTE=$(butterpal "$IMG" 2>/dev/null)
+# colors. A theme (scripts/themes) gives its own 24 after the image.
+if [ $# -eq 25 ]; then
+    shift
+    PALETTE=$(printf '%s\n' "$@")
+else
+    PALETTE=$(butterpal "$IMG" 2>/dev/null)
+fi
 [ "$(printf '%s\n' "$PALETTE" | grep -c '^#')" -eq 24 ] || {
     say -u critical "No palette" "butterpal couldn't read $(basename "$IMG") (is butterpal installed? Run the installer)"
     echo "wallpaper-theme: no palette from $IMG" >&2; exit 1; }

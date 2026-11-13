@@ -6,7 +6,7 @@
 ![Forks](https://img.shields.io/gitea/forks/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=blue&label=Forks)
 ![Last Commit](https://img.shields.io/gitea/last-commit/butter/bspwm?gitea_url=https://justaguy.dev&style=for-the-badge&logo=forgejo&logoColor=white&color=green&label=Last%20Commit)
 
-bspwm for Debian, colored by your wallpaper: bspwm and sxhkd, a polybar along the top, rofi menus, and a wallpaper picker that colors the whole desktop from the picture you choose. No extra shell, so it stays light.
+bspwm for Debian, colored by your wallpaper: bspwm and sxhkd, a polybar along the top, rofi menus, and a wallpaper picker that colors the whole desktop from the picture you choose, or from a theme (Nord, Everforest, Gruvbox and more) you put on it. No extra shell, so it stays light.
 
 > Part of the [JustAGuy Linux](https://justaguy.dev/drew) window manager collection — installable standalone or via [butterknife](https://justaguy.dev/drew/butterknife), the installer for [Butterbian](https://butterbian.org).
 

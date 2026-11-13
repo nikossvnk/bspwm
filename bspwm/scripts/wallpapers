@@ -2,8 +2,10 @@
 
 # wallpapers — the wallpaper picker: the images in ~/.config/bspwm/wallpaper
 # as a rofi grid of thumbnails, the current one marked. Picking one hands it
-# to wallpaper-theme, which colors the desktop from it; the first row opens
-# the folder, to add pictures of your own.
+# to wallpaper-theme, which colors the desktop from it, then offers the
+# themes (scripts/themes): a designed palette on that picture, in place of
+# its own colors. The first row opens the folder, to add pictures of your
+# own; the second opens the themes without changing the picture.
 #
 # Thumbnails are made once into ~/.cache/bspwm/thumbs (again when an image
 # changes), so the grid opens at once; a fresh folder takes a few seconds.
@@ -37,7 +39,7 @@ fi
 # the row of the current wallpaper (the folder row is 0), -1 for none
 row=-1
 for n in "${!images[@]}"; do
-    [ "${images[$n]}" = "$current" ] && row=$((n + 1))
+    [ "${images[$n]}" = "$current" ] && row=$((n + 2))
 done
 mark=()
 [ "$row" -ge 0 ] && mark=(-selected-row "$row" -a "$row")
@@ -45,6 +47,7 @@ mark=()
 i=$(
     {
         printf 'Open folder\0icon\x1ffolder-open\n'
+        printf 'Themes\0icon\x1fpreferences-desktop-theme\n'
         for img in "${images[@]}"; do
             name=$(basename "$img")
             printf '%s\0icon\x1f%s\n' "${name%.*}" "$THUMBS/$name.png"
@@ -55,7 +58,50 @@ i=$(
 )
 [ -n "$i" ] || exit 0
 
+# the themes as a list, each name in its own colors, the one in use marked:
+# a pick puts its colors on the wallpaper and the list comes back, to try
+# another; Escape keeps what is up
+themes_menu() {
+    local rows cur sel n t name c
+    while :; do
+        mapfile -t rows < <("$DIR/scripts/themes" list)
+        cur=$("$DIR/scripts/themes" current)
+        sel=0
+        for n in "${!rows[@]}"; do
+            [ "${rows[$n]%%$'\t'*}" = "$cur" ] && sel=$((n + 1))
+        done
+        t=$(
+            {
+                printf 'From wallpaper\n'
+                for n in "${!rows[@]}"; do
+                    # cut, not read: a theme with no wallpapers has an empty field
+                    name=$(printf '%s\n' "${rows[$n]}" | cut -f2)
+                    c=$(printf '%s\n' "${rows[$n]}" | cut -f4)
+                    # shellcheck disable=SC2086  # 24 words, one color each
+                    set -- $c
+                    printf '<span background="%s" foreground="%s"> %s </span>  <span foreground="%s">●</span> <span foreground="%s">●</span> <span foreground="%s">●</span>\n' \
+                        "$1" "$3" "$name" "$5" "$6" "$7"
+                done
+            } |
+            rofi -dmenu -i -no-custom -format i -markup-rows -selected-row "$sel" -a "$sel" \
+                -mesg "Pick a theme: its colors on this wallpaper (Escape keeps these)" -theme "$DIR/rofi/layouts.rasi" \
+                -theme-str 'window { width: 460px; } listview { lines: 20; }'
+        )
+        [ -n "$t" ] || return 0
+        if [ "$t" -eq 0 ]; then
+            "$DIR/scripts/themes" off
+        else
+            "$DIR/scripts/themes" apply "${rows[$((t - 1))]%%$'\t'*}"
+        fi
+    done
+}
+
 if [ "$i" -eq 0 ]; then
     exec xdg-open "$WALLS"
 fi
-exec "$DIR/scripts/wallpaper-theme" "${images[$((i - 1))]}"
+if [ "$i" -gt 1 ]; then
+    # a new wallpaper starts from its own colors
+    "$DIR/scripts/themes" forget
+    "$DIR/scripts/wallpaper-theme" "${images[$((i - 2))]}"
+fi
+themes_menu

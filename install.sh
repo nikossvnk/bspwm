@@ -196,6 +196,10 @@ else
     run_script "theming/install_wallpapers.sh" "$CONFIG_DIR/wallpaper" || warn "Could not link the wallpapers to the shared folder - this setup keeps its own"
 fi
 
+# The themes the wallpaper picker offers beside "From wallpaper" (Nord,
+# Everforest...): one file all the setups share, in ~/.local/share/butter-themes
+run_script "theming/install_themes.sh" || warn "Could not fetch the picker's themes - it offers the wallpaper's own colors only"
+
 # Install essential components
 if [ "$ONLY_CONFIG" = false ]; then
     cd "$TEMP_DIR"
