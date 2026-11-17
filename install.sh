@@ -112,7 +112,7 @@ PACKAGES=(
 
     # utilities
     avahi-daemon acpi acpid upower power-profiles-daemon
-    xdg-user-dirs-gtk butterview firefox-esr
+    xdg-user-dirs-gtk butterview buttertools firefox-esr
     libnotify-bin libnotify-dev
 
     # build and fetch tools (tabbed and bspwm-tabs are built here)
