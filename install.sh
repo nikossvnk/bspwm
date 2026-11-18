@@ -256,7 +256,7 @@ if [ ! -f "$WALLPAPER" ]; then
     WALLPAPER="$CONFIG_DIR/wallpaper/$DEFAULT_WALLPAPER"
     if [ ! -f "$WALLPAPER" ]; then
         mkdir -p "$CONFIG_DIR/wallpaper"
-        wget -qO "$WALLPAPER" "https://raw.githubusercontent.com/drewgrif/wallpapers/main/$DEFAULT_WALLPAPER" \
+        wget -qO "$WALLPAPER" "https://justaguy.dev/butter/wallpapers/raw/branch/main/$DEFAULT_WALLPAPER" \
             || { rm -f "$WALLPAPER"; warn "could not fetch the default wallpaper ($DEFAULT_WALLPAPER)"; }
     fi
     # without it, the first wallpaper in the folder: the desktop still
