@@ -208,7 +208,7 @@ Other upstream projects this setup relies on: `tabbed` from [suckless](https://s
 - [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
 - [Butterforge](https://justaguy.dev/drew) — source code and projects
 - [Butter desktops](https://justaguy.dev/butter) — ready-to-use window manager desktops for Debian
-- [The Butter Lab](https://lab.justaguylinux.com) — Discourse forum
+- [The Butter Lab](https://butterforge.org) — Discourse forum
 - [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
 - [Wiki](https://justaguy.wiki) — documentation and guides
 - [Mastodon](https://fosstodon.org/@justaguylinux) — @justaguylinux@fosstodon.org
